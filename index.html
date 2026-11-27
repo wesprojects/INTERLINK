@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BUILD_VERSION 2026-11-27.11 -->
+<!-- BUILD_VERSION 2026-11-27.12 -->
 <!-- INTERLINK Power Configurator, Conklin Office Furniture.
      Source file: app_build/src/index.src.html. Build with tools/build_app.py, which inlines the
      layout engine (app_build/engine.js), the Barlow fonts and the part pictures into app_build/index.html.
@@ -19,6 +19,7 @@
      2026-11-27.9  Default layout is now a Row of 7 (60 x 24 in) on one starter at one end; Every extension at full length stays the default run-length method.
      2026-11-27.10 Default run-length method is Along the installed path, as the INTERLINK System spec sheet states (plug face to the outside surface of the last unit); default layout is a Row of 8 (60 x 24 in) on one starter; the length setting cites the spec sheet.
      2026-11-27.11 CAD parts library (DXF R2000, inches): plan and 3D blocks with CAP attributes for every power part, the table base and the six table sizes, linked under the parts list buttons (cad/INTERLINK-parts-library.dxf, made by tools/make_cad_library.py).
+     2026-11-27.12 Slimmer Parts list card: Download parts list (CSV) and Installer drawing moved up into the quote bar next to See parts list and Print parts list; product-wide Compare systems and CAD library (DXF) moved to the right end of the job bar; shorter CSV and print labels.
 -->
 <html lang="en">
 <head>
@@ -61,6 +62,9 @@ header.top{background:var(--accent9);color:#fff;display:flex;flex-wrap:wrap;alig
 header.top .brand{margin-left:8px;flex:0 0 auto;line-height:0}
 .top .build{font-size:.95rem;color:#d6ebff}
 .top .hbtns{display:flex;flex-wrap:wrap;gap:8px}
+.jobbar .hres{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px auto}
+.jobbar .hres .btn svg{width:20px;height:20px}
+.qbar .btn svg{width:22px;height:22px}
 .status{flex-basis:100%;margin:0;display:flex;align-items:center;gap:12px;font-size:.95rem;color:#fff;background:rgba(255,255,255,.12);border-radius:8px;padding:4px 4px 4px 12px}
 .status p{margin:0;flex:1}
 .status .x{flex:none;min-width:44px;min-height:44px;border-radius:8px;border:2px solid #fff;background:transparent;color:#fff;font:700 1.3rem/1 var(--body)}
@@ -440,7 +444,9 @@ details.keyd > summary{display:none}
 .qbar .st.vendor{background:var(--vendor-bg);border-color:var(--vendor-b);color:var(--vendor)}
 .qbar .st.stop{background:var(--stop-bg);border-color:var(--stop-b);color:var(--stop)}
 .qbar .st .ic{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:28px;font-size:1.2rem;line-height:1}
-.qbar .btn{min-height:48px;padding:6px 16px}
+.qbar .btn{min-height:48px;padding:6px 14px}
+.qbar .qbr{display:none}
+@media (max-width:1600px){.qbar .qbr{display:block;flex-basis:100%;height:0}.qbar .st{margin-right:0}.qbar #qParts{margin-left:auto}}
 .qbar .btn[disabled],.results .btn[disabled]{background:var(--sunk);border-color:var(--line);color:var(--ink2);cursor:not-allowed}
 .qhint{flex-basis:100%;margin:0;font-size:.95rem;color:var(--vendor);font-weight:600}
 .qhint.stop{color:var(--stop)}
@@ -562,7 +568,8 @@ svg .hl{animation:pulse 1s ease-in-out 4}
   .page .stage[data-type="L"],.page .stage[data-type="U"]{height:340px}
   #settings .r{grid-template-columns:96px minmax(0,1fr)}
   details.keyd > summary{display:flex;align-items:center;min-height:44px;font-weight:600;color:var(--accent9);cursor:pointer}
-  .qbar{display:none}
+  .qbar .btn{flex:1 1 calc(50% - 10px);justify-content:center}
+  .qbar .st{flex:1 1 100%;margin-right:0}
   .results{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
   .jumpbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--accent9);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:5px;box-shadow:0 -2px 10px rgba(0,0,0,.25)}
   .jumpbar a{flex:1 1 0;min-height:56px;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;border:2px solid #fff;border-radius:var(--r);color:#fff;text-decoration:none;font:600 1rem/1.1 var(--body);padding:2px}
@@ -572,12 +579,13 @@ svg .hl{animation:pulse 1s ease-in-out 4}
 @media (max-width:420px){
   #settings #g-shape .r,#settings details.site .r{grid-template-columns:minmax(0,1fr);gap:4px}
 }
-@media (max-width:1000px){
+@media (max-width:1180px){
   /* title and Conklin brand block share the first row; build stamp and buttons go below */
   header.top .apptitle{order:1;flex:1 1 0;min-width:0}
   header.top .brand{order:2;margin-left:12px}
   header.top .build{order:3;flex:1 1 100%}
   header.top .hbtns{order:4;flex:1 1 100%}
+
 }
 @media (max-width:720px){
   .results{grid-template-columns:1fr}
@@ -692,6 +700,10 @@ svg .hl{animation:pulse 1s ease-in-out 4}
         <button type="button" class="btn sm" id="renameBtn">Rename</button>
         <button type="button" class="btn sm" id="dupBtn">Duplicate</button>
         <button type="button" class="btn sm" id="delBtn">Delete</button>
+      </div>
+      <div class="hres" role="group" aria-label="INTERLINK product">
+        <button class="btn sm" type="button" id="cmpBtn"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 4h20v18H3zM3 9h20M10 9v13M16.5 9v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span>Compare systems</span></button>
+        <a class="btn sm" href="cad/INTERLINK-parts-library.dxf" download>CAD library (DXF)</a>
       </div>
       <form class="renamer" id="renamer" hidden novalidate>
         <label for="renameIn">Layout name</label>
@@ -928,7 +940,10 @@ svg .hl{animation:pulse 1s ease-in-out 4}
       <div class="runbar" id="runbar"></div>
       <div class="qbar" role="group" aria-label="Quote">
         <div class="st ready" id="qStatus"><span class="ic" id="qIcon" aria-hidden="true"></span><span id="qStatusText">Ready to quote</span></div>
+        <span class="qbr" aria-hidden="true"></span>
         <a class="btn" href="#h-parts" id="qParts">See parts list</a>
+        <button class="btn" type="button" id="csv"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3v13m0 0l-5-5m5 5l5-5M4 21h18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="csvLabel">Parts list (CSV)</span></button>
+        <button class="btn" type="button" id="inst"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 5h20v16H3zM3 10h20M9 10v11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span>Installer drawing</span></button>
         <button class="btn primary" type="button" id="qPrint"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M7 9V3h12v6M7 19H4v-9h18v9h-3M7 15h12v8H7z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span id="qPrintLabel">Print parts list</span></button>
         <p class="qhint" id="qHint" hidden></p>
       </div>
@@ -949,12 +964,7 @@ svg .hl{animation:pulse 1s ease-in-out 4}
         </table>
         <div class="outlets" id="outletsNeeded" data-hl="outlets outlet1 outlet2"></div>
         <p class="hint" id="outletsBy" hidden></p>
-        <div class="actions">
-          <button class="btn primary" type="button" id="csv"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3v13m0 0l-5-5m5 5l5-5M4 21h18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="csvLabel">Download parts list (CSV)</span></button>
-          <button class="btn" type="button" id="print"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M7 9V3h12v6M7 19H4v-9h18v9h-3M7 15h12v8H7z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span id="printLabel">Print parts list</span></button>
-          <button class="btn" type="button" id="inst"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 5h20v16H3zM3 10h20M9 10v11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span>Installer drawing</span></button>
-        </div>
-        <p class="hint cadlib"><a href="cad/INTERLINK-parts-library.dxf" download>CAD parts library (DXF)</a></p>
+        <span hidden><button class="btn" type="button" id="print"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M7 9V3h12v6M7 19H4v-9h18v9h-3M7 15h12v8H7z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span id="printLabel">Print parts list</span></button></span>
         <p class="hint" id="actHint"></p>
       </section>
 
@@ -966,7 +976,6 @@ svg .hl{animation:pulse 1s ease-in-out 4}
           <p class="hint">The fixed values every layout is checked against. Tags: V verified, A assumed design value, M measure on a sample, J needs vendor confirmation. A source key, such as S1&nbsp;p.1, opens the vendor document at that page.</p>
           <table class="rules"><thead><tr><th scope="col">Rule</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Meaning</th></tr></thead><tbody id="rulesBody"></tbody></table>
         </details>
-        <div class="cmpentry"><button class="btn" type="button" id="cmpBtn"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 4h20v18H3zM3 9h20M10 9v13M16.5 9v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span>Compare table power systems</span></button></div>
       </section>
     </div>
   </div>
@@ -1091,7 +1100,7 @@ svg .hl{animation:pulse 1s ease-in-out 4}
       <li id="src-B1"><b>B1</b><span><a target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20kits%20cut%20sheet%20%28rev%20V0726%29.pdf#page=1">Byrne Interlink iQ Kits, Training Tables cut sheet</a>. Rev V0726. <span class="pub">Published at www.byrne.com/mwdownloads/download/link/id/1269</span></span></li>
       <li id="src-B2"><b>B2</b><span><a target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20installation%20IS06577%20%28Dec%202020%29.pdf#page=1">Byrne installation instructions IS06577, Interlink iQ kit</a>. Dec 18, 2020. <span class="pub">Published at www.byrne.com/mwdownloads/download/link/id/638</span></span></li>
     </ol>
-    <p class="foot">Sources checked 2026-11-27. Build 2026-11-27.11.</p>
+    <p class="foot">Sources checked 2026-11-27. Build 2026-11-27.12.</p>
   </div>
 </div>
 
@@ -2709,7 +2718,7 @@ if (typeof globalThis !== 'undefined') globalThis.INTERLINK_ENGINE = INTERLINK_E
 </script>
 <script>
 "use strict";
-const BUILD_VERSION = '2026-11-27.11';
+const BUILD_VERSION = '2026-11-27.12';
 (function () {
 const ENG = window.INTERLINK_ENGINE;
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
@@ -3922,16 +3931,16 @@ function paintResults() {
   pgate = J ? ENG.jobGate(entries) : gate;       // parts list in the chosen scope: CSV and print
   const off = !gate.enabled;
   $('#csv').disabled = !pgate.enabled; $('#print').disabled = !pgate.enabled; $('#inst').disabled = off;
-  $('#printLabel').textContent = J ? 'Print whole-job parts list' : 'Print parts list';
+  $('#printLabel').textContent = J ? 'Print whole job' : 'Print parts list';
   if (J) {
-    $('#csvLabel').textContent = pgate.stops.length ? pgate.label : 'Download whole-job parts list (CSV)';
+    $('#csvLabel').textContent = pgate.stops.length ? pgate.label : 'Whole job (CSV)';
     const h = [];
     if (pgate.stops.length) h.push(pgate.label + '. The whole-job parts list cannot be exported while a layout has a Stop.');
     else if (!pgate.enabled) h.push(pgate.label + ' to export or print the whole job.');
     if (off) h.push(P.stop ? 'Installer drawing: fix the problem in this layout first.' : 'Installer drawing: check the vendor box under Desk power first.');
     $('#actHint').textContent = h.join(' ');
   } else {
-    $('#csvLabel').textContent = P.stop ? gate.label : 'Download parts list (CSV)';
+    $('#csvLabel').textContent = P.stop ? gate.label : 'Parts list (CSV)';
     $('#actHint').textContent = P.stop ? gate.label + '. The parts list cannot be exported while a Stop is showing.' : (off ? 'To export, print or open the installer drawing, check the vendor box under Desk power.' : '');
   }
   // quote bar under the drawing: the Before you quote status and a second Print (same handler, same gate)
