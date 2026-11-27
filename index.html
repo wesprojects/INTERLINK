@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BUILD_VERSION 2026-11-27.10 -->
+<!-- BUILD_VERSION 2026-11-27.11 -->
 <!-- INTERLINK Power Configurator, Conklin Office Furniture.
      Source file: app_build/src/index.src.html. Build with tools/build_app.py, which inlines the
      layout engine (app_build/engine.js), the Barlow fonts and the part pictures into app_build/index.html.
@@ -18,6 +18,7 @@
      2026-11-27.8  84 in tops grayed out (not available: the connector can't stay centered on an 84 in top); an older saved 84 in layout opens at 72 in with a note.
      2026-11-27.9  Default layout is now a Row of 7 (60 x 24 in) on one starter at one end; Every extension at full length stays the default run-length method.
      2026-11-27.10 Default run-length method is Along the installed path, as the INTERLINK System spec sheet states (plug face to the outside surface of the last unit); default layout is a Row of 8 (60 x 24 in) on one starter; the length setting cites the spec sheet.
+     2026-11-27.11 CAD parts library (DXF R2000, inches): plan and 3D blocks with CAP attributes for every power part, the table base and the six table sizes, linked under the parts list buttons (cad/INTERLINK-parts-library.dxf, made by tools/make_cad_library.py).
 -->
 <html lang="en">
 <head>
@@ -953,6 +954,7 @@ svg .hl{animation:pulse 1s ease-in-out 4}
           <button class="btn" type="button" id="print"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M7 9V3h12v6M7 19H4v-9h18v9h-3M7 15h12v8H7z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span id="printLabel">Print parts list</span></button>
           <button class="btn" type="button" id="inst"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 5h20v16H3zM3 10h20M9 10v11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span>Installer drawing</span></button>
         </div>
+        <p class="hint cadlib"><a href="cad/INTERLINK-parts-library.dxf" download>CAD parts library (DXF)</a></p>
         <p class="hint" id="actHint"></p>
       </section>
 
@@ -1089,7 +1091,7 @@ svg .hl{animation:pulse 1s ease-in-out 4}
       <li id="src-B1"><b>B1</b><span><a target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20kits%20cut%20sheet%20%28rev%20V0726%29.pdf#page=1">Byrne Interlink iQ Kits, Training Tables cut sheet</a>. Rev V0726. <span class="pub">Published at www.byrne.com/mwdownloads/download/link/id/1269</span></span></li>
       <li id="src-B2"><b>B2</b><span><a target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20installation%20IS06577%20%28Dec%202020%29.pdf#page=1">Byrne installation instructions IS06577, Interlink iQ kit</a>. Dec 18, 2020. <span class="pub">Published at www.byrne.com/mwdownloads/download/link/id/638</span></span></li>
     </ol>
-    <p class="foot">Sources checked 2026-11-27. Build 2026-11-27.10.</p>
+    <p class="foot">Sources checked 2026-11-27. Build 2026-11-27.11.</p>
   </div>
 </div>
 
@@ -2707,7 +2709,7 @@ if (typeof globalThis !== 'undefined') globalThis.INTERLINK_ENGINE = INTERLINK_E
 </script>
 <script>
 "use strict";
-const BUILD_VERSION = '2026-11-27.10';
+const BUILD_VERSION = '2026-11-27.11';
 (function () {
 const ENG = window.INTERLINK_ENGINE;
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
