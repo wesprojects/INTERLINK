@@ -13,7 +13,7 @@ BLOCKS  (P_ = 2D plan: closed LWPOLYLINEs only, real size; 3_ = 3D: ACIS 3DSOLID
                           arm 45.4, jaw 35 at 46 below, overall 157.1; cord 1800 Dia 10 + plug 70.3 x 33.8 x 19.6
  VOYA-CONCEPT   BUILT-IN  concept unit: lid 180 x 70, cut-out 140 x 43 R6, 44 deep                 cut-out center, tabletop
  5CSD-TT6072-DG BASE      frame 1258 long (model size), feet 712.6 deep, frame top 725 above the floor  column axis, floor
- TABLE_48x24, _48x30, _60x24, _60x30, _72x24, _72x30: top W x D x 1 in (2D rectangle + 3D box), finished height 29 in,
+ TABLE_48x24, _48x30, _60x24, _60x30, _72x24, _72x30: top W x D x 1 in (2D rectangle + 3D box), finished height 29-9/16 in (29.543 in, 750.4 mm),
    plus a nested P_5CSD-TT6072-DG. Back edge at y = 0, front toward -y, left end at x = 0. Tables carry no CAP attributes.
  Cords are drawn straight at full length. Power parts: x along the unit, z = 0 at the table underside (tabletop for
  CLAMP and BUILT-IN), the part hangs toward -z.
@@ -27,9 +27,9 @@ CAP ATTRIBUTES  P_ blocks, in this order: CAPPN (part number), CAPPD (descriptio
  A table nests only the P_ base (counted once); CAP shows its 3_ twin in the 3D view. In plain AutoCAD 3D the
  TABLE blocks show the top and the 2D base outline.
 
-BASE HEIGHT  The frame model's top is at 725 mm (28.543 in); the owner's top underside is 28 in (29 in finished minus
- 1 in top). The base block is not stretched or lowered: it stands on the floor (glides at z = 0), so the modeled
- frame top sits 0.543 in (13.8 mm) inside the top. To be confirmed: the real frame-top height under a 29 in top. The base column axis is 0.75 in toward the back edge from the top's
+BASE HEIGHT  The base stands on the floor (glides at z = 0). Its frame top is 725 mm (28.543 in) including the glides,
+ which the owner confirmed matches the real base. The 1 in top sits on the frame, so the finished height is
+ 29-9/16 in (29.543 in, 750.4 mm). The base column axis is 0.75 in toward the back edge from the top's
  center (the app's default top shift). The real frame adjusts 1055-1655 mm; the block uses the modeled 1258 mm, so on
  48 in tops it is 0.76 in longer than the top at each end. Its feet (712.6 mm) reach about 2 in past both edges of a
  24 in deep top.
