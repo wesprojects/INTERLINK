@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BUILD_VERSION 2026-12-05.8 -->
+<!-- BUILD_VERSION 2026-12-05.9 -->
 <!-- INTERLINK Power Configurator, Conklin Office Furniture.
      Source file: app_build/src/index.src.html. Build with tools/build_app.py, which inlines the
      layout engine (app_build/engine.js), the Barlow fonts and the part pictures into app_build/index.html.
@@ -42,6 +42,7 @@
      2026-12-05.6  Modesty panel mesh (models/zf78-modesty-1222.bin, tools/make_frame_meshes.py): lengthened by a clean cut and an exact copy of a 60 mm strip, no stretched sheet under copied embossing; the overlap rendered as a black patch in the middle of each panel in Cycles (owner). Same size and place; nothing else changed.
      2026-12-05.7  Code review fixes: a saved job with no cabling setting (made before Byrne-style cabling) opens with stock cables again; Byrne-style cabling is for desk units at the center spot only (a left or right spot keeps stock cables, with the reason shown; Byrne comparison mode sets the center spot and locks it); the How to install page gives the Byrne-style steps (connector beside its unit, starter on the cable line, kit cords, spare laid flat, never coiled or bundled, unplug before a flip, built-in hole center from the back edge); the Byrne rules entry rewritten in plain sentences; no personal names in the page (build check); stage_site holds back the vendor-derived 3D part meshes unless --with-vendor-parts. No length changed.
      2026-12-05.8  Code review fixes 5 to 11: the clamp-on CHECK places built-in units behind the uprights (where they are) and asks for a flip check; Byrne-style kit links get the tight-cable CHECK (under 4 in spare) and the installer says so instead of an S curve; the spacing hint gives the kit cord's spare (60 in: 7-1/2 in butted; 72 in: 13 in) and no longer says the cable will not reach; the plan key hides "Slack loop" when no loop is drawn; 3D: the modesty mesh loads once, the facing-row jumper is drawn in the extension-cable color (black only when too short), the lengthened modesty mesh is welded at its seam (195 open edges closed); unused rules, stale comments and double spaces removed.
+     2026-12-05.9  Plan, ISO and installer drawings follow the Byrne-style parts like the 3D view: a ring at every plug joint on the cable line (where a 72 in link's 12 in jumper meets its 60 in kit cord, and where the starter's tail meets its 12 in extension), shown in the drawing keys; the facing-row 12 in jumper is drawn in the run's cable style (it is an extension part), as the 3D view now draws it; the installer drawing draws the cable from the starter to connector 1 (it was missing). 3D view: the real connector, GST plug, starter, wall plug and built-in unit models are drawn in every layout when they load (they were drawn only with Byrne-style cabling; stock layouts keep red cables). Export for the 3D view: start from a built-in view (angle from the front or back, top, front, back, left, right), turn or zoom by hand, then save a PNG (HD, 4K, 8K, or the screen's shape 4000 or 8000 px wide, within the device's graphics limit) or a one-page Letter or Tabloid PDF with a caption line (written in the page, no library). No length changed.
 -->
 <html lang="en">
 <head>
@@ -196,7 +197,12 @@ details.more[open] summary::before{content:"\2212"}
 .v3dviews{position:absolute;left:10px;top:10px;display:none;gap:6px}
 .stage.r3on .v3dviews{display:flex}
 .v3dviews button{min-width:64px;height:48px;padding:0 12px;border-radius:var(--r);border:2px solid var(--accent7);background:#fff;color:var(--accent9);font-weight:700;font-size:1rem}
-.v3dviews button[aria-pressed="true"]{background:var(--accent7);color:#fff}
+.v3dviews button[aria-pressed="true"],.v3dviews button[aria-expanded="true"]{background:var(--accent7);color:#fff}
+.expp{margin:12px 0 0;padding:12px 14px;border:2px solid var(--accent7);border-radius:var(--r);background:#fff}
+.expp h3{margin:0 0 6px;font-size:1.05rem}
+.expgrid{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;max-width:560px;margin:8px 0}
+.expgrid select{min-height:44px;font:inherit;padding:4px 8px;border:2px solid var(--accent7);border-radius:var(--r);background:#fff;color:inherit}
+.expbtns{display:flex;gap:8px;flex-wrap:wrap}
 .v3dnote{margin:8px 0 0}
 .gesture{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:.95rem;color:var(--ink2);max-width:calc(100% - 230px)}
 /* ---------- floor plan underlay ---------- */
@@ -947,6 +953,7 @@ svg .hl{animation:pulse 1s ease-in-out 4}
           <button type="button" data-cam="top" aria-pressed="false" aria-label="View from the top">Top</button>
           <button type="button" data-cam="front" aria-pressed="false" aria-label="View from the front">Front</button>
           <button type="button" id="v3dSee" aria-pressed="true" aria-label="See the cables and clips through the tops">Cables</button>
+          <button type="button" id="v3dExp" aria-expanded="false" aria-controls="expPanel" aria-label="Export this view as a picture or PDF">Export</button>
         </div>
         <div class="fpwarn" id="fpWarn" hidden>Floor plan: scale not set</div>
         <div class="gesture" id="gesture">Drag to move &middot; pinch or use the buttons to zoom</div>
@@ -957,6 +964,39 @@ svg .hl{animation:pulse 1s ease-in-out 4}
         </div>
       </div>
       <p class="hint v3dnote" id="v3dNote" role="status" hidden></p>
+      <section class="expp" id="expPanel" aria-labelledby="expH" hidden>
+        <h3 id="expH">Export this 3D view</h3>
+        <p class="hint">Pick a view to start from, then turn, move or zoom the 3D view by hand if you like. A built-in view you have not moved is fitted to the picture's size; a view you moved keeps its camera, and a picture wider or taller than the screen shows a little more at the sides or top and bottom.</p>
+        <div class="expgrid">
+          <label for="expView">Start from</label>
+          <select id="expView">
+            <option value="">As it is now</option>
+            <option value="iso">Angle, from the front</option>
+            <option value="iso2">Angle, from the back</option>
+            <option value="top">Top</option>
+            <option value="front">Front</option>
+            <option value="back">Back</option>
+            <option value="left">Left side</option>
+            <option value="right">Right side</option>
+          </select>
+          <label for="expFmt">File</label>
+          <select id="expFmt">
+            <option value="png">PNG picture</option>
+            <option value="pdf-letter">PDF, Letter page (11 × 8.5 in)</option>
+            <option value="pdf-tabloid">PDF, Tabloid page (17 × 11 in)</option>
+          </select>
+          <label for="expSize">Size</label>
+          <select id="expSize">
+            <option value="1920x1080">1920 × 1080 (HD)</option>
+            <option value="3840x2160" selected>3840 × 2160 (4K)</option>
+            <option value="7680x4320">7680 × 4320 (8K)</option>
+            <option value="screen4000">Same shape as on screen, 4000 px wide</option>
+            <option value="screen8000">Same shape as on screen, 8000 px wide</option>
+          </select>
+        </div>
+        <div class="expbtns"><button class="btn" type="button" id="expGo">Save file</button><button class="btn" type="button" id="expClose">Close</button></div>
+        <p class="hint" id="expMsg" role="status"></p>
+      </section>
       <details class="keyd" id="keyd" open><summary>Drawing key</summary>
       <ul class="legend" aria-label="Drawing key">
         <li><svg width="30" height="16" aria-hidden="true"><line x1="1" y1="8" x2="29" y2="8" stroke="#2c455d" stroke-width="5"/></svg>Power edge (back of table)</li>
@@ -967,7 +1007,8 @@ svg .hl{animation:pulse 1s ease-in-out 4}
         <li id="lgPT" hidden><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="#fff" stroke="#416180" stroke-width="3"/></svg><span id="lgPTtext">Extra connector</span></li>
         <li><svg width="18" height="18" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="2" fill="#2c455d"/><text x="9" y="13.5" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">S</text></svg>Starting power</li>
         <li><svg width="22" height="16" aria-hidden="true"><rect x="2" y="3" width="18" height="10" rx="2" fill="#1d1f20"/></svg>Desk power unit</li>
-        <li id="lgJump" hidden><svg width="30" height="16" aria-hidden="true"><line x1="1" y1="8" x2="22" y2="8" stroke="#1d1f20" stroke-width="2.2"/><circle cx="25" cy="8" r="3.2" fill="#fff" stroke="#1d1f20" stroke-width="1.5"/></svg><span id="lgJumpText">Jumper</span></li>
+        <li id="lgJump" hidden><svg width="30" height="16" aria-hidden="true"><line x1="1" y1="8" x2="22" y2="8" stroke="#416180" stroke-width="3" stroke-dasharray="6 3"/><circle cx="25" cy="8" r="3.2" fill="#fff" stroke="#1d1f20" stroke-width="1.5"/></svg><span id="lgJumpText">Jumper</span></li>
+        <li id="lgJoint" hidden><svg width="18" height="18" aria-hidden="true"><line x1="0" y1="9" x2="18" y2="9" stroke="#416180" stroke-width="3" stroke-dasharray="6 3"/><circle cx="9" cy="9" r="3.6" fill="#fff" stroke="#1d1f20" stroke-width="1.5"/></svg><span id="lgJointText">Plug joint</span></li>
         <li><svg width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="#fff" stroke="#1d1f20" stroke-width="2"/><line x1="7" y1="6.5" x2="7" y2="11" stroke="#1d1f20" stroke-width="2"/><line x1="13" y1="6.5" x2="13" y2="11" stroke="#1d1f20" stroke-width="2"/></svg>Wall outlet</li>
         <li id="lgFloor" hidden><svg width="20" height="20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="2" fill="#fff" stroke="#1d1f20" stroke-width="2"/><circle cx="10" cy="10" r="4" fill="#1d1f20"/></svg>Floor box (power from the floor)</li>
         <li><svg width="22" height="12" aria-hidden="true"><rect x="2" y="2" width="18" height="8" rx="4" fill="#e9e9ea" stroke="#6f7275"/></svg>Chair side</li>
@@ -1136,7 +1177,7 @@ svg .hl{animation:pulse 1s ease-in-out 4}
       <li id="src-B1"><b>B1</b><span><a target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20kits%20cut%20sheet%20%28rev%20V0726%29.pdf#page=1">Byrne Interlink iQ Kits, Training Tables cut sheet</a>. Rev V0726. <span class="pub">Published at www.byrne.com/mwdownloads/download/link/id/1269</span></span></li>
       <li id="src-B2"><b>B2</b><span><a target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20installation%20IS06577%20%28Dec%202020%29.pdf#page=1">Byrne installation instructions IS06577, Interlink iQ kit</a>. Dec 18, 2020. <span class="pub">Published at www.byrne.com/mwdownloads/download/link/id/638</span></span></li>
     </ol>
-    <p class="foot">Sources checked 2026-11-27. Build 2026-12-05.8.</p>
+    <p class="foot">Sources checked 2026-11-27. Build 2026-12-05.9.</p>
   </div>
 </div>
 
@@ -3084,7 +3125,7 @@ if (typeof globalThis !== 'undefined') globalThis.INTERLINK_ENGINE = INTERLINK_E
 </script>
 <script>
 "use strict";
-const BUILD_VERSION = '2026-12-05.8';
+const BUILD_VERSION = '2026-12-05.9';
 (function () {
 const ENG = window.INTERLINK_ENGINE;
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
@@ -3421,6 +3462,18 @@ function moduleCordParts(m, conns) {
   const j = m.jumper && Array.isArray(m.joint) && m.joint.length === 2 && m.joint.every(Number.isFinite) ? m.joint : null;
   return j ? { cord: [j, p[2]], jump: [p[0], p[1], j] } : { cord: p, jump: null };
 }
+// Plug joints on a run's cable line (engine points, as the 3D view draws them): where a 72 in Byrne-style link's 12 in
+// jumper meets its 60 in kit cord (l.joint), and where the starter's tail meets its 12 in extension (starter.joint)
+function okPt(p) { return Array.isArray(p) && p.length === 2 && p.every(Number.isFinite) ? p : null; }
+function runJoints(rn) {
+  return rn.links.map(l => okPt(l.joint)).concat([okPt(rn.starter && rn.starter.joint)]).filter(Boolean);
+}
+// the drawing key's words for those joints ('' when the layout has none)
+function jointText(R) {
+  const link = R.runs.some(rn => rn.links.some(l => okPt(l.joint))), tail = R.runs.some(rn => okPt(rn.starter && rn.starter.joint));
+  if (!link && !tail) return '';
+  return 'Plug joint on the cable line: ' + [link ? 'a 12 in jumper meets the 60 in kit cord' : '', tail ? 'the starter\'s tail meets its 12 in extension' : ''].filter(Boolean).join('; ');
+}
 // the desk unit cord lengths the engine set, in words: the plain cord, and on a one-trunk pod's facing row the cord plus jumper
 function byrneCordText(R) {
   const ms = R.runs.flatMap(rn => rn.modules), plain = ms.find(m => !m.jumper), jm = ms.find(m => m.jumper);
@@ -3666,7 +3719,8 @@ function planMarkup(u) {
     rn.modules.forEach(m => {
       const q = moduleCordParts(m, conns); if (!q) return;
       o.push('<polyline points="' + pts(q.cord) + '" fill="none" stroke="' + c + '" stroke-width="1.5"' + ns + '/>');
-      if (q.jump) o.push('<g><polyline points="' + pts(q.jump) + '" fill="none" stroke="#1d1f20" stroke-width="2.2"' + ns + '/><circle cx="' + n2(q.cord[0][0]) + '" cy="' + n2(q.cord[0][1]) + '" r="' + n2(r * .45) + '" fill="#fff" stroke="#1d1f20" stroke-width="1.5"' + ns + '/></g>');
+      // the jumper is an extension part like the run's cables: drawn in the run's cable style; the ring is the plug joint
+      if (q.jump) o.push('<g><polyline points="' + pts(q.jump) + '" fill="none" stroke="' + c + '" stroke-width="3" stroke-dasharray="8 5"' + ns + '/><circle cx="' + n2(q.cord[0][0]) + '" cy="' + n2(q.cord[0][1]) + '" r="' + n2(r * .45) + '" fill="#fff" stroke="#1d1f20" stroke-width="1.5"' + ns + '/></g>');
     });
     o.push('<polyline' + refsAttr(['run' + rn.id, 'runs']) + ' points="' + pts([[rn.starter.x, rn.starter.y], [rn.connectors[0].x, rn.connectors[0].y]]) + '" fill="none" stroke="' + c + '" stroke-width="3" stroke-dasharray="8 5"' + ns + '/>');
     rn.links.forEach(l => {
@@ -3674,6 +3728,7 @@ function planMarkup(u) {
       // the slack loop (when the cable has more than 2-3/8 in to spare, as the 3D view draws it): a ring where it hangs
       if (l.coil && l.slack > 60 / 25.4) o.push('<circle cx="' + n2(l.coil[0]) + '" cy="' + n2(l.coil[1]) + '" r="2.2" fill="none" stroke="' + c + '" stroke-width="1.2"' + ns + '/>');
     });
+    runJoints(rn).forEach(j => o.push('<circle cx="' + n2(j[0]) + '" cy="' + n2(j[1]) + '" r="' + n2(r * .45) + '" fill="#fff" stroke="#1d1f20" stroke-width="1.5"' + ns + '/>'));
     // cable clips: 17 x 35 mm bodies, the long side along the cable
     (rn.clips || []).forEach(k => {
       const a = Math.atan2(k.along[1], k.along[0]) * 180 / Math.PI;
@@ -3863,7 +3918,7 @@ function isoMarkup(u) {
       o.push('<polyline points="' + pp(q.cord.map(p => isoP(p[0], p[1], TOP))) + '" fill="none" stroke="' + c + '" stroke-width="1.2"' + ns + '/>');
       if (q.jump) {
         const j = isoP(q.cord[0][0], q.cord[0][1], TOP);
-        o.push('<polyline points="' + pp(q.jump.map(p => isoP(p[0], p[1], TOP))) + '" fill="none" stroke="#1d1f20" stroke-width="1.8"' + ns + '/><circle cx="' + j[0].toFixed(1) + '" cy="' + j[1].toFixed(1) + '" r="' + (rr * .45).toFixed(2) + '" fill="#fff" stroke="#1d1f20" stroke-width="1.3"' + ns + '/>');
+        o.push('<polyline points="' + pp(q.jump.map(p => isoP(p[0], p[1], TOP))) + '" fill="none" stroke="' + c + '" stroke-width="2.5" stroke-dasharray="8 5"' + ns + '/><circle cx="' + j[0].toFixed(1) + '" cy="' + j[1].toFixed(1) + '" r="' + (rr * .45).toFixed(2) + '" fill="#fff" stroke="#1d1f20" stroke-width="1.3"' + ns + '/>');
       }
     });
     rn.connectors.forEach(k => {
@@ -3872,6 +3927,8 @@ function isoMarkup(u) {
       o.push(k.kind === 'feed' ? '<circle' + refsAttr([k.id, 'run' + rn.id]) + ' cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + rr.toFixed(2) + '" fill="' + c + '" stroke="#fff" stroke-width="1.5"' + ns + '/>'
         : '<circle' + refsAttr([k.id, 'pass', 'run' + rn.id]) + ' cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (rr * .85).toFixed(2) + '" fill="#fff" stroke="' + c + '" stroke-width="3"' + ns + '/>');
     });
+    runJoints(rn).forEach(jp => { const j = isoP(jp[0], jp[1], TOP);
+      o.push('<circle cx="' + j[0].toFixed(1) + '" cy="' + j[1].toFixed(1) + '" r="' + (rr * .45).toFixed(2) + '" fill="#fff" stroke="#1d1f20" stroke-width="1.3"' + ns + '/>'); });
     rn.modules.forEach(m => {
       const s = modRect(m), h = st.power === 'clamp' ? 3 : .05, x0 = m.x - s.w / 2, x1 = m.x + s.w / 2, y0 = m.y - s.h / 2, y1 = m.y + s.h / 2;
       let g = '<polygon points="' + pp([isoP(x0, y0, TOP + h), isoP(x1, y0, TOP + h), isoP(x1, y1, TOP + h), isoP(x0, y1, TOP + h)]) + '" fill="#1d1f20" stroke="#fff" stroke-width="1"' + ns + '/>';
@@ -3963,6 +4020,7 @@ function paint3d() {
   $('.stage').classList.toggle('r3on', on);
   $$('#v3dViews [data-cam]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cam === R3.cam)));
   $('#v3dSee').setAttribute('aria-pressed', String(R3.see !== false));
+  if (!on && !$('#expPanel').hidden) showExport(false);   // the export panel belongs to the live 3D view
   const t = !iso ? '' : (R3.status === 'loading' || R3.status === 'inited') ? R3TEXT.loading : R3.status === 'failed' ? (R3.reason === 'webgl' ? R3TEXT.webgl : R3TEXT.other) : '';
   const n = $('#v3dNote'); if (n.textContent !== t) n.textContent = t; n.hidden = !t;
   gestureText();
@@ -3980,7 +4038,7 @@ function want3d() {
   if (!api) { if (document.readyState === 'complete') r3fail('module'); return; }   // the module runs after the page is read; see 'interlink3d'
   if (R3.status === 'idle') {
     R3.status = 'loading'; paint3d();
-    api.init($('#v3d'), { inset: 66, onError: why => { if (why !== 'three') r3fail(why); } }).then(r => {
+    api.init($('#v3d'), { inset: 66, onError: why => { if (why !== 'three') r3fail(why); }, onHand: () => { $('#expView').value = ''; } }).then(r => {
       if (!r.ok) { r3fail(r.reason); return; }
       R3.status = 'inited'; send3d();
     }, () => r3fail('error'));
@@ -4001,9 +4059,90 @@ function send3d() {
 }
 $('#v3dViews').addEventListener('click', e => {
   if (e.target.closest('#v3dSee')) { if (!r3live()) return; R3.see = R3.see === false; send3d(); paint3d(); return; }   // see-through tops on or off
+  if (e.target.closest('#v3dExp')) { if (r3live()) showExport($('#expPanel').hidden); return; }
   const b = e.target.closest('[data-cam]'); if (!b || !r3live()) return;
   R3.cam = b.dataset.cam; R3api().setView(R3.cam); paint3d();
 });
+
+/* ---------- export the 3D view (PNG, or a one-page PDF) ----------
+   A built-in view not moved by hand is fitted to the picture's size; a view moved by hand keeps its camera (capture in view3d). PNG at the chosen size; PDF: a Letter or Tabloid landscape page with the picture (JPEG) and one caption line,
+   written here (no library): one page, one image, the standard Helvetica font. */
+function showExport(on, back) {
+  $('#expPanel').hidden = !on; $('#v3dExp').setAttribute('aria-expanded', String(on));
+  if (on) { $('#expView').value = ''; expSizes(); $('#expMsg').textContent = ''; }
+  else if (back) $('#v3dExp').focus({ preventScroll: true });   // closed from inside the panel: focus back to the button that opened it
+}
+// sizes the device cannot draw are switched off (the graphics card's largest picture)
+function expSizes() {
+  const cap = r3live() ? R3api().largest() : 0;
+  $$('#expSize option').forEach(o => { const s = expDims(o.value); o.disabled = !s || s.w > cap || s.h > cap; });
+  const sel = $('#expSize'); if (sel.selectedOptions[0] && sel.selectedOptions[0].disabled) { const ok = $$('#expSize option').filter(o => !o.disabled); if (ok.length) sel.value = ok[ok.length - 1].value; }
+}
+function expDims(v) {
+  const m = /^(\d{3,4})x(\d{3,4})$/.exec(v); if (m) return { w: +m[1], h: +m[2] };
+  const s = /^screen(4000|8000)$/.exec(v); if (!s) return null;
+  const el = $('#v3d'), sw = el.clientWidth || 16, sh = el.clientHeight || 9, w = +s[1];
+  return { w, h: Math.max(64, Math.round(w * sh / sw)) };
+}
+const EXP_VIEW_NAME = { iso: 'angle-front', iso2: 'angle-back', top: 'top', front: 'front', back: 'back', left: 'left', right: 'right' };
+function fileSafe(t) { return String(t || '').normalize('NFKD').replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60); }
+$('#expView').addEventListener('change', () => {
+  const v = $('#expView').value; if (!v || !r3live() || !EXP_VIEW_NAME[v]) return;
+  R3.cam = v; R3api().setView(v); paint3d();
+});
+$('#expClose').onclick = () => showExport(false, true);
+$('#expGo').onclick = () => {
+  const msg = $('#expMsg');
+  if (!r3live()) { msg.textContent = 'The 3D model is not showing, so there is nothing to export.'; return; }
+  const d = expDims($('#expSize').value), fmt = $('#expFmt').value, pdf = fmt === 'pdf-letter' || fmt === 'pdf-tabloid';
+  if (!d) return;
+  const shot = R3api().capture({ width: d.w, height: d.h, type: pdf ? 'image/jpeg' : 'image/png', quality: 0.92 });
+  if (!shot || !/^data:image\/(png|jpeg);base64,/.test(shot.url)) { msg.textContent = 'This device could not draw a picture that size. Pick a smaller size.'; return; }
+  const bytes = b64Bytes(shot.url.slice(shot.url.indexOf(',') + 1));
+  if (pdf && !(bytes[0] === 0xFF && bytes[1] === 0xD8)) { msg.textContent = 'This browser could not make the JPEG picture for the PDF. Save a PNG instead.'; return; }
+  const vname = EXP_VIEW_NAME[R3api().view()] || 'view';   // a view moved by hand is just 'view'
+  const base = [fileSafe(jobName()) || 'INTERLINK', fileSafe(curName()), vname, shot.width + 'x' + shot.height].filter(Boolean).join('_');
+  const caption = [jobName(), P.title, $('#sub').textContent, 'Build ' + BUILD_VERSION, today()].filter(Boolean).join(' - ');
+  const blob = pdf ? new Blob([pdfWithJpeg(bytes, shot.width, shot.height, fmt === 'pdf-tabloid' ? [1224, 792] : [792, 612], caption)], { type: 'application/pdf' })
+    : new Blob([bytes], { type: 'image/png' });
+  saveBlob(base + (pdf ? '.pdf' : '.png'), blob);
+  msg.textContent = 'Saved ' + base + (pdf ? '.pdf' : '.png') + ' (' + shot.width + ' × ' + shot.height + ' px, ' + (blob.size / 1048576).toFixed(1) + ' MB).';
+};
+function b64Bytes(b64) { const s = atob(b64), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+function saveBlob(name, blob) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+/* PDF text: printable ASCII only (the standard font's plain encoding), with \ ( ) escaped; anything else becomes '?' */
+function pdfText(t) {
+  return String(t).replace(/[·•–—]/g, '-').replace(/×/g, 'x').replace(/[^\x20-\x7e]/g, '?').slice(0, 200).replace(/[\\()]/g, c => '\\' + c);
+}
+/* One landscape page (size in points) with the JPEG fitted inside 0.5 in margins above a caption line. */
+function pdfWithJpeg(jpeg, w, h, page, caption) {
+  const enc = s => new TextEncoder().encode(s), [pw, ph] = page, m = 36, capH = 18;
+  const k = Math.min((pw - 2 * m) / w, (ph - 2 * m - capH) / h), iw = w * k, ih = h * k, ix = (pw - iw) / 2, iy = m + capH + (ph - 2 * m - capH - ih) / 2;
+  const f = x => x.toFixed(2);
+  const content = 'q ' + f(iw) + ' 0 0 ' + f(ih) + ' ' + f(ix) + ' ' + f(iy) + ' cm /Im1 Do Q\nBT /F1 9 Tf ' + f(m) + ' ' + f(m + 4) + ' Td (' + pdfText(caption) + ') Tj ET\n';
+  const objs = [
+    enc('<< /Type /Catalog /Pages 2 0 R >>'),
+    enc('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'),
+    enc('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pw + ' ' + ph + '] /Resources << /XObject << /Im1 4 0 R >> /Font << /F1 6 0 R >> >> /Contents 5 0 R >>'),
+    [enc('<< /Type /XObject /Subtype /Image /Width ' + w + ' /Height ' + h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpeg.length + ' >>\nstream\n'), jpeg, enc('\nendstream')],
+    enc('<< /Length ' + enc(content).length + ' >>\nstream\n' + content + 'endstream'),
+    enc('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'),
+    enc('<< /Producer (INTERLINK Power Configurator ' + pdfText(BUILD_VERSION) + ') /Title (' + pdfText(caption) + ') >>')
+  ];
+  const parts = [enc('%PDF-1.4\n%\xe2\xe3\xcf\xd3\n')], offs = []; let pos = parts[0].length;
+  objs.forEach((o, i) => {
+    offs.push(pos);
+    [enc((i + 1) + ' 0 obj\n')].concat(Array.isArray(o) ? o : [o], [enc('\nendobj\n')]).forEach(p => { parts.push(p); pos += p.length; });
+  });
+  const xref = 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n' + offs.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('') +
+    'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R /Info ' + objs.length + ' 0 R >>\nstartxref\n' + pos + '\n%%EOF\n';
+  parts.push(enc(xref));
+  return new Blob(parts);
+}
 window.addEventListener('interlink3d', () => { if (view === 'iso') want3d(); });
 window.addEventListener('load', () => { if (view === 'iso') want3d(); });
 function moveOutlet(e) {
@@ -4308,9 +4447,10 @@ function paintResults() {
   $('#lgPT').hidden = !hasExtra;
   // the plan draws a slack loop only where a link has one (stock cables); Byrne-style kit cords lie flat, never coiled
   $('#lgSlack').hidden = !P.runs.some(r => r.links.some(l => l.coil && l.slack > 60 / 25.4));
-  const jm =P.runs.flatMap(r => r.modules).find(m => m.jumper);
+  const jm = P.runs.flatMap(r => r.modules).find(m => m.jumper);
   $('#lgJump').hidden = !jm;
   if (jm) $('#lgJumpText').textContent = frac(jm.jumper) + ' in jumper (facing row) to the unit\'s own ' + frac(jm.cord) + ' in cord; ring = plug joint';
+  const jt = jointText(P); $('#lgJoint').hidden = !jt; if (jt) $('#lgJointText').textContent = jt;
   if (hasExtra) {
     const kinds = []; P.runs.forEach(r => r.connectors.forEach(c => { if (c.kind === 'corner' && kinds.indexOf('corner') < 0) kinds.push('corner'); if (c.kind === 'pass' && kinds.indexOf('pass') < 0) kinds.push('pass'); }));
     $('#lgPTtext').textContent = 'Extra connector (' + kinds.map(k => k === 'corner' ? 'at a corner' : (P.state.W === 84 ? 'between 84 in tables' : 'no power unit')).join(', ') + ')';
@@ -4539,15 +4679,23 @@ function installPlan(upt, range) {
   // cable line and wall cord per run: run color and line style
   R.runs.forEach((rn, i) => {
     const col = RUNCOL[i % RUNCOL.length], dash = runDash(i, k);
+    // the starter's tail to connector 1 (through its 12 in extension on 72 in Byrne-style tables), then the links
+    o.push('<polyline points="' + pts([[rn.starter.x, rn.starter.y], [rn.connectors[0].x, rn.connectors[0].y]]) + '" fill="none" stroke="' + col + '" stroke-width="' + n2(2.2 * k) + '"' + dash + '/>');
     rn.links.forEach(l => o.push('<polyline points="' + pts(l.points) + '" fill="none" stroke="' + col + '" stroke-width="' + n2(2.2 * k) + '"' + dash + '/>'));
     o.push('<polyline points="' + pts(rn.starter.cord.points) + '" fill="none" stroke="' + col + '" stroke-width="' + n2(1.4 * k) + '"/>');
   });
-  // facing-row jumpers of a one-trunk pod: black, from the connector to the plug joint at the seam (open ring)
+  // facing-row jumpers of a one-trunk pod: an extension part, in the run's cable style, from the connector to the plug joint at
+  // the seam; open rings at every plug joint (those, the 72 in link jumpers' and the starter tail's)
   const iconns = connAll(R);
-  R.runs.forEach(rn => rn.modules.forEach(md => {
-    const q = moduleCordParts(md, iconns); if (!q || !q.jump) return;
-    o.push('<polyline points="' + pts(q.jump) + '" fill="none" stroke="#000" stroke-width="' + n2(1.2 * k) + '"/><circle cx="' + n2(q.cord[0][0]) + '" cy="' + n2(q.cord[0][1]) + '" r="' + n2(1.1 * k) + '" fill="#fff" stroke="#000" stroke-width="' + n2(.6 * k) + '"/>');
-  }));
+  const ring = p => '<circle cx="' + n2(p[0]) + '" cy="' + n2(p[1]) + '" r="' + n2(1.1 * k) + '" fill="#fff" stroke="#000" stroke-width="' + n2(.6 * k) + '"/>';
+  R.runs.forEach((rn, i) => {
+    const col = RUNCOL[i % RUNCOL.length], dash = runDash(i, k);
+    rn.modules.forEach(md => {
+      const q = moduleCordParts(md, iconns); if (!q || !q.jump) return;
+      o.push('<polyline points="' + pts(q.jump) + '" fill="none" stroke="' + col + '" stroke-width="' + n2(2.2 * k) + '"' + dash + '/>' + ring(q.cord[0]));
+    });
+    runJoints(rn).forEach(j => o.push(ring(j)));
+  });
   // desk power units at their spots, over the cable line (drawn at least 9 x 4.5 pt so they read; the back side stays on the back edge)
   R.runs.forEach(rn => rn.modules.forEach(md => {
     const t = tById(md.table), v = t ? SV[t.back] : [0, -1], s = modRect(md), alongX = md.axis === 'x';
@@ -4677,7 +4825,9 @@ function planKey() {
   k.push(st.power === 'clamp' ? [keySvg('<rect x="4" y="3" width="22" height="12" fill="#fff" stroke="#000" stroke-width="2"/><path d="M4 3l22 12M26 3L4 15" stroke="#000" stroke-width="1.3"/>'), 'Desk power unit, clamped on the back edge']
     : [keySvg('<rect x="4" y="4" width="22" height="10" rx="2" fill="#b9b9b9" stroke="#000" stroke-width="2"/>'), 'Built-in desk power unit']);
   if (hasJumpers(P)) { const jm = P.runs.flatMap(rn => rn.modules).find(m => m.jumper);
-    k.push([keySvg('<line x1="1" y1="9" x2="22" y2="9" stroke="#000" stroke-width="2"/><circle cx="24" cy="9" r="3.2" fill="#fff" stroke="#000" stroke-width="1.4"/>'), esc(frac(jm.jumper)) + ' in jumper, facing row: from the connector to the unit\'s own ' + esc(frac(jm.cord)) + ' in cord (ring = plug joint at the seam)']); }
+    k.push([keySvg('<line x1="1" y1="9" x2="22" y2="9" stroke="' + RUNCOL[0] + '" stroke-width="2.4"/><circle cx="24" cy="9" r="3.2" fill="#fff" stroke="#000" stroke-width="1.4"/>'), esc(frac(jm.jumper)) + ' in jumper, facing row: from the connector to the unit\'s own ' + esc(frac(jm.cord)) + ' in cord (ring = plug joint at the seam)']); }
+  const jt = jointText(P);
+  if (jt) k.push([keySvg('<line x1="1" y1="9" x2="29" y2="9" stroke="' + RUNCOL[0] + '" stroke-width="2.4"/><circle cx="15" cy="9" r="3.6" fill="#fff" stroke="#000" stroke-width="1.4"/>'), esc(jt)]);
   if (P.outlets.kind === 'floor') k.push([keySvg('<rect x="7.5" y="1.5" width="15" height="15" rx="2" fill="#fff" stroke="#000" stroke-width="1.8"/><circle cx="15" cy="9" r="3.6" fill="#000"/>'), 'Floor box (power from the floor), under the table']);
   else k.push([keySvg('<circle cx="15" cy="9" r="7.5" fill="#fff" stroke="#000" stroke-width="1.8"/><line x1="12" y1="5.5" x2="12" y2="10.5" stroke="#000" stroke-width="1.8"/><line x1="18" y1="5.5" x2="18" y2="10.5" stroke="#000" stroke-width="1.8"/>'), 'Wall outlet']);
   P.runs.forEach((rn, i) => {
@@ -5105,6 +5255,7 @@ let T = null, OrbitControls = null;           // three.js namespace and controls
 let host = null, renderer = null, scene = null, camera = null, controls = null, world = null, ro = null;
 let base = '', options = {}, meshPromise = null, geoms = null, edgeGeoms = null, mats = null;
 let lastPlan = null, lastFoot = '', frameReq = 0, buildSeq = 0, viewName = 'iso', disposed = false, sceneBox = null;
+let handSet = false;   // the camera was set by hand since the last built-in view (capture keeps it exactly)
 let cordLog = [];   // per desk power unit: the drawn cord length from its exit to the plug (mm), for checking slack
 let sceneLog = null;   // plain data of the last scene for inspect(): tables, cords and parts
 
@@ -5142,9 +5293,13 @@ export async function init(container, opts) {
   camera = new T.PerspectiveCamera(38, 1, 20, 200000);
   controls = new OrbitControls(camera, cv);
   controls.enableDamping = false; controls.maxPolarAngle = Math.PI / 2 - 0.02; controls.screenSpacePanning = true;
+  // arrow keys (with Ctrl or Shift: turn) move the camera without the controls' 'start' event: count them as set by hand.
+  // Registered before the controls' own key listener, so the flag is set before the camera moves.
+  cv.addEventListener('keydown', e => { if (/^Arrow/.test(e.code || e.key || '')) { handSet = true; if (options.onHand) options.onHand(); } });
   controls.listenToKeyEvents(cv);                 // arrow keys pan while the canvas has focus
   controls.keyPanSpeed = 20;
   controls.addEventListener('change', requestRender);
+  controls.addEventListener('start', () => { handSet = true; if (options.onHand) options.onHand(); });   // the user turned, moved or zoomed the view by hand
   scene.add(new T.HemisphereLight(0xffffff, 0x6d7078, 1.25));
   scene.add(new T.AmbientLight(0xffffff, 0.25));
   const sun = new T.DirectionalLight(0xffffff, 1.9); sun.position.set(-3000, 7000, 4500); scene.add(sun);
@@ -5590,12 +5745,14 @@ function build(plan) {
   });
 
   const boxesDone = {};   // runs that share one floor box draw it once
-  /* Byrne-style cabling draws the vendor power parts (when their models loaded) in their colors (owner, 2026-12-04): black
-     connector, starter and GST plugs, red reset switch, orange extension cables and starter cords, white built-in unit with
-     its white cord and plug. A cable too short for its route is drawn black. */
-  const RL = !!(plan.state && plan.state.cabling === 'byrne' && geoms && geoms.parts);
+  /* Every layout draws the vendor power parts when their models loaded (RL): the real connector, GST plugs A and B, starter
+     with its tail plug and reset switch, wall plug and built-in unit, in their colors (owner, 2026-12-04): black connector,
+     starter and GST plugs, red reset switch, white built-in unit with its white cord and plug. Without the models the parts
+     are plain blocks. Cable color: orange extension cables and starter cords with Byrne-style cabling, red with stock cables.
+     A cable too short for its route is drawn black. */
+  const RL = !!(geoms && geoms.parts), BYR = !!(plan.state && plan.state.cabling === 'byrne');
   const realPart = (key, mat) => { const m = new T.Mesh(geoms.parts[key], mat); m.userData.shared = true; return m; };
-  const trunkMat = RL ? mats.cableOrange : mats.cableRed, warnMat = mats.cableBlack, plugMat = RL ? mats.partBlack : mats.plugRed;
+  const trunkMat = BYR ? mats.cableOrange : mats.cableRed, warnMat = mats.cableBlack, plugMat = RL ? mats.partBlack : mats.plugRed;
   const portY = RL ? RP.up : PORT_Z, cordOut = RL ? RP.cord : PLUG.L + 8;
   // a plug with its mating face at plan point p, its body and cord leaving along d, at height y
   const plugAt = (p, d, y, type, mat) => { const pg = placed(p[0], p[1], d, y); pg.add(RL ? realPart(type === 'B' ? 'plugB' : type === 'tail' ? 'tail' : 'plugA', mat) : makePlug(mat)); world.add(pg); return pg; };
@@ -5893,17 +6050,22 @@ function splitPath(pts, s) {
 function dedupe(pts) { const out = []; pts.forEach(p => { if (!out.length || out[out.length - 1].distanceTo(p) > 2) out.push(p); }); return out; }
 
 /* ---------- views ---------- */
+/* The built-in views, as the direction from the layout's center toward the camera (scene axes: x = plan x to the right,
+   y up, z = plan y toward the viewer). iso and iso2 look down 30 degrees across a corner, like the page's 3D drawing. */
+const VIEW_DIRS = {   // plain numbers: three.js loads only in init()
+  iso: [1, 0.816, 1], iso2: [-1, 0.816, -1], top: [0, 1, 0.02],
+  front: [0, 0.32, 1], back: [0, 0.32, -1], left: [-1, 0.32, 0], right: [1, 0.32, 0]
+};
+export const VIEWS = Object.freeze(Object.keys(VIEW_DIRS));
 export function setView(name) {
   if (!renderer || !sceneBox || sceneBox.isEmpty()) { viewName = name || viewName; return; }
-  viewName = name || 'iso';
+  viewName = name || 'iso'; handSet = false;
   const b = sceneBox; const c = b.getCenter(new T.Vector3()); const size = b.getSize(new T.Vector3());
   const target = V(c.x, Z_UNDER * 0.6, c.z);
   /* same orientation as the page's plan and 3D drawings: plan x to the right, plan y toward the viewer.
      ISO looks down 30 degrees from the plan's lower right, like the drawing. */
-  let dir;
-  if (viewName === 'top') dir = V(0, 1, 0.02);
-  else if (viewName === 'front') dir = V(0, 0.32, 1);
-  else dir = V(1, 0.816, 1);
+  if (!Object.prototype.hasOwnProperty.call(VIEW_DIRS, viewName)) viewName = 'iso';
+  const dir = V(...VIEW_DIRS[viewName]);
   dir.normalize();
   let dist = fitDistance(b, dir, target);
   /* perspective makes the near end of a long layout look bigger, so the fitted picture sits off center: move the
@@ -5951,7 +6113,7 @@ export function zoom(f) {
   if (!renderer || !controls) return;
   const off = camera.position.clone().sub(controls.target); const d = off.length() || 1;
   const nd = Math.min(Math.max(d * f, controls.minDistance), controls.maxDistance);
-  camera.position.copy(controls.target).addScaledVector(off, nd / d); controls.update(); requestRender();
+  camera.position.copy(controls.target).addScaledVector(off, nd / d); handSet = true; if (options.onHand) options.onHand(); controls.update(); requestRender();
 }
 
 /* ---------- render ---------- */
@@ -6000,6 +6162,48 @@ export async function exportScene(GLTFExporter, opts) {
     if (renderer && world === w) renderNow();
   }
 }
+/* capture(o): the view as the user has it (camera set by a built-in view, by hand or both), rendered off screen at
+   o.width x o.height pixels. Whatever is on screen stays in the picture: a wider picture shows more at the sides, a taller
+   one more above and below. A built-in view not moved by hand is fitted to the picture's shape instead. o.type 'image/png' (default) or 'image/jpeg' (o.quality 0.5 to 1). The size is capped by the
+   device's graphics limits (largest() reports them); null when the browser gives a smaller drawing buffer or cannot encode the picture. Returns { url, width, height } or null; the screen view is untouched. */
+export function largest() {
+  if (!renderer) return 0;
+  const gl = renderer.getContext(), vp = gl.getParameter(gl.MAX_VIEWPORT_DIMS) || [4096, 4096];
+  return Math.min(8192, gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) || 4096, vp[0], vp[1]);
+}
+export function capture(o) {
+  if (!renderer || !camera || !scene || !o) return null;
+  const cap = largest(), w = Math.round(Number(o.width)), h = Math.round(Number(o.height));
+  if (!(w >= 64 && h >= 64 && w <= cap && h <= cap)) return null;
+  const type = o.type === 'image/jpeg' ? 'image/jpeg' : 'image/png', q = Math.min(1, Math.max(0.5, Number(o.quality) || 0.92));
+  const keep = { fov: camera.fov, aspect: camera.aspect, pr: renderer.getPixelRatio(), pos: camera.position.clone(), q: camera.quaternion.clone(), up: camera.up.clone(),
+    target: controls.target.clone(), minD: controls.minDistance, maxD: controls.maxDistance, inset: options.inset, hand: handSet }, size = renderer.getSize(new T.Vector2());
+  try {
+    const a1 = w / h, a0 = keep.aspect || a1;
+    if (!handSet && sceneBox && !sceneBox.isEmpty()) {
+      // still on a built-in view: fit the layout to the picture's own shape (no room kept for the page's buttons)
+      camera.aspect = a1; camera.updateProjectionMatrix(); options.inset = 0; setView(viewName);
+    } else {
+      // set by hand: the same camera; keep the vertical field when the picture is wider than the screen, else widen it
+      camera.fov = a1 >= a0 ? keep.fov : 2 * Math.atan(Math.tan(keep.fov * Math.PI / 360) * a0 / a1) * 180 / Math.PI;
+      camera.aspect = a1; camera.updateProjectionMatrix();
+    }
+    renderer.setPixelRatio(1); renderer.setSize(w, h, false);
+    // a browser may give a smaller drawing buffer than asked (canvas area limits, memory): then the picture would be cropped
+    const gl = renderer.getContext();
+    if (gl.isContextLost() || gl.drawingBufferWidth !== w || gl.drawingBufferHeight !== h) return null;
+    fitClip(); renderer.render(scene, camera);
+    const url = renderer.domElement.toDataURL(type, q);
+    if (!url.startsWith('data:' + type + ';base64,')) return null;   // the browser could not encode it (some return 'data:,')
+    return { url, width: gl.drawingBufferWidth, height: gl.drawingBufferHeight };
+  } finally {
+    options.inset = keep.inset; camera.position.copy(keep.pos); camera.quaternion.copy(keep.q); camera.up.copy(keep.up);
+    controls.target.copy(keep.target); controls.minDistance = keep.minD; controls.maxDistance = keep.maxD;
+    camera.fov = keep.fov; camera.aspect = keep.aspect; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); handSet = keep.hand;
+    renderer.setPixelRatio(keep.pr); renderer.setSize(size.x, size.y, false); controls.update(); renderNow();
+  }
+}
+export function view() { return handSet ? '' : viewName; }   // the built-in view on screen, '' once moved by hand
 export function snapshot() { if (!renderer) return null; renderNow(); return renderer.domElement.toDataURL('image/png'); }
 /* A framed still from a given camera, as an offline render job aims it: from and to in scene mm (x, height, z, as inspect()
    reports), lens in mm on a 36 mm wide frame, width x height pixels (16:9 for a render tier). The view the user has is put back
@@ -6037,7 +6241,7 @@ export function dispose() {
   renderer = null; scene = null; camera = null; host = null; lastFoot = ''; lastPlan = null; sceneBox = null;
   /* the loaded table meshes stay cached (geoms, meshPromise) so reopening the view does not download them again */
 }
-window.INTERLINK_3D = { init, update, setView, fit, zoom, snapshot, frameShot, cordLengths, inspect, exportScene, supported, dispose };
+window.INTERLINK_3D = { init, update, setView, fit, zoom, snapshot, frameShot, capture, largest, view, VIEWS, cordLengths, inspect, exportScene, supported, dispose };
 window.dispatchEvent(new Event('interlink3d'));
 </script>
 </body>
