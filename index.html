@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BUILD_VERSION 2026-12-05.9 -->
+<!-- BUILD_VERSION 2026-12-05.10 -->
 <!-- INTERLINK Power Configurator, Conklin Office Furniture.
      Source file: app_build/src/index.src.html. Build with tools/build_app.py, which inlines the
      layout engine (app_build/engine.js), the Barlow fonts and the part pictures into app_build/index.html.
@@ -43,6 +43,7 @@
      2026-12-05.7  Code review fixes: a saved job with no cabling setting (made before Byrne-style cabling) opens with stock cables again; Byrne-style cabling is for desk units at the center spot only (a left or right spot keeps stock cables, with the reason shown; Byrne comparison mode sets the center spot and locks it); the How to install page gives the Byrne-style steps (connector beside its unit, starter on the cable line, kit cords, spare laid flat, never coiled or bundled, unplug before a flip, built-in hole center from the back edge); the Byrne rules entry rewritten in plain sentences; no personal names in the page (build check); stage_site holds back the vendor-derived 3D part meshes unless --with-vendor-parts. No length changed.
      2026-12-05.8  Code review fixes 5 to 11: the clamp-on CHECK places built-in units behind the uprights (where they are) and asks for a flip check; Byrne-style kit links get the tight-cable CHECK (under 4 in spare) and the installer says so instead of an S curve; the spacing hint gives the kit cord's spare (60 in: 7-1/2 in butted; 72 in: 13 in) and no longer says the cable will not reach; the plan key hides "Slack loop" when no loop is drawn; 3D: the modesty mesh loads once, the facing-row jumper is drawn in the extension-cable color (black only when too short), the lengthened modesty mesh is welded at its seam (195 open edges closed); unused rules, stale comments and double spaces removed.
      2026-12-05.9  Plan, ISO and installer drawings follow the Byrne-style parts like the 3D view: a ring at every plug joint on the cable line (where a 72 in link's 12 in jumper meets its 60 in kit cord, and where the starter's tail meets its 12 in extension), shown in the drawing keys; the facing-row 12 in jumper is drawn in the run's cable style (it is an extension part), as the 3D view now draws it; the installer drawing draws the cable from the starter to connector 1 (it was missing). 3D view: the real connector, GST plug, starter, wall plug and built-in unit models are drawn in every layout when they load (they were drawn only with Byrne-style cabling; stock layouts keep red cables). Export for the 3D view: start from a built-in view (angle from the front or back, top, front, back, left, right), turn or zoom by hand, then save a PNG (HD, 4K, 8K, or the screen's shape 4000 or 8000 px wide, within the device's graphics limit) or a one-page Letter or Tabloid PDF with a caption line (written in the page, no library). No length changed.
+     2026-12-05.10 3D view: the starter's two cords start where they leave it (owner: the orange cable was gapped going in and coming out). The tail starts at the real model's cord stub (x 76.5, 9.25 mm under the top, 4 mm across) and the wall cord at the body's other end face at the same height (maker's 5CDDCSTART drawing, p. 1: both cords leave the body ends just under the mounting plate); each runs a 20 mm straight lead along the starter before its route. They started 78.3 mm from center, about 4 mm past the mounting ear tips and below them: about 20 mm off the body on the wall side, and beside the tail stub instead of on it. The plain-block starter uses its own cord bosses. No length changed.
 -->
 <html lang="en">
 <head>
@@ -1177,7 +1178,7 @@ svg .hl{animation:pulse 1s ease-in-out 4}
       <li id="src-B1"><b>B1</b><span><a target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20kits%20cut%20sheet%20%28rev%20V0726%29.pdf#page=1">Byrne Interlink iQ Kits, Training Tables cut sheet</a>. Rev V0726. <span class="pub">Published at www.byrne.com/mwdownloads/download/link/id/1269</span></span></li>
       <li id="src-B2"><b>B2</b><span><a target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20installation%20IS06577%20%28Dec%202020%29.pdf#page=1">Byrne installation instructions IS06577, Interlink iQ kit</a>. Dec 18, 2020. <span class="pub">Published at www.byrne.com/mwdownloads/download/link/id/638</span></span></li>
     </ol>
-    <p class="foot">Sources checked 2026-11-27. Build 2026-12-05.9.</p>
+    <p class="foot">Sources checked 2026-11-27. Build 2026-12-05.10.</p>
   </div>
 </div>
 
@@ -3125,7 +3126,7 @@ if (typeof globalThis !== 'undefined') globalThis.INTERLINK_ENGINE = INTERLINK_E
 </script>
 <script>
 "use strict";
-const BUILD_VERSION = '2026-12-05.9';
+const BUILD_VERSION = '2026-12-05.10';
 (function () {
 const ENG = window.INTERLINK_ENGINE;
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
@@ -5223,6 +5224,13 @@ const Z_UNDER = FRAME_H, Z_TOP = FRAME_H + TOP_T;
 const PORT_Z = Z_UNDER - 22, DROP_Z = Z_UNDER - 33;
 const CONN = { flange: 59.5, flangeW: 17, body: 36, depth: 56, height: 39.3, flangeT: 3.5 };
 const START = { body: 131.6, overall: 148.6, width: 46, height: 43.7 };
+/* Where the starter's two cords leave it, in its local frame (x toward connector 1, y up from the underside, z across). The real
+   model (models/part-start.bin) has its 0.1 m tail as a stub 7.5 mm across, 19.25 mm long, from the body face (x 57.25) to x 76.5, centered at y -9.25,
+   z -4.0; the wall cord leaves the other body face (x -57.25) at the same height and offset, just under the mounting plate, as
+   the maker's drawing shows both cords (5CDDCSTART drawing, p. 1). The plain block (makeStart) has its cord bosses ending at +-75.8,
+   y -21.85. Each cable starts at its exit and runs a short straight lead along the starter before its route. */
+const START_EXIT = { real: { tail: [76.5, -9.25, -4.0], wall: [-57.25, -9.25, -4.0] }, block: { tail: [75.8, -21.85, 0], wall: [-75.8, -21.85, 0] } };
+const START_LEAD = 20;   // mm of straight cord out of each exit
 const PLUG = { L: 48, W: 34, H: 20 };
 const SOCK = { w: 157.0, d: 87.0, h: 67.0, lift: 23.1, clampW: 80.0, clampDepth: 35.0 };
 const BUILTIN = { w: 180, d: 70, h: 44, cutW: 140, cutD: 43 };
@@ -5808,6 +5816,11 @@ function build(plan) {
       world.add(g);
       part('starter', run.id, sx, Z_UNDER - START.height / 2, sz, [START.overall, START.height, START.width], axis);
       const half = START.overall / 2;
+      // the two cord exits in scene mm, and the end of each one's straight lead (local x along axis, local z across it)
+      const EX = RL ? START_EXIT.real : START_EXIT.block;
+      const exitAt = (q, lead) => { const lx = q[0] + Math.sign(q[0]) * lead; return V(sx + lx * axis[0] - q[2] * axis[1], Z_UNDER + q[1], sz + lx * axis[1] + q[2] * axis[0]); };
+      const tailOut = exitAt(EX.tail, 0), tailLead = exitAt(EX.tail, START_LEAD), wallOut = exitAt(EX.wall, 0), wallLead = exitAt(EX.wall, START_LEAD);
+      const tailBend = exitAt(EX.tail, 2 * START_LEAD), wallBend = exitAt(EX.wall, 2 * START_LEAD);   // where each lead has bent to its route's height
       // tail: starter end -> plug in connector 1's face toward the starter (72 in, Byrne-style: through a 12 in extension, whose
       // plug A goes into the connector and whose plug B takes the tail plug)
       const back = [-axis[0], -axis[1]], seat = RL ? RP.seatA : CONN.depth / 2;
@@ -5817,21 +5830,21 @@ function build(plan) {
       const tailA = V(sx + axis[0] * (half + 4), portY, sz + axis[1] * (half + 4)), tailB = V(face[0] + back[0] * cordOut, portY, face[1] + back[1] * cordOut);
       if (s.tailExt && tailA.distanceTo(tailB) > 300) {
         // the starter's tail joined to a 12 in extension (Byrne-style, 72 in tables): laid in the clip line, under the flip bracket
-        const tp = laid([[tailA.x, tailA.z], [tailB.x, tailB.z]], portY, portY); cable(hopBeams(tp), trunkMat, 'tail', run.id);
+        const tp = laid([[tailBend.x, tailBend.z], [tailB.x, tailB.z]], portY, portY); cable(dedupe([tailOut, tailLead, ...hopBeams(tp)]), trunkMat, 'tail', run.id);   // straight lead, then a gentle bend to the clip line
         const jx = tailA.x + axis[0] * 180, jz = tailA.z + axis[1] * 180; let k = 0, best = Infinity;   // 0.1 m tail + its plug
         tp.forEach((q, i) => { const d = Math.hypot(q.x - jx, q.z - jz); if (d < best) { best = d; k = i; } });
         if (RL) { plugAt([jx, jz], back, tp[k].y, 'tail', plugMat); plugAt([jx, jz], axis, tp[k].y, 'B', plugMat); }
         else [1, -1].forEach(sg => { const g2 = placed(jx - axis[0] * sg * PLUG.L, jz - axis[1] * sg * PLUG.L, [axis[0] * sg, axis[1] * sg], tp[k].y); g2.add(makePlug(mats.plugRed)); world.add(g2); });
         part('joint', run.id + 'tail', jx, tp[k].y, jz, [2 * PLUG.L, PLUG.H, PLUG.W], axis);
-      } else if (tailA.distanceTo(tailB) > 4) cable([tailA, tailA.clone().lerp(tailB, 0.5).add(V(0, -6, 0)), tailB], trunkMat, 'tail', run.id);
+      } else if (tailLead.distanceTo(tailB) > 4) cable(dedupe([tailOut, tailLead, tailLead.clone().lerp(tailB, 0.5).add(V(0, -6, 0)), tailB]), trunkMat, 'tail', run.id);
+      else cable([tailOut, tailB], trunkMat, 'tail', run.id);
       portUse[c.id] = [back];
       // supply cord: from a floor box straight up, or from a wall outlet (no wall is drawn, only its plate)
       const o = run.outlet;
       if (o && o.kind === 'floor') {
         const [ox, oz] = P(o.x, o.y);
-        const sEnd = V(sx - axis[0] * (half + 4), PORT_Z, sz - axis[1] * (half + 4));
         const up = V(ox, FBOX.h + 4, oz), mid = V(ox, PORT_Z - 40, oz);
-        const sp = dedupe([sEnd, sEnd.clone().lerp(mid, 0.5).add(V(0, -30, 0)), mid, up]);
+        const sp = dedupe([wallOut, wallLead, wallLead.clone().lerp(mid, 0.5).add(V(0, -30, 0)), mid, up]);
         cable(sp, trunkMat, 'supply', run.id, (s.cord && s.cord.limit || 0) * IN - plen(sp));
         part('floorbox', run.id, ox, FBOX.h / 2, oz, [FBOX.w, FBOX.h, FBOX.w], null);
         const key = Math.round(ox) + ',' + Math.round(oz);
@@ -5843,9 +5856,9 @@ function build(plan) {
       } else if (o) {
         const [ox, oz] = P(o.x, o.y); const oy = (o.h || 16) * IN;
         const n = cordPts.length > 1 ? snap(unit(cordPts[0], cordPts[1])) : [1, 0];   // wall normal, toward the tables
-        const onTop = [[sx - axis[0] * (half + 4), sz - axis[1] * (half + 4)]];   // along the underside in its clips to the table edge
+        const onTop = [[wallBend.x, wallBend.z]];   // from its lead along the underside in its clips to the table edge
         for (let i = cordPts.length - 2; i >= 1; i--) onTop.push(cordPts[i]);
-        const route = laid(onTop, PORT_Z, HOLD_Y);
+        const route = [wallOut, wallLead].concat(laid(onTop, PORT_Z, HOLD_Y));
         const plugAt = [ox + n[0] * 8, oz + n[1] * 8];
         const last = route[route.length - 1];
         const out = RL ? RP.nemaIn : 40;   // the wall plug's cord end, out from the outlet plate
