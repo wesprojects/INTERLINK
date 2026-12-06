@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BUILD_VERSION 2026-12-05.11 -->
+<!-- BUILD_VERSION 2026-12-05.12 -->
 <!-- INTERLINK Power Configurator, Conklin Office Furniture.
      Source file: app_build/src/index.src.html. Build with tools/build_app.py, which inlines the
      layout engine (app_build/engine.js), the Barlow fonts and the part pictures into app_build/index.html.
@@ -45,6 +45,8 @@
      2026-12-05.9  Plan, ISO and installer drawings follow the Byrne-style parts like the 3D view: a ring at every plug joint on the cable line (where a 72 in link's 12 in jumper meets its 60 in kit cord, and where the starter's tail meets its 12 in extension), shown in the drawing keys; the facing-row 12 in jumper is drawn in the run's cable style (it is an extension part), as the 3D view now draws it; the installer drawing draws the cable from the starter to connector 1 (it was missing). 3D view: the real connector, GST plug, starter, wall plug and built-in unit models are drawn in every layout when they load (they were drawn only with Byrne-style cabling; stock layouts keep red cables). Export for the 3D view: start from a built-in view (angle from the front or back, top, front, back, left, right), turn or zoom by hand, then save a PNG (HD, 4K, 8K, or the screen's shape 4000 or 8000 px wide, within the device's graphics limit) or a one-page Letter or Tabloid PDF with a caption line (written in the page, no library). No length changed.
      2026-12-05.10 3D view: the starter's two cords start where they leave it (owner: the orange cable was gapped going in and coming out). The tail starts at the real model's cord stub (x 76.5, 9.25 mm under the top, 4 mm across) and the wall cord at the body's other end face at the same height (maker's 5CDDCSTART drawing, p. 1: both cords leave the body ends just under the mounting plate); each runs a 20 mm straight lead along the starter before its route. They started 78.3 mm from center, about 4 mm past the mounting ear tips and below them: about 20 mm off the body on the wall side, and beside the tail stub instead of on it. The plain-block starter uses its own cord bosses. No length changed.
      2026-12-05.11 Plan, 3D sketch and installer drawings draw every plug-joint ring after the desk units: on a one-trunk pod with clamp-on units, the unit drawn at the seam hid the facing-row joint ring (found checking the what's-new email). No length changed.
+     2026-12-05.12 Every layout is Byrne-style (owner: runs always follow Byrne; the kit cords lie flat, so no coils anywhere): rows, pods of any size, L and U shapes, 48, 60 and 72 in tables, wall outlet or floor box, and saved jobs too. The Stock cables and Slack loop choices are gone. Desk units sit at the center of every table (owner: center only): Left and Right are greyed out with the reason, and a saved side spot moves to the center. Byrne comparison mode shows on pods only (up to 8). Clamp-on units on 30 in deep tops STOP: the 14 in cord needs about 15-1/2 in (length not changed, flagged). No length changed.
+                   Review fixes for Byrne-style everywhere: corner links are measured from the real connectors and get a corner connector K when they pass the kit cord's reach; the starter sits a straight tail before connector 1 on any table (48 in: 9.4 in from the end; a floor box in the middle: two starters side by side; no room: STOP); face-to-face legs of an L or U are cabled like the one-trunk pod (16 in cords on the connector row, own cord plus 12 in jumper across the seam); pods over 8 use the units' own cords; corner and extra connectors are given on the Byrne cable line on the installer page; the floor-box starter step and measures no longer say 'wall end'; Byrne comparison mode needs a wall outlet; an opened stock job says its cabling changed. Second review: with a floor box every starter has a straight tail and never sits on another run's starter, connector or joint (side by side when needed); the no-room STOP says to move the floor box; the cabling hint and vendor note name every desk unit cord length; a job kept in the browser that reopens changed says so and counts as unsaved. No length changed.
 -->
 <html lang="en">
 <head>
@@ -800,9 +802,9 @@ svg .hl{animation:pulse 1s ease-in-out 4}
         <p class="hint" id="spotHint" hidden>Left and Right are as seen from the chair.</p>
         <div class="r"><span class="lab" id="l-clips">Cable clips</span>
           <div class="segbar" id="CLIPS" role="group" aria-labelledby="l-clips"><button class="chip" type="button" data-v="standard">Standard</button><button class="chip" type="button" data-v="fewer">Fewer</button></div></div>
-        <div class="r"><span class="lab" id="l-slack">Slack loop</span>
+        <div class="r" hidden><span class="lab" id="l-slack">Slack loop</span>
           <div class="segbar" id="SLACK" role="group" aria-labelledby="l-slack"><button class="chip" type="button" data-v="connector">By the connector</button><button class="chip" type="button" data-v="seam">At the seam</button></div></div>
-        <div class="r"><span class="lab" id="l-cabling">Cabling</span>
+        <div class="r" hidden><span class="lab" id="l-cabling">Cabling</span>
           <div class="segbar" id="CABLING" role="group" aria-labelledby="l-cabling"><button class="chip" type="button" data-v="byrne">Byrne-style</button><button class="chip" type="button" data-v="stock">Stock cables</button></div></div>
         <p class="hint" id="cablingHint"></p>
         <div id="podRunWrap" hidden>
@@ -1179,7 +1181,7 @@ svg .hl{animation:pulse 1s ease-in-out 4}
       <li id="src-B1"><b>B1</b><span><a target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20kits%20cut%20sheet%20%28rev%20V0726%29.pdf#page=1">Byrne Interlink iQ Kits, Training Tables cut sheet</a>. Rev V0726. <span class="pub">Published at www.byrne.com/mwdownloads/download/link/id/1269</span></span></li>
       <li id="src-B2"><b>B2</b><span><a target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20installation%20IS06577%20%28Dec%202020%29.pdf#page=1">Byrne installation instructions IS06577, Interlink iQ kit</a>. Dec 18, 2020. <span class="pub">Published at www.byrne.com/mwdownloads/download/link/id/638</span></span></li>
     </ol>
-    <p class="foot">Sources checked 2026-11-27. Build 2026-12-05.11.</p>
+    <p class="foot">Sources checked 2026-11-27. Build 2026-12-05.12.</p>
   </div>
 </div>
 
@@ -1247,7 +1249,7 @@ var INTERLINK_ENGINE = (function () {
     WIDTHS: [48, 60, 72, 84], OFFERED_W_MAX: 72, DEPTHS: [24, 30], SPACINGS: [0, 1, 2, 6, 12],
     // Byrne-style cabling (state.cabling 'byrne', RULES_TABLE BYRNE): the Byrne iQ comparison layouts (2026-12-02)
     BYRNE_FRONT: -3.58, BYRNE_UNIT_FRONT: -8.5, FRAME_END_MM: 710, FRAME_MM: 1420, BYRNE_DX: 3, BYRNE_CORD: 14, BYRNE_CORD_BUILTIN: 12, BYRNE_CORD_POD: 16, PLUG_LEN: 48 / 25.4, BYRNE_START_60: 15.4, BYRNE_START_72: 6, BYRNE_ONE: 7.5, BYRNE_TWO: 13,
-    BYRNE_JUMP: 12, BYRNE_CAP: 60, BYRNE_CORD_CAP: 12, BYRNE_TURN_IN: 10, EXT_PLUGS: 136.6 / 25.4
+    BYRNE_JUMP: 12, BYRNE_CAP: 60, BYRNE_CORD_CAP: 12, BYRNE_TURN_IN: 10, BYRNE_TAIL: 11.6, BYRNE_TAIL_EXT: 27, BYRNE_START_MIN: 4, START_CLEAR: 6.5, START_SIDE: 2.2, EXT_PLUGS: 136.6 / 25.4
   });
   var PMAX = RULES.R - RULES.SMIN;              // 74.56
   var CHECK_LEN = RULES.MAX_LEN * RULES.CHECK_FRAC; // 568.48
@@ -1291,7 +1293,7 @@ var INTERLINK_ENGINE = (function () {
     ['K_BACK', '6 in (152 mm)', '', 'Corner connector, back from the cable crossing point.'],
     ['LENGTH_RULE', 'Along the installed path (default) or every extension at full length', 'V', 'How 15.2 m is measured. INTERLINK System spec sheet, page 1: "Maximum Overall System Length = 15.2m. Length measured from the face of the NEMA plug to the outside surface of the last unit." Full length: TRUNK_START + CONN_LEN + each link (extensions x EXT_LEN + CONN_LEN). Installed path: wall cord route + cable route to the farthest unit + its cord + BODY_CLAMP or BODY_BUILTIN (by unit type).', [['S1', 1]]],
     ['CHAIN_EXT', 'off', 'J', 'Two extension cables joined per 84 in gap instead of a pass-through.'],
-    ['BYRNE', 'Byrne-style cabling (Row, or Pod of up to 8, on 60 or 72 in tables, wall outlet, center unit spot)', 'A J', 'Laid out like the Byrne Interlink iQ kits (comparison of 2026-12-02). Cable line: in the slot between the modesty panel and the cross beam, 3.58 in (91 mm) behind the frame column axis (about 7-5/8 in from the back edge on 24 in tops), with the modesty hung below the beam on its link arms. Tables are unplugged and the cables retracted before a top flips, so the run is not flip-checked. A built-in unit sits outside the modesty, toward the back edge: its center 8-1/2 in (216 mm) behind the column axis, 2-3/4 in from the back edge on 24 in tops. Each connector sits beside its desk unit, 3 in (76 mm) toward the power-in end, so the unit cord\'s plug lines up with the cord coming down from the unit. Units at the center spot only: a left or right spot is not laid out for these kits, so the layout keeps stock cables. Every link uses the kit\'s fixed parts, the same in every layout, as Byrne\'s two kits: one 60 in (1524 mm) cord per link on 60 in tables; the same cord plus a 12 in (305 mm) jumper on 72 in tables; never cut to fit. A cord spans its length plus 7-1/2 in (191 mm) connector center to connector center (plus 13 in, 330 mm, with the jumper). The rest is spare, laid flat in a loose S curve in the clip line under the top, never coiled (bundling is prohibited, Interlink System Instruction item 6). A link the cord does not span is a STOP with the shortfall. The wrapped pod\'s turn crosses the seam inside the tables, 10 in (254 mm) from the table end, as the Byrne vs INTERLINK side by side (2026-12-03 v2) draws it. Caps (Byrne): no cable longer than 60 in (1524 mm) plus a 12 in jumper, no desk unit cord longer than 12 in. A longer need is flagged; lengths change only after review with the owner. Desk unit cord: 14 in (356 mm) on a clamp-on unit, 12 in (305 mm) on a built-in unit, 16 in (406 mm) on every unit of a one-trunk pod; any spare laid in a loose curve, never coiled. Starter on the cable line: 15.4 in (391 mm) from the table end on 60 in tables (inboard of the flip bracket, tail straight into connector 1); 6 in (152 mm) on 72 in tables (outboard of it, tail plus a 12 in extension). A pod runs as one trunk under one row (both rows\' units on its connectors), or as a run of tables wrapped round the pod (Byrne comparison mode). A clamp-on unit on the back edge is behind the flip pivot: its body and cord can reach the base when the top flips. The 60 in kit cord, the 12 in jumper and the 14 in cord are new vendor lengths: vendor approval and UL listing needed.']
+    ['BYRNE', 'Byrne-style cabling (every layout; desk units at the center)', 'A J', 'Laid out like the Byrne Interlink iQ kits (comparison of 2026-12-02). Cable line: in the slot between the modesty panel and the cross beam, 3.58 in (91 mm) behind the frame column axis (about 7-5/8 in from the back edge on 24 in tops), with the modesty hung below the beam on its link arms. Tables are unplugged and the cables retracted before a top flips, so the run is not flip-checked. A built-in unit sits outside the modesty, toward the back edge: its center 8-1/2 in (216 mm) behind the column axis, 2-3/4 in from the back edge on 24 in tops. Each connector sits beside its desk unit, 3 in (76 mm) toward the power-in end, so the unit cord\'s plug lines up with the cord coming down from the unit. Every layout is cabled this way (rows, pods, L and U shapes, every table width and power feed), so there are no slack coils. Desk units sit at the center of each table: a left or right spot would put connector 1 behind the starting power and stretch the facing-row cords of a pod past their set lengths. Every link uses the kit\'s fixed parts, the same in every layout, as Byrne\'s two kits: one 60 in (1524 mm) cord per link on 60 in tables; the same cord plus a 12 in (305 mm) jumper on 72 in tables; never cut to fit. A cord spans its length plus 7-1/2 in (191 mm) connector center to connector center (plus 13 in, 330 mm, with the jumper). The rest is spare, laid flat in a loose S curve in the clip line under the top, never coiled (bundling is prohibited, Interlink System Instruction item 6). A link the cord does not span is a STOP with the shortfall. The wrapped pod\'s turn crosses the seam inside the tables, 10 in (254 mm) from the table end, as the Byrne vs INTERLINK side by side (2026-12-03 v2) draws it. Caps (Byrne): no cable longer than 60 in (1524 mm) plus a 12 in jumper, no desk unit cord longer than 12 in. A longer need is flagged; lengths change only after review with the owner. Desk unit cord: 14 in (356 mm) on a clamp-on unit, 12 in (305 mm) on a built-in unit, 16 in (406 mm) on every unit of a one-trunk pod; any spare laid in a loose curve, never coiled. Starter on the cable line: 15.4 in (391 mm) from the table end on 60 in tables (inboard of the flip bracket, tail straight into connector 1); 6 in (152 mm) on 72 in tables (outboard of it, tail plus a 12 in extension). A pod runs as one trunk under one row (both rows\' units on its connectors), or as a run of tables wrapped round the pod (Byrne comparison mode). A clamp-on unit on the back edge is behind the flip pivot: its body and cord can reach the base when the top flips. The 60 in kit cord, the 12 in jumper and the 14 in cord are new vendor lengths: vendor approval and UL listing needed.']
   ];
 
   var PARTS = Object.freeze({
@@ -1308,15 +1310,15 @@ var INTERLINK_ENGINE = (function () {
     lengthRule: 'routed', feed: 'wall', core: 'start', coreAt: 0, clips: 'standard', slackAt: 'connector',
     cabling: 'stock', podRun: 'trunk'
   });
-  // Byrne-style cabling is laid out for rows and pods of up to 8 on 60 or 72 in tables fed from a wall outlet (RULES_TABLE BYRNE)
-  function byrneReason(st) {
-    if (st.type !== 'row' && st.type !== 'pod') return 'Byrne-style cabling is for a Row or a Pod.';
-    if (st.W !== 60 && st.W !== 72) return 'Byrne-style cabling is for 60 and 72 in tables.';
-    if (st.feed === 'floor') return 'Byrne-style cabling is fed from a wall outlet.';
-    if (st.type === 'pod' && st.n > 8) return 'Byrne-style cabling is for pods of up to 8 tables.';
-    // the starter, the connector offset, the facing-row cords and the wrapped turn are laid out for units at the table center;
-    // a side spot moves connector 1 past the starter and stretches cords far beyond their set lengths (review 2026-12-05)
-    if (st.spot && st.spot !== 'center') return 'Byrne-style cabling is laid out for desk units at the center spot.';
+  // Byrne-style cabling applies to every layout (owner, 2026-12-05: "runs should always follow byrne"; the kit cords lie flat, no
+  // coils). Its desk units sit at the center of each table: a side spot would put connector 1 behind the starter on 60 in tables and
+  // stretch a pod's facing-row cords far past their set lengths (review 2026-12-05), so Byrne-style layouts are center only.
+  var BYRNE_SPOT = 'Byrne-style layouts put the desk units at the center of each table.';
+  // Byrne comparison mode (podRun 'wrap') is for pods of up to 8 (8 units on one Byrne control box, IS06577 p. 2)
+  function wrapReason(st) {
+    if (st.type !== 'pod') return 'Byrne comparison mode is for pods.';
+    if (st.n > 8) return 'Byrne comparison mode is for pods of up to 8 tables.';
+    if (st.feed === 'floor') return 'Byrne comparison mode is fed from a wall outlet: one run, out along one row and back along the other.';
     return '';
   }
 
@@ -1479,12 +1481,13 @@ var INTERLINK_ENGINE = (function () {
       st.legs = legs;
       st.n = tot;
     }
-    // where Byrne-style cabling does not apply, the layout keeps the stock cabling (options.cabling says why)
-    if (st.cabling !== 'byrne' || byrneReason(st)) st.cabling = 'stock';
-    if (st.podRun !== 'wrap' || st.cabling !== 'byrne' || st.type !== 'pod') st.podRun = 'trunk';
+    // cabling: 'byrne' (the page always asks for it) or 'stock' (the engine's own default, kept for old saved data and the tests)
+    if (st.cabling !== 'byrne') st.cabling = 'stock';
+    if (st.cabling === 'byrne' && st.spot !== 'center') { st.spot = 'center'; adjusted.push('Desk units moved to the center: ' + BYRNE_SPOT); }   // Byrne-style: units at the center (BYRNE_SPOT)
     // Byrne comparison mode (podRun 'wrap': the run cabled as a row and wrapped round the pod): a pod of up to 8, half out along one
     // row, one turn, half back, all on one control box (Byrne IS06577 p. 2: power shuts down with more than 8 units; owner, 2026-12-05).
-    // Pods over 8 already fall back to stock cables (byrneReason), which ends the mode. The standard pod stays one trunk under one row.
+    // A pod over 8 (or any other shape) ends the mode. The standard pod stays one trunk under one row.
+    if (st.podRun !== 'wrap' || st.cabling !== 'byrne' || wrapReason(st)) st.podRun = 'trunk';
     return { state: st, adjusted: adjusted };
   }
 
@@ -1610,15 +1613,25 @@ var INTERLINK_ENGINE = (function () {
   function lineE(st) { return st.cabling === 'byrne' ? byrneE(st.D) : cableE(st.D); }
   // Byrne-style desk unit cord: 16 in on every unit of a one-trunk pod (the facing row reaches across the seam), otherwise
   // 14 in clamp-on, 12 in built-in
-  function byrneCord(st) {
-    if (st.type === 'pod' && st.podRun !== 'wrap') return RULES.BYRNE_CORD_POD;
+  // the one-trunk pod: a pod of up to 8 under one row (a bigger pod is cabled as two rows, each unit on its own row's run)
+  function oneTrunkPod(st) { return st.type === 'pod' && st.podRun !== 'wrap' && st.n <= RULES.MAX_MODULES_RUN; }
+  // a face-to-face leg of an L or U is cabled like the one-trunk pod: the trunk under one row, the facing row across the seam
+  function facingTrunk(st, leg) {
+    if (st.podRun === 'wrap' || !leg || !leg.facing) return false;
+    return st.type !== 'pod' || st.n <= RULES.MAX_MODULES_RUN;
+  }
+  // desk unit cord: for a unit on leg (placeModules), or for the layout's messages when leg is left out (16 in wherever a one-trunk
+  // pod or a face-to-face leg puts units on the row with the connectors)
+  function byrneCord(st, leg) {
+    if (leg) return facingTrunk(st, leg) ? RULES.BYRNE_CORD_POD : byrneOwnCord(st);
+    if (oneTrunkPod(st) || (st.podRun !== 'wrap' && (st.legs || []).some(function (g) { return g.faceToFace; }))) return RULES.BYRNE_CORD_POD;
     return byrneOwnCord(st);
   }
   function byrneUnitInset(st) { return st.D / 2 - RULES.TOP_SHIFT + RULES.BYRNE_UNIT_FRONT; }
   function byrneOwnCord(st) { return st.power === 'clamp' ? RULES.BYRNE_CORD : RULES.BYRNE_CORD_BUILTIN; }
   // One-trunk pod, facing row (the unit across the seam from its connector): the unit's own cord plugs into a 12 in jumper,
   // which plugs into the connector (owner, 2026-12-04: "I think it only needs a 12 inch jumper"). The near row keeps byrneCord.
-  function byrneJumped(st, partner) { return st.cabling === 'byrne' && st.type === 'pod' && st.podRun !== 'wrap' && !!partner; }
+  function byrneJumped(st, partner, leg) { return st.cabling === 'byrne' && !!partner && facingTrunk(st, leg); }
   // slot center on the cable line (a Byrne-style connector is moved beside its unit in buildRun)
   function connPoint(t, st) {
     var E = st && st.cabling === 'byrne' ? byrneE(t.axis === 'x' ? t.h : t.w) : cableE(t.axis === 'x' ? t.h : t.w);
@@ -1629,6 +1642,22 @@ var INTERLINK_ENGINE = (function () {
   function tMin(t) { return t.axis === 'x' ? t.x : t.y; }
 
   /* ---------- corners: reach test (3.4) and covered edges (2.5) ---------- */
+  // Byrne-style kit cord reach, connector center to connector center (RULES_TABLE BYRNE): 60 in cord + BYRNE_ONE, or with the 72 in
+  // tables' 12 in jumper + BYRNE_TWO. 48 in tables use the 60 in tables' kit.
+  function kitSpan(W) { return W === 72 ? RULES.BYRNE_JUMP + RULES.BYRNE_CAP + RULES.BYRNE_TWO : RULES.BYRNE_CAP + RULES.BYRNE_ONE; }
+  // A corner route between the through leg's connector cT and the butting leg's connector cB: along the through leg's cable line to
+  // the crossing J, then along the butting leg's line; when J is not RUNIN past cT toward the corner, the cable overshoots and turns
+  // back (TURN), drawn as a narrow loop 2 in to the side. Shared by cornerCalc (slot centers) and Byrne-style runs (real connectors).
+  function cornerRoute(cT, cB, axis, cornerDir) {
+    var J = axis === 'x' ? [cB[0], cT[1]] : [cT[0], cB[1]];
+    var toward = (J[0] - cT[0]) * cornerDir[0] + (J[1] - cT[1]) * cornerDir[1];
+    var S1 = dist(cT, J), S2 = dist(J, cB), T = toward >= RULES.RUNIN ? 0 : RULES.TURN, turnPts = null;
+    if (T > 0) {
+      var pv = [Math.sign(cB[0] - J[0]), Math.sign(cB[1] - J[1])], A1 = add(cT, cornerDir, RULES.RUNIN);
+      turnPts = [cT, A1, add(A1, pv, 2), add(J, pv, 2), cB];
+    }
+    return { J: J, toward: toward, S1: S1, S2: S2, T: T, P: S1 + S2 + T, turnPts: turnPts };
+  }
   function cornerCalc(c, st) {
     var W = st.W, G = RULES.G;
     var tl = c.through, bl = c.butting;
@@ -1818,10 +1847,10 @@ var INTERLINK_ENGINE = (function () {
           var a = tMin(t) + u;
           var backCoord = { N: t.y, S: t.y + t.h, W: t.x, E: t.x + t.w }[t.back];
           var p = t.axis === 'x' ? [a, backCoord - bv[1] * inset] : [backCoord - bv[0] * inset, a];
-          var jumped = byrneJumped(st, isPartner);
+          var jumped = byrneJumped(st, isPartner, leg);
           var m = { id: 'm' + t.id.slice(1), table: t.id, x: r3(p[0]), y: r3(p[1]), u: u, dx: dx, partner: isPartner,
             kind: st.power, pn: clamp ? PARTS.clamp.pn : PARTS.builtin.pn, need: need,
-            limit: jumped ? byrneOwnCord(st) + RULES.BYRNE_JUMP : byrne ? byrneCord(st) : clamp ? RULES.CORD18 : RULES.CORD30,
+            limit: jumped ? byrneOwnCord(st) + RULES.BYRNE_JUMP : byrne ? byrneCord(st, leg) : clamp ? RULES.CORD18 : RULES.CORD30,
             moved: moved, blocked: blocked, axis: t.axis,
             w: clamp ? RULES.CLAMP_BODY_W : RULES.CUT_W, d: clamp ? RULES.CLAMP_BODY_D : RULES.CUT_D };
           if (jumped) {   // limit = the unit's cord plus the jumper; the plug joint sits at the seam (the unit's back edge), as the 3D view lays it
@@ -1952,6 +1981,19 @@ var INTERLINK_ENGINE = (function () {
           var c = findCorner(ctx, prevEl.slot.leg, leg);
           var cc = c.calc;
           var fromThrough = prevEl.slot.leg === c.through;
+          if (byrne) {
+            // Byrne-style: the connectors sit beside their units, not at the slot centers cornerCalc measured, so the corner route,
+            // its length and the corner connector K come from the real connectors, and K is chosen against the kit cord's reach
+            var thr = fromThrough ? [prevFeed.x, prevFeed.y] : cp, but = fromThrough ? cp : [prevFeed.x, prevFeed.y];
+            var rt = cornerRoute(thr, but, c.through.axis, cc.cornerDir), span = kitSpan(W);
+            var kOk = rt.toward - RULES.K_BACK >= RULES.RUNIN, kUse = kOk && (rt.P > span + 1e-9 || st.cornerAlwaysK);
+            var tTc = c.tSlot.tables[0], cCoord = c.throughEnd === 'min' ? tMin(tTc) : tMin(tTc) + W;
+            var xt = Math.abs((c.through.axis === 'x' ? rt.J[0] : rt.J[1]) - cCoord);
+            cc.cT = thr; cc.cB = but; cc.J = rt.J; cc.S1 = rt.S1; cc.S2 = rt.S2; cc.T = rt.T; cc.P = rt.P; cc.turnPts = rt.turnPts;
+            cc.slack = span - rt.P; cc.toward = rt.toward; cc.Xt = xt; cc.useK = kUse;
+            cc.K = kUse ? add(rt.J, cc.cornerDir, -RULES.K_BACK) : null;
+            cc.P1 = kUse ? rt.toward - RULES.K_BACK : null; cc.P2 = kUse ? RULES.K_BACK + rt.S2 : null; cc.kFromCorner = kUse ? xt + RULES.K_BACK : null;
+          }
           if (cc.useK) {
             var kc = newConn('corner', cc.K, c.tSlot.tables[0], { role: 'corner', corner: c.id });
             pending.push(function (feed) {
@@ -1973,7 +2015,7 @@ var INTERLINK_ENGINE = (function () {
           }
         }
       }
-      if (k === 0 && coreC) pending.push(function (feed) { link(coreC, feed, dist([coreC.x, coreC.y], slot.conn)); });
+      if (k === 0 && coreC) pending.push(function (feed) { link(coreC, feed, dist([coreC.x, coreC.y], byrne ? cp : slot.conn)); });
       var feed = newConn(slot.modules.length ? 'feed' : 'pass', cp, tT, { role: 'slot', slotKey: slot.leg.id + ':' + slot.j });
       if (k === 0 && !coreC) cum[feed.id] = 0;
       pending.forEach(function (f) { f(feed); });
@@ -2001,13 +2043,23 @@ var INTERLINK_ENGINE = (function () {
     var k1 = [conns[0].x, conns[0].y];
     var tableEnd = add(k1, out, W / 2);
     var starterP = add(k1, out, RULES.STARTER_OFF);
-    var startIn = null, tailJump = 0;
+    var startIn = null, tailJump = 0, startGap = null, startRoom = true;
     if (byrne) {
-      // Byrne-style: the starter sits on the cable line startIn from the table end (60 in: inboard of the flip bracket, its tail
-      // straight into connector 1; 72 in: outboard of it, its tail plus a 12 in extension to connector 1)
-      startIn = W === 72 ? RULES.BYRNE_START_72 : RULES.BYRNE_START_60; tailJump = W === 72 ? RULES.BYRNE_JUMP : 0;
-      tableEnd = add(first.slot.conn, out, W / 2);
+      // Byrne-style: the starter sits on the cable line between the end of connector 1's table and connector 1. Its tail goes straight
+      // into connector 1, BYRNE_TAIL starter center to connector center (60 in tables at the center spot: 15.4 in from the end, inboard
+      // of the flip bracket). 72 in tables with connector 1 where the center spot puts it keep the owner's layout: the starter 6 in
+      // from the end, outboard of the flip bracket, its tail through a 12 in extension (BYRNE_TAIL_EXT). Measured from the real
+      // connector 1, so a moved corner unit, 48 in tables or a floor box in the middle still get a straight tail; when there is no
+      // room (BYRNE_START_MIN from the end) the layout STOPs. The table end is the one of connector 1's table (the floor-box table; a floor box always gets the straight tail, since another run may start at that end).
+      var endSlot = coreC ? opts.coreSlot : first.slot;
+      tableEnd = add(endSlot.conn, out, W / 2);
       tableEnd = first.slot.leg.axis === 'x' ? [tableEnd[0], k1[1]] : [k1[0], tableEnd[1]];
+      startGap = dist(tableEnd, k1);
+      var extGap = startGap - RULES.BYRNE_START_72;
+      if (!coreC && st.feed !== 'floor' && W === 72 && extGap <= RULES.BYRNE_TAIL_EXT + 1e-9 && extGap >= RULES.BYRNE_TAIL - 1e-9) { startIn = RULES.BYRNE_START_72; tailJump = RULES.BYRNE_JUMP; }
+      else { startIn = startGap - RULES.BYRNE_TAIL; tailJump = 0; }
+      if (startIn < RULES.BYRNE_START_MIN - 1e-9) { startRoom = false; startIn = Math.min(RULES.BYRNE_START_MIN, startGap / 2); }
+      startIn = r3(startIn);
       starterP = add(tableEnd, out, -startIn);
     }
     var outletP, wallLine, cordPts;
@@ -2052,7 +2104,7 @@ var INTERLINK_ENGINE = (function () {
     return {
       id: id, label: 'Run ' + id, seq: seq, connectors: conns, links: links, modules: modules,
       starter: { x: r3(starterP[0]), y: r3(starterP[1]), table: t1.id, connector: conns[0].id, offset: byrne ? r3(dist(starterP, k1)) : RULES.STARTER_OFF,
-        fromEnd: startIn, tailExt: tailJump,
+        fromEnd: startIn, tailExt: tailJump, room: startRoom, gap: startGap === null ? null : r3(startGap),
         // where the tail plug meets its 12 in extension: starter half length + 4 mm + the 0.1 m tail and its plug (180 mm), as drawn
         joint: tailJump ? pt(add(starterP, unitV(starterP, k1), (148.6 / 2 + 4 + 180) / 25.4)) : null,
         cord: { points: cordPts.map(pt), need: r3(supply), limit: RULES.CORD18 } },
@@ -2200,6 +2252,21 @@ var INTERLINK_ENGINE = (function () {
       });
       r.modules.forEach(function (m) { m.label = tById[m.table].label; });
     });
+    // Byrne-style, two runs that start on one table (a floor box in the middle): each starter sits BYRNE_TAIL before its own connector
+    // 1, so on 48 and 60 in tables the two can land on the same spot. Then the second sits beside the first, START_SIDE across the
+    // slot toward the front (as the stock layout puts them side by side; the Byrne slot is about 5 in deep, a starter 1.8 in wide).
+    if (st.cabling === 'byrne') runs.forEach(function (r, i) {
+      runs.forEach(function (q, j) {
+        if (j === i || q.starter.table !== r.starter.table || r.starter.side) return;
+        // what of run q could sit where this starter is: its starter (only an earlier run's moves this one), connectors, tail joint
+        var spots = (j < i ? [[q.starter.x, q.starter.y]] : []).concat(q.connectors.map(function (c) { return [c.x, c.y]; }), q.starter.joint ? [q.starter.joint] : []);
+        if (!spots.some(function (p) { return Math.hypot(p[0] - r.starter.x, p[1] - r.starter.y) < RULES.START_CLEAR - 1e-9; })) return;
+        var fv = SIDE_VEC[opp(tById[r.starter.table].back)];
+        r.starter.x = r3(r.starter.x + fv[0] * RULES.START_SIDE); r.starter.y = r3(r.starter.y + fv[1] * RULES.START_SIDE); r.starter.side = true;
+        if (r.starter.joint) r.starter.joint = pt(add(r.starter.joint, fv, RULES.START_SIDE));
+        var cp = r.starter.cord && r.starter.cord.points; if (cp && cp.length) cp[cp.length - 1] = [r.starter.x, r.starter.y];
+      });
+    });
     // Floor box: one box that every run of the layout plugs into, under the starter's table (two runs on one table: between
     // their starters; a pod's two rows: on the seam between them). Each starter cord comes straight up from it.
     var boxP = null, boxTables = [];
@@ -2325,6 +2392,10 @@ var INTERLINK_ENGINE = (function () {
       r.modules.forEach(function (mo) {
         if (mo.need > mo.limit + 1e-9) msg('STOP', 'Power module cord too short at table ' + mo.label + '.', [mo.id], r.id);
       });
+      if (r.starter && r.starter.room === false)   // Byrne-style: no room for the starter and its straight tail before connector 1
+        msg('STOP', 'No room for the starting power on table ' + (tById[r.starter.table] ? tById[r.starter.table].label : r.starter.table) + ': it needs ' +
+          frac(r3(RULES.BYRNE_START_MIN + RULES.BYRNE_TAIL)) + ' in between the table end and connector 1, and there is ' + frac(r.starter.gap) +
+          ' in. ' + (floor && st.core === 'middle' ? 'Put the floor box under another table.' : floor ? 'Put the floor box at the other end.' : 'Put the power in at the other end.'), ['run' + r.id], r.id);
     });
     if (W === 84) {
       var ptCount = 0; runs.forEach(function (r) { r.connectors.forEach(function (c) { if (c.role === 'gap') ptCount++; }); });
@@ -2337,15 +2408,20 @@ var INTERLINK_ENGINE = (function () {
       if (st.cabling !== 'byrne') msg('CHECK', 'Long cords: coil loosely and clip.', ['modules']);
     }
     var jumpedRow = st.cabling === 'byrne' && runs.some(function (r) { return r.modules.some(function (m) { return m.jumper; }); });
-    if (st.cabling === 'byrne' && byrneCord(st) > RULES.BYRNE_CORD_CAP)   // the owner's set lengths are kept; flagged against Byrne's
-      msg('CHECK', 'Desk unit cords here are ' + byrneCord(st) + ' in' + (jumpedRow ? ' on the row with the connectors' : '') + '; Byrne\'s power module cord is ' + RULES.BYRNE_CORD_CAP + ' in, the most allowed. Lengths are not changed: review with the owner.', ['modules']);
+    // the desk unit cords this layout uses (a jumpered unit's own cord counts too), longest first
+    var unitCords = []; runs.forEach(function (r) { r.modules.forEach(function (m) { var c = m.jumper ? m.cord : m.limit; if (unitCords.indexOf(c) < 0) unitCords.push(c); }); });
+    unitCords.sort(function (a, b) { return b - a; });
+    var cordWords = unitCords.length ? unitCords.join(' and ') + ' in' : byrneCord(st) + ' in';
+    var longCord = unitCords.length ? unitCords[0] : byrneCord(st);
+    if (st.cabling === 'byrne' && longCord > RULES.BYRNE_CORD_CAP)   // the owner's set lengths are kept; flagged against Byrne's
+      msg('CHECK', 'Desk unit cords here are ' + longCord + ' in' + (jumpedRow && longCord === RULES.BYRNE_CORD_POD ? ' on the row with the connectors' : '') + '; Byrne\'s power module cord is ' + RULES.BYRNE_CORD_CAP + ' in, the most allowed. Lengths are not changed: review with the owner.', ['modules']);
     if (jumpedRow)
       msg('NOTE', 'Facing row: each unit\'s own ' + byrneOwnCord(st) + ' in cord plugs into a ' + RULES.BYRNE_JUMP + ' in jumper, which plugs into the connector across the seam.', ['modules']);
     if (st.cabling === 'byrne' && st.power === 'clamp')
       msg('CHECK', 'Flip-top tables: a clamp-on unit on the back edge swings down into the base when the top flips. Use built-in units, set into the top behind the uprights, ' + frac(byrneUnitInset(st)) + ' in from the back edge; check their clearance on a flip.', ['modules']);
     if (st.cabling === 'byrne')
       msg('VENDOR', 'Needs vendor approval: Byrne-style cabling uses Byrne-length kit cords: a ' + RULES.BYRNE_CAP + ' in extension cord per link' + (W === 72 ? ' plus a ' + RULES.BYRNE_JUMP + ' in jumper' : '') +
-        ' and ' + byrneCord(st) + ' in desk unit cords' + (jumpedRow ? ' (' + RULES.BYRNE_JUMP + ' in jumpers on the facing row)' : '') + '. Each new length needs the vendor\'s approval and UL listing.', ['links', 'modules']);
+        ' and ' + cordWords + ' desk unit cords' + (jumpedRow ? ' (' + RULES.BYRNE_JUMP + ' in jumpers on the facing row)' : '') + '. Each new length needs the vendor\'s approval and UL listing.', ['links', 'modules']);
     var tooBig = runs.some(function (r) { return runFails(r); }) && (multi || ctx.podSplit);
     if (tooBig) msg('STOP', 'Too big for one layout. Split it into two.', ['runs']);
 
@@ -2534,13 +2610,12 @@ var INTERLINK_ENGINE = (function () {
       depths: RULES.DEPTHS.slice(),
       outlet: st.type === 'L' ? [{ value: 'A', label: 'Leg A end' }, { value: 'B', label: 'Leg B end' }] : [{ value: 'left', label: 'Left end' }, { value: 'right', label: 'Right end' }],
       wall: { back: { available: st.type === 'row', reason: st.type === 'row' ? '' : 'Back-wall outlet is for a single row only.' } },
-      cabling: { available: !byrneReason(st), reason: byrneReason(st) },
-      // Byrne comparison mode: offered wherever a Byrne-style pod of 4 would apply (same width and power feed); turning it on makes the
-      // layout that pod of 4, wrapped
-      podRun: (function () {
-        var why = byrneReason({ type: 'pod', n: 4, W: st.W, feed: st.feed });
-        return { available: !why, on: st.podRun === 'wrap', reason: why ? why.replace('Byrne-style cabling', 'Byrne comparison mode') : '' };
-      })(),
+      cabling: { available: true, reason: '' },
+      // desk unit spot: Byrne-style layouts are center only (BYRNE_SPOT)
+      spot: { sides: !byrne, reason: byrne ? BYRNE_SPOT : '' },
+      // Byrne comparison mode: offered on pods (turning it on keeps an even count up to 8)
+      podRun: (function () { var why = byrne ? wrapReason(Object.assign({}, st, { n: Math.min(st.n, 8) })) : 'Byrne comparison mode needs Byrne-style cabling.';
+        return { available: !why, on: st.podRun === 'wrap', reason: why }; })(),
       chainExt: { available: W === 84, label: 'Two extension cables joined end to end (needs vendor approval)', reason: W === 84 ? '' : 'Only for 84 in tables.' },
       powerCornerAnyway: { available: res.tables.some(function (t) { return !t.hasSeat; }), label: 'Power this corner table anyway' }
     };
@@ -2622,7 +2697,7 @@ var INTERLINK_ENGINE = (function () {
         var slotConn = r.connectors.filter(function (c) { return c.table === tid && c.role === 'slot'; })[0];
         if (t.trunk && byrne && slotConn) lines.push(byrneConnText(t, slotConn));
         else if (t.trunk) {
-          lines.push('Connector: center, ' + inMm(W / 2) + ' from either end, ' + inMm(cableE(st.D)) + ' from the back edge, underneath.');
+          lines.push('Connector: center, ' + inMm(W / 2) + ' from either end, ' + inMm(lineE(st)) + ' from the back edge, underneath.');
         } else {
           var partner = t.slot.tables[0];
           lines.push('Connector: none on this table. Its power unit plugs into the connector under Table ' + partner.label + ', across the 1 in gap.');
@@ -2634,10 +2709,10 @@ var INTERLINK_ENGINE = (function () {
         res.runs.forEach(function (r) { r.connectors.forEach(function (c) {
           if (c.table !== tid || c.role === 'slot') return;
           if (c.kind === 'corner') {
-            lines.push('Corner connector ' + c.label + ': ' + inMm(cornerKDist(res, c)) + ' from the corner end, ' + inMm(cableE(st.D)) + ' from the back edge, underneath.');
+            lines.push('Corner connector ' + c.label + ': ' + inMm(cornerKDist(res, c)) + ' from the corner end, ' + inMm(lineE(st)) + ' from the back edge, underneath.');
           } else {
             var nxt = r.links.filter(function (l) { return l.from === c.id; })[0];
-            lines.push('Pass-through ' + c.label + ': ' + inMm(c.inset || RULES.PT_INSET) + ' from the end toward Table ' + (nxt ? tById[nxt.toTable].label : '') + ', ' + inMm(cableE(st.D)) + ' from the back edge, underneath.' +
+            lines.push('Pass-through ' + c.label + ': ' + inMm(c.inset || RULES.PT_INSET) + ' from the end toward Table ' + (nxt ? tById[nxt.toTable].label : '') + ', ' + inMm(lineE(st)) + ' from the back edge, underneath.' +
               (c.role === 'core' ? ' Run ' + r.id + ' starts here: its starter plugs into this connector.' : ''));
           }
         }); });
@@ -2674,7 +2749,7 @@ var INTERLINK_ENGINE = (function () {
             ' from the table center along its length (page 1 shows each one).');
         }
         tables.push({ table: tid, label: t.label, run: r.id, title: 'Table ' + t.label + ' (' + W + ' x ' + D + ')', lines: lines,
-          connector: t.trunk ? { fromEitherEnd: W / 2, fromBack: cableE(D), text: inMm(W / 2) } : null, hasSeat: t.hasSeat, powered: t.powered,
+          connector: t.trunk ? { fromEitherEnd: W / 2, fromBack: lineE(st), text: inMm(W / 2) } : null, hasSeat: t.hasSeat, powered: t.powered,
           startEnd: t.startEnd, sameAsPrevious: false });
       });
     });
@@ -2763,12 +2838,13 @@ var INTERLINK_ENGINE = (function () {
       (gapWhere ? ' Leave a ' + inMm(RULES.G) + ' gap ' + gapWhere + '.' : '') + ' Write each table number on tape under the table.');
     steps.push('Screw a connector under ' + (shared ? 'each table that has a dot on page 1' : 'each table') + ': ' +
       (byrne ? 'beside its desk unit, ' + inMm(RULES.BYRNE_DX) + ' from it toward the outlet end, ' + inMm(lineE(st)) + ' from the back edge (page 1 shows each one).'
-        : 'centered on the table, ' + inMm(cableE(st.D)) + ' from the back edge.') +
+        : 'centered on the table, ' + inMm(lineE(st)) + ' from the back edge.') +
       (extra.length ? ' Then add the extra connector' + (extra.length > 1 ? 's ' : ' ') + listAnd(extra) + ' where page 1 shows ' + (extra.length > 1 ? 'them' : 'it') + '.' : ''));
-    if (floor) steps.push(multi ? 'Mount one starting power (S) for each run under ' + tl(fu) + ', beside the connector page 1 shows for that run. Plug its short tail into that connector. Do not plug into the floor box yet.'
+    if (byrne) steps.push((multi ? 'Mount one starting power (S) for each run under ' + tl(fu) : 'Mount the starting power (S) under ' + tl(fu)) + ' on the cable line, ' +
+      listOr(starts.map(function (x) { return x.split(',')[0]; })) + (floor ? ' from the end of its table, as page 1 shows' : ' from the wall end') + '. Plug its tail straight into connector 1' +
+      (res.runs.some(function (r) { return r.starter.tailExt; }) ? ' (on 72 in tables ' + (floor ? '' : 'at the wall end, ') + 'through the ' + inMm(RULES.BYRNE_JUMP) + ' extension)' : '') + '. Do not plug into the ' + (floor ? 'floor box' : 'wall') + ' yet.');
+    else if (floor) steps.push(multi ? 'Mount one starting power (S) for each run under ' + tl(fu) + ', beside the connector page 1 shows for that run. Plug its short tail into that connector. Do not plug into the floor box yet.'
       : 'Mount the starting power (S) under table ' + f1[0] + ', beside its connector. Plug its short tail into the connector on table ' + f1[0] + '. Do not plug into the floor box yet.');
-    else if (byrne) steps.push('Mount the starting power (S) under ' + tl(f1) + ' on the cable line, ' + listOr(starts.map(function (x) { return x.split(',')[0]; })) + ' from the wall end. Plug its tail into the connector on that table' +
-      (res.runs.some(function (r) { return r.starter.tailExt; }) ? ' through the ' + inMm(RULES.BYRNE_JUMP) + ' extension' : '') + '. Do not plug into the wall yet.');
     else steps.push(multi ? 'Mount one starting power (S) under each of ' + tl(f1) + ', at the wall end. Plug its short tail into the connector on that table. Do not plug into the wall yet.'
       : 'Mount the starting power (S) under table ' + f1[0] + ', at the wall end. Plug its short tail into the connector on table ' + f1[0] + '. Do not plug into the wall yet.');
     if (byrne) steps.push('Plug in the kit cords table to table, connector to connector, starting at ' + tl(fu) + '.' + (multi ? ' The runs are never joined to each other.' : '') +
@@ -2792,19 +2868,19 @@ var INTERLINK_ENGINE = (function () {
     if (byrne) warnings.push('Never coil or bundle cords or cables: lay any spare flat (Interlink System Instruction).', 'Unplug the cables between tables before a top is flipped.');
     var m = [];
     m.push(['Connector', (byrne ? 'Beside its desk unit, ' + inMm(RULES.BYRNE_DX) + ' from it toward the outlet end, ' + inMm(lineE(st)) + ' from the back edge, underneath.'
-      : 'Centered on the table, ' + inMm(W / 2) + ' from either end, ' + inMm(cableE(st.D)) + ' from the back edge, underneath.') +
+      : 'Centered on the table, ' + inMm(W / 2) + ' from either end, ' + inMm(lineE(st)) + ' from the back edge, underneath.') +
       (shared ? ' Facing tables share one connector, under the table with the dot.' : '')]);
     if ((res.clips || []).length) m.push(['Cable clips', res.clips.length + ' adhesive clips for one 12 mm cable, stuck straight to the underside (no spacer block). Page 1 shows each one.']);
     if (pass.length) {
       var ins = []; res.runs.forEach(function (r) { r.connectors.forEach(function (c) { if (c.role === 'gap' || c.role === 'core') { var t = inMm(c.inset || RULES.PT_INSET); if (ins.indexOf(t) < 0) ins.push(t); } }); });
-      m.push(['Extra connector P', listAnd(ins) + ' from the table end toward the next table, ' + inMm(cableE(st.D)) + ' from the back edge.']);
+      m.push(['Extra connector P', listAnd(ins) + ' from the table end toward the next table, ' + inMm(lineE(st)) + ' from the back edge.']);
     }
     if (kc.length) {
       var kd = [];
       kc.forEach(function (c) { var t = inMm(cornerKDist(res, c)); if (kd.indexOf(t) < 0) kd.push(t); });
-      m.push(['Corner connector K', listAnd(kd) + ' from the corner end, ' + inMm(cableE(st.D)) + ' from the back edge.']);
+      m.push(['Corner connector K', listAnd(kd) + ' from the corner end, ' + inMm(lineE(st)) + ' from the back edge.']);
     }
-    if (byrne) m.push(['Starting power', 'Under ' + tl(fu) + ', on the cable line ' + inMm(lineE(st)) + ' from the back edge, ' + starts.map(function (x) { return x.replace(',', ' from the wall end,'); }).join('; ') + '.']);
+    if (byrne) m.push(['Starting power', 'Under ' + tl(fu) + ', on the cable line ' + inMm(lineE(st)) + ' from the back edge, ' + starts.map(function (x) { return x.replace(',', floor ? ' from the end of its table,' : ' from the wall end,'); }).join('; ') + '.']);
     else m.push(['Starting power', 'Under ' + tl(fu) + ', ' + (floor ? 'beside its connector' : 'between the wall end and the connector') + ', about ' + inMm(RULES.STARTER_OFF) + ' from the connector center.']);
     var need = Math.max.apply(null, res.runs.map(function (r) { return r.supplyNeed; }));
     m.push([floor ? 'Starter cord' : 'Wall cord', 'Reaches ' + inMm(RULES.CORD18) + '. This layout needs ' + inMm(need) + '.']);
@@ -3127,7 +3203,7 @@ if (typeof globalThis !== 'undefined') globalThis.INTERLINK_ENGINE = INTERLINK_E
 </script>
 <script>
 "use strict";
-const BUILD_VERSION = '2026-12-05.11';
+const BUILD_VERSION = '2026-12-05.12';
 (function () {
 const ENG = window.INTERLINK_ENGINE;
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
@@ -3200,9 +3276,8 @@ function sanitizeState(raw) {
     else if (t === 'boolean') { if (typeof v === 'boolean') out[k] = v; }
     else if (typeof v === 'string' && v.length < 16) out[k] = v;
   });
-  // a job saved before Byrne-style cabling existed (no cabling setting) keeps the stock cables it was planned with;
-  // only a new layout starts Byrne-style (DEFAULT_UI)
-  if (typeof raw.cabling !== 'string') out.cabling = 'stock';
+  // every layout is Byrne-style (owner, 2026-12-05: "runs should always follow byrne"), a saved job too, whatever it was saved with
+  out.cabling = 'byrne';
   if (Array.isArray(raw.legs) && raw.legs.length <= 3) {
     out.legs = raw.legs.map(g => {
       const o = { n: 4, faceToFace: false, seats: 'outside' };
@@ -3219,6 +3294,8 @@ function sanitizeState(raw) {
     if (merged.wall === 'back' && state.wall !== 'back') adjusted.push('Outlet moved to the end wall (a back-wall outlet is for a single row only).');
     if (merged.chainExt === true && !state.chainExt) adjusted.push('Joined extension cables turned off (84 in tables only).');
     if (typeof raw.lengthRule === 'string' && raw.lengthRule !== state.lengthRule) adjusted.push(state.lengthRule === 'trunk' ? 'Run length is measured with every extension at full length.' : 'Run length is measured along the installed path.');
+    // a job saved with stock cables (or before Byrne-style cabling existed) opens Byrne-style, so its parts list changes: say so
+    if (raw.cabling !== 'byrne') adjusted.push('Cabling changed to Byrne-style kit cords (a 60 in cord per link' + (state.W === 72 ? ', plus a 12 in jumper' : '') + ', no slack coils): the parts list changes.');
     return { state: state, adjusted: adjusted.concat(uiFix(state)) };
   } catch (e) { return null; }
 }
@@ -3280,9 +3357,12 @@ function restore() {
     const o = JSON.parse(raw);
     job = { name: parsed.job, layouts: got.layouts, active: 0 };
     load(Math.max(0, Math.min(got.layouts.length - 1, Number(o.active) || 0)));
-    if (o.clean === true) savedSnap = jobSnap();
+    // a job kept from before (stock cables, a side spot, ...) can open changed: say so, and count it as changed, not saved
+    restoreNotes = got.notes.slice();
+    if (o.clean === true && !restoreNotes.length) savedSnap = jobSnap();
   } catch (e) { /* ignore a bad saved value */ }
 }
+let restoreNotes = [];
 /* Header message: stays up until the person closes it or changes the layout (no timer, so slow readers can finish it). */
 function status(text) {
   $('#status').textContent = text || ''; $('#statusBox').hidden = !text;
@@ -3294,6 +3374,7 @@ function render(keepView) {
   uiFix(st);
   // 84 in tops are not offered (the connector can't stay centered on an 84 in top); an older saved layout moves to 72 in
   if (st.W === 84) { st.W = 72; status('84 in tops are not available, so this layout was changed to 72 in tables.'); }
+  st.cabling = 'byrne';             // every layout is Byrne-style; the engine puts its desk units at the center
   P = ENG.plan(st);
   st = pickState(P.state);
   legsMem[st.type] = st.legs ? clone(st.legs) : st.n;   // legs for L and U, table count for row and pod
@@ -3401,12 +3482,15 @@ function paintControls() {
   setGroup('CABLING', P.state.cabling);
   const bOn = P.state.podRun === 'wrap'; st.podRun = P.state.podRun;   // a preset or shape change that leaves the Byrne pod ends the mode
   $('#byrneMode').setAttribute('aria-checked', String(bOn)); $('#byrneMode .state').textContent = bOn ? 'On' : 'Off';
-  $('#byrneModeHint').textContent = bOn ? 'A pod of up to 8 cabled as one run, like a row: out along one row, across the seam, back along the other (as the Byrne Interlink iQ kits). Turn it off for other layouts.'
-    : 'Standard pod: one trunk under one row; the facing tables have only their desk unit and a 12 in jumper. On: a pod of up to 8 cabled as one run, like the Byrne kits.';
-  // in Byrne comparison mode the layout is a pod of up to 8: other shapes, presets and stock cables are off until the mode is turned off
+  $('#byrneModeHint').textContent = bOn ? 'A pod of up to 8 cabled as one run, like a row: out along one row, across the seam, back along the other, like the 4-table Byrne Interlink iQ kit. Turn it off for the standard pod.'
+    : (P.runs.some(r => r.modules.some(m => m.jumper)) ? 'Standard pod: one trunk under one row; the facing tables have only their desk unit and a 12 in jumper.'
+      : 'Standard pod: a run under each row, each desk unit on its own row.') + ' On: a pod of up to 8 cabled as one run, like the Byrne kits.';
+  // in Byrne comparison mode the layout is a pod of up to 8: other shapes and presets are off until the mode is turned off; the switch shows on pods only
   $$('#type .chip').forEach(b => { b.disabled = bOn && b.dataset.v !== 'pod'; });
   $$('#quick .chip').forEach(b => { b.disabled = bOn; });
-  $$('#spot .chip').forEach(b => { b.disabled = bOn && b.dataset.v !== 'center'; });   // Byrne-style layouts are for the center spot only
+  const sides = !(o.spot && o.spot.sides === false);   // Byrne-style layouts: desk units at the center only
+  $$('#spot .chip').forEach(b => { b.disabled = !sides && b.dataset.v !== 'center'; b.title = !sides && b.dataset.v !== 'center' ? o.spot.reason : ''; });
+  $('#spotHint').hidden = sides && st.spot === 'center'; $('#spotHint').textContent = sides ? 'Left and Right are as seen from the chair.' : o.spot.reason;
   $$('#CABLING .chip').forEach(b => { b.disabled = b.dataset.v === 'byrne' ? !o.cabling.available : bOn; });
   $('#cablingHint').textContent = !o.cabling.available ? o.cabling.reason
     : P.state.cabling === 'byrne' ? 'Byrne-length kit cords, the same in every layout: a 60 in cord per link' + (P.state.W === 72 ? ' plus a 12 in jumper' : '') + ', the extra laid flat in the clips under the top, never coiled; ' + byrneCordText(P) + ' (vendor lengths to be approved).' : '';
@@ -3480,9 +3564,11 @@ function jointText(R) {
 }
 // the desk unit cord lengths the engine set, in words: the plain cord, and on a one-trunk pod's facing row the cord plus jumper
 function byrneCordText(R) {
-  const ms = R.runs.flatMap(rn => rn.modules), plain = ms.find(m => !m.jumper), jm = ms.find(m => m.jumper);
-  if (!plain && !jm) return 'short desk unit cords';
-  const a = plain ? frac(plain.limit) + ' in desk unit cords' + (jm ? ' on the row with the connectors' : '') : '';
+  const ms = R.runs.flatMap(rn => rn.modules), jm = ms.find(m => m.jumper);
+  // every plain cord length the layout uses, longest first (an L or U can mix a face-to-face leg's 16 in with the other legs' own cords)
+  const plain = [...new Set(ms.filter(m => !m.jumper).map(m => m.limit))].sort((x, y) => y - x);
+  if (!plain.length && !jm) return 'short desk unit cords';
+  const a = plain.length ? plain.map(c => frac(c) + ' in').join(' and ') + ' desk unit cords' + (jm ? (plain.length > 1 ? ' (the longest on the rows with the connectors)' : ' on the row with the connectors') : '') : '';
   const b = jm ? (a ? '; on the facing row each unit\'s own ' : 'each unit\'s own ') + frac(jm.cord) + ' in cord into a ' + frac(jm.jumper) + ' in jumper' : '';
   return a + b;
 }
@@ -4974,7 +5060,7 @@ function bindGroup(id, key, num) {
 }
 bindGroup('W', 'W', 1); bindGroup('D', 'D', 1); bindGroup('S', 's', 1); bindGroup('S2', 's', 1); bindGroup('unit', 'power');
 bindGroup('spot', 'spot'); bindGroup('outlet', 'outlet'); bindGroup('OH', 'outletH', 1); bindGroup('WALL', 'wall'); bindGroup('LEN', 'lengthRule');
-bindGroup('FEED', 'feed'); bindGroup('CORE', 'core'); bindGroup('CLIPS', 'clips'); bindGroup('SLACK', 'slackAt'); bindGroup('CABLING', 'cabling');
+bindGroup('FEED', 'feed'); bindGroup('CORE', 'core'); bindGroup('CLIPS', 'clips');   // slack loop and cabling: Byrne-style everywhere, no choice
 /* middle floor box: step to the previous or next table that can take it (an L or U never splits at a corner) */
 function stepCore(d) {
   const ch = P.power.coreChoices.map(c => c.at), i = ch.indexOf(P.power.coreAt), j = i + d;
@@ -5006,9 +5092,9 @@ $('#chain').onclick = () => { st.chainExt = !st.chainExt; render(); };
 $('#byrneMode').onclick = () => {
   if (st.podRun === 'wrap') st.podRun = 'trunk';
   else {
-    if (P && P.options && P.options.podRun && !P.options.podRun.available) return;
+    if (st.type !== 'pod' || (P && P.options && P.options.podRun && !P.options.podRun.available)) return;   // pods only
     // keep the table count where it fits (an even count up to 8); otherwise start at a pod of 4
-    const k = (st.type === 'row' || st.type === 'pod') ? Math.round(Number(st.n)) : 0;
+    const k = Math.round(Number(st.n));
     st.n = k >= 2 && k <= 8 ? k + (k % 2) : 4;
     st.podRun = 'wrap'; st.type = 'pod'; st.cabling = 'byrne'; st.spot = 'center';   // Byrne-style layouts are for the center spot only
   }
@@ -5046,7 +5132,7 @@ $('#reset').onclick = () => {
   if (!replaceOk('Start over with a new job?')) return;
   fpCancelImport(); closeRename(); st = freshState(); job = freshJob(); load(0); partsScope = 'layout'; $('#more').open = false;
   render(); savedSnap = jobSnap(); persist(); $('#jobName').value = jobName();
-  status('Started over: a new job with one layout, a Row of 8.');
+  status('Started over: a new job with one layout, a ' + P.title + '.');
 };
 $('#saveBtn').onclick = saveJob;
 $('#statusX').onclick = () => status('');
@@ -5096,7 +5182,7 @@ $('#addLayout').onclick = () => {
   fpCancelImport(); stash(); closeRename();
   const L = newLayout(ENG.nextLayoutName(job.layouts.map(x => x.name)));
   job.layouts.push(L); load(job.layouts.length - 1); render(); focusTab();
-  status('Added ' + L.name + ' (a Row of 8 to start). Set it up below.');
+  status('Added ' + L.name + ' (a ' + P.title + ' to start). Set it up below.');
 };
 $('#dupBtn').onclick = () => {
   if (job.layouts.length >= ENG.JOB.MAX_LAYOUTS) return;
@@ -5172,6 +5258,7 @@ $('#rulesBody').innerHTML = ENG.RULES_TABLE.map(ruleRow).join('');
 savedSnap = jobSnap();
 restore();
 try { render(); } catch (e) { st = freshState(); job = freshJob(); load(0); render(); }
+if (restoreNotes.length) status('Your last job was reopened with changes. Adjusted: ' + restoreNotes.join(' '));
 lastW = svg.getBoundingClientRect().width; lastH = svg.getBoundingClientRect().height;
 if (location.hash === '#installer' || location.hash === '#compare') showMode();
 
