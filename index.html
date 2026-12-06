@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BUILD_VERSION 2026-12-06.6 -->
+<!-- BUILD_VERSION 2026-12-06.7 -->
 <!-- INTERLINK Power Configurator, Conklin Office Furniture.
      Source file: app_build/src/index.src.html. Build with tools/build_app.py, which inlines the
      layout engine (app_build/engine.js), the Barlow fonts and the part pictures into app_build/index.html.
@@ -53,6 +53,7 @@
      2026-12-06.4  A floor box at an end no longer feeds a run that is too long or has too many desk units (owner: a 12-table U was fed as one 25.9 m run from a box at the end of Leg 3, then stopped). The box moves to the middle on its own and the layout splits there into two runs, one each way, as when Middle is chosen (a pod over 8 tables: each row); a note says so. It is also checked after the floor cord is routed. A layout that needs more than two runs still says it is too big for one layout. No length changed. Also (owner, same call): every Start from preset sets 24 x 60 in tables; the vendor-approval line for the Byrne-length kit cords and the flip-top CHECK for clamp-on units are gone; the plan and installer drawings give each run's shared power under the overall size (15 A at 120 V, 1800 W, per desk and per person, 2 people per table; the units are rated 15 A, 125 V, 1875 W), and the run's power NOTE says the same.
      2026-12-06.5  Owner: clamp-on desk unit cords are 16 in, period, so they no longer get the CHECK against Byrne's 12 in power module cord (built-in units on a pod's connector row still do). New layouts start with the built-in desk power unit (saved jobs keep theirs), and it no longer carries the vendor flag, so the app opens with nothing to check. One starter per table: a layout split into two runs (a floor box in the middle) starts the second run on its own table past the split, with its own starter, instead of a second starter and an extra connector on the first run's table, so every table but a run's first is the same; the floor box sits at the seam between the two. When the table picked for the split leaves a STOP and none was picked by hand, the other split tables are tried.
      2026-12-06.6  Owner: the Byrne-style note under Position is italic and red; corners are squarer everywhere (5 px, cards 8 px) and the Start from buttons are no longer round pills, so the settings panel matches the top bar; the cable clips hint no longer mentions vendor approval. Installer drawing: inches only (no millimeters on either page), and page 2's steps are shorter, pointing to Key measurements for the numbers. Parts list, CSV, printed list and installer sheet end with a hardware package: the nylon cord clips (the clip map's count) and the mounting screws, 2 per connector and 4 per starting power (the mounting holes on the vendor drawings); part numbers and screw size are marked to be confirmed. The 3D view draws each starter's floor cord on its own, with its own plug at the floor box. Everything else the app shows is in inches too (owner: "make everything inches"): the plan's overall size, the cable run bar and run-length messages (feet and inches of 49 ft 10 in, the spec sheet's 15.2 m), the parts list and every hint; the engine still works in inches and the vendor's millimeters underneath, and About the rules keeps both.
+     2026-12-06.7  Fixes from the owner's readiness check: one floor-box cord at a table end drops into the box again (the two-cord change had put its plug at the table edge, outside the box); the 3D view lays spare cable as one wide loose bulge per clear stretch, longest first, like Byrne's drawings, and an S bend only where the spare does not fit that way, instead of many small waves (owner: it read as a zigzag); the hardware package names the screws and the cord clip (releasable, 3M adhesive plus a screw hole, one #4 x 1/2 in screw each), #10 x 1/2 in pan-head wood screws for softwood for the connectors (7/32 in holes) and #4 x 1/2 in for the starting power (slots about 1/8 in, scaled from the drawing); Compare systems, the run-length option and About the rules (on screen and printed) are shown in inches only.
 -->
 <html lang="en">
 <head>
@@ -860,7 +861,7 @@ svg .hl{animation:pulse 1s ease-in-out 4}
           <p class="lab2" id="l-len">How is the 49 ft 10 in limit measured? <span class="srcnote">INTERLINK System spec sheet<span class="refs"><a class="sk" target="_blank" rel="noopener" href="Interlink%20System-Spec%20sheet.pdf#page=1" aria-label="Source S1, page 1 (PDF, opens in a new tab)">S1&nbsp;p.1</a></span></span></p>
           <div class="stack2" id="LEN" role="group" aria-labelledby="l-len">
             <button class="chip on-u" type="button" data-v="routed"><span class="nm">Along the installed path</span><small>From the face of the wall plug to the outside of the last unit, as the spec sheet states.</small></button>
-            <button class="chip on-u" type="button" data-v="trunk"><span class="nm">Every extension at full length</span><small>Each 5CDDCEXT at 1.8 m (71 in), plus the wall cord.</small></button>
+            <button class="chip on-u" type="button" data-v="trunk"><span class="nm">Every extension at full length</span><small>Each 5CDDCEXT at 71 in, plus the wall cord.</small></button>
           </div>
           <div id="cornerWrap" hidden>
             <p class="lab2">Inside corner tables</p>
@@ -1112,11 +1113,11 @@ svg .hl{animation:pulse 1s ease-in-out 4}
       </tr></thead>
       <tbody>
         <tr><th scope="row">What links the tables</th>
-          <td class="us" data-sys="INTERLINK (Conklin)">A connector under each table (5CDDCCONN)<span class="refs"><a class="sk" target="_blank" rel="noopener" href="5CDDCCONN_Interlink%20GST%20Center%20Connector_GST103.pdf#page=1" aria-label="Source S3, page 1 (PDF, opens in a new tab)">S3&nbsp;p.1</a></span>, joined by 1.8 m (about 6 ft) extension cables (5CDDCEXT)<span class="refs"><a class="sk" target="_blank" rel="noopener" href="5CDDCEXT_Interlink%20Extension%20Cord_DJX-M-GSTG.GSTM.pdf#page=1" aria-label="Source S4, page 1 (PDF, opens in a new tab)">S4&nbsp;p.1</a></span>. Desk units plug into the connectors.<span class="refs"><a class="sk" target="_blank" rel="noopener" href="Interlink%20System-Spec%20sheet.pdf#page=1" aria-label="Source S1, page 1 (PDF, opens in a new tab)">S1&nbsp;p.1</a></span></td>
+          <td class="us" data-sys="INTERLINK (Conklin)">A connector under each table (5CDDCCONN)<span class="refs"><a class="sk" target="_blank" rel="noopener" href="5CDDCCONN_Interlink%20GST%20Center%20Connector_GST103.pdf#page=1" aria-label="Source S3, page 1 (PDF, opens in a new tab)">S3&nbsp;p.1</a></span>, joined by 71 in (about 6 ft) extension cables (5CDDCEXT)<span class="refs"><a class="sk" target="_blank" rel="noopener" href="5CDDCEXT_Interlink%20Extension%20Cord_DJX-M-GSTG.GSTM.pdf#page=1" aria-label="Source S4, page 1 (PDF, opens in a new tab)">S4&nbsp;p.1</a></span>. Desk units plug into the connectors.<span class="refs"><a class="sk" target="_blank" rel="noopener" href="Interlink%20System-Spec%20sheet.pdf#page=1" aria-label="Source S1, page 1 (PDF, opens in a new tab)">S1&nbsp;p.1</a></span></td>
           <td data-sys="Legrand ModPower">Power units joined by their own 3 ft cords<span class="refs"><a class="sk" target="_blank" rel="noopener" href="references/Legrand%20ModPower%20cut%20sheet%20CS3079%20%28Nov%202021%29.pdf#page=2" aria-label="Source L1, page 2 (PDF, opens in a new tab)">L1&nbsp;p.2</a></span>; one optional 3 ft jumper between units.<span class="refs"><a class="sk" target="_blank" rel="noopener" href="references/Legrand%20ModPower%20cut%20sheet%20CS3079%20%28Nov%202021%29.pdf#page=8" aria-label="Source L1, page 8 (PDF, opens in a new tab)">L1&nbsp;p.8</a><a class="sk" target="_blank" rel="noopener" href="references/Legrand%20ModPower%20MDJ%20interconnecting%20cables%201027234%20%28Jul%202021%29.pdf#page=2" aria-label="Source L2, page 2 (PDF, opens in a new tab)">L2&nbsp;p.2</a></span></td>
           <td data-sys="Byrne Interlink iQ kits">Each desk unit has a 60 in cord to the next one<span class="refs"><a class="sk" target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20kits%20cut%20sheet%20%28rev%20V0726%29.pdf#page=3" aria-label="Source B1, page 3 (PDF, opens in a new tab)">B1&nbsp;p.3</a></span>; a 12 in jumper on 72 in table kits where the next unit is over 60 in away.<span class="refs"><a class="sk" target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20kits%20cut%20sheet%20%28rev%20V0726%29.pdf#page=9" aria-label="Source B1, page 9 (PDF, opens in a new tab)">B1&nbsp;p.9</a></span></td></tr>
         <tr><th scope="row">Wall cord</th>
-          <td class="us" data-sys="INTERLINK (Conklin)">1.8 m (about 6 ft) on the starting power, 5CDDCSTART<span class="refs"><a class="sk" target="_blank" rel="noopener" href="5CDDCSTART_Interlink%20Starting%20Power_OEXH404-KM.pdf#page=1" aria-label="Source S2, page 1 (PDF, opens in a new tab)">S2&nbsp;p.1</a></span></td>
+          <td class="us" data-sys="INTERLINK (Conklin)">6 ft on the starting power, 5CDDCSTART<span class="refs"><a class="sk" target="_blank" rel="noopener" href="5CDDCSTART_Interlink%20Starting%20Power_OEXH404-KM.pdf#page=1" aria-label="Source S2, page 1 (PDF, opens in a new tab)">S2&nbsp;p.1</a></span></td>
           <td data-sys="Legrand ModPower">10 ft, on the primary unit<span class="refs"><a class="sk" target="_blank" rel="noopener" href="references/Legrand%20ModPower%20cut%20sheet%20CS3079%20%28Nov%202021%29.pdf#page=2" aria-label="Source L1, page 2 (PDF, opens in a new tab)">L1&nbsp;p.2</a></span></td>
           <td data-sys="Byrne Interlink iQ kits">120 in (10 ft) cord with plug and control box (Brain Box)<span class="refs"><a class="sk" target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20kits%20cut%20sheet%20%28rev%20V0726%29.pdf#page=2" aria-label="Source B1, page 2 (PDF, opens in a new tab)">B1&nbsp;p.2</a></span></td></tr>
         <tr><th scope="row">Most units on one wall outlet</th>
@@ -1124,8 +1125,8 @@ svg .hl{animation:pulse 1s ease-in-out 4}
           <td data-sys="Legrand ModPower">6 units (U.S.), 4 units (Canada)<span class="refs"><a class="sk" target="_blank" rel="noopener" href="references/Legrand%20ModPower%20cut%20sheet%20CS3079%20%28Nov%202021%29.pdf#page=3" aria-label="Source L1, page 3 (PDF, opens in a new tab)">L1&nbsp;p.3</a></span></td>
           <td data-sys="Byrne Interlink iQ kits">8 units; the control box shuts power off above 8<span class="refs"><a class="sk" target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20installation%20IS06577%20%28Dec%202020%29.pdf#page=2" aria-label="Source B2, page 2 (PDF, opens in a new tab)">B2&nbsp;p.2</a></span></td></tr>
         <tr><th scope="row">Longest system</th>
-          <td class="us" data-sys="INTERLINK (Conklin)">15.2 m (49 ft 10 in), from the face of the wall plug to the outside of the last unit<span class="refs"><a class="sk" target="_blank" rel="noopener" href="Interlink%20System-Spec%20sheet.pdf#page=1" aria-label="Source S1, page 1 (PDF, opens in a new tab)">S1&nbsp;p.1</a></span></td>
-          <td data-sys="Legrand ModPower">48.5 ft (14.8 m), from the plug to the end of the last unit<span class="refs"><a class="sk" target="_blank" rel="noopener" href="references/Legrand%20ModPower%20MDJ%20interconnecting%20cables%201027234%20%28Jul%202021%29.pdf#page=2" aria-label="Source L2, page 2 (PDF, opens in a new tab)">L2&nbsp;p.2</a></span></td>
+          <td class="us" data-sys="INTERLINK (Conklin)">49 ft 10 in, from the face of the wall plug to the outside of the last unit<span class="refs"><a class="sk" target="_blank" rel="noopener" href="Interlink%20System-Spec%20sheet.pdf#page=1" aria-label="Source S1, page 1 (PDF, opens in a new tab)">S1&nbsp;p.1</a></span></td>
+          <td data-sys="Legrand ModPower">48 ft 6 in, from the plug to the end of the last unit<span class="refs"><a class="sk" target="_blank" rel="noopener" href="references/Legrand%20ModPower%20MDJ%20interconnecting%20cables%201027234%20%28Jul%202021%29.pdf#page=2" aria-label="Source L2, page 2 (PDF, opens in a new tab)">L2&nbsp;p.2</a></span></td>
           <td data-sys="Byrne Interlink iQ kits">Not published; limited by unit count<span class="refs"><a class="sk" target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20installation%20IS06577%20%28Dec%202020%29.pdf#page=2" aria-label="Source B2, page 2 (PDF, opens in a new tab)">B2&nbsp;p.2</a></span></td></tr>
         <tr><th scope="row">Rating</th>
           <td class="us" data-sys="INTERLINK (Conklin)">1875 W for the whole system<span class="refs"><a class="sk" target="_blank" rel="noopener" href="Interlink%20System-Spec%20sheet.pdf#page=1" aria-label="Source S1, page 1 (PDF, opens in a new tab)">S1&nbsp;p.1</a></span>; each clamp-on desk unit is rated 15 A, 125 V<span class="refs"><a class="sk" target="_blank" rel="noopener" href="OECZ014C%E8%B5%84%E6%96%99%E5%8D%A1-%E8%8B%B1%E6%96%87%E7%89%88.pdf#page=1" aria-label="Source S6, page 1 (PDF, opens in a new tab)">S6&nbsp;p.1</a></span></td>
@@ -1136,7 +1137,7 @@ svg .hl{animation:pulse 1s ease-in-out 4}
           <td data-sys="Legrand ModPower">3 outlets, USB-A and USB-C (5 V, 3.1 A shared)<span class="refs"><a class="sk" target="_blank" rel="noopener" href="references/Legrand%20ModPower%20cut%20sheet%20CS3079%20%28Nov%202021%29.pdf#page=2" aria-label="Source L1, page 2 (PDF, opens in a new tab)">L1&nbsp;p.2</a></span></td>
           <td data-sys="Byrne Interlink iQ kits">Several units: 1 to 3 outlets, with or without USB, depending on the unit<span class="refs"><a class="sk" target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20kits%20cut%20sheet%20%28rev%20V0726%29.pdf#page=3" aria-label="Source B1, page 3 (PDF, opens in a new tab)">B1&nbsp;p.3</a></span></td></tr>
         <tr><th scope="row">Mounting</th>
-          <td class="us" data-sys="INTERLINK (Conklin)">Clamp-on, tops 20 to 60 mm (about 0.79 to 2.36 in)<span class="refs"><a class="sk" target="_blank" rel="noopener" href="OECZ014C%E8%B5%84%E6%96%99%E5%8D%A1-%E8%8B%B1%E6%96%87%E7%89%88.pdf#page=1" aria-label="Source S6, page 1 (PDF, opens in a new tab)">S6&nbsp;p.1</a></span>; or built-in, 140 &times; 43 mm (5.51 &times; 1.69 in) cutout<span class="refs"><a class="sk" target="_blank" rel="noopener" href="VOYA001-Specification%20card.pdf#page=2" aria-label="Source S7, page 2 (PDF, opens in a new tab)">S7&nbsp;p.2</a></span></td>
+          <td class="us" data-sys="INTERLINK (Conklin)">Clamp-on, tops 0.79 to 2.36 in<span class="refs"><a class="sk" target="_blank" rel="noopener" href="OECZ014C%E8%B5%84%E6%96%99%E5%8D%A1-%E8%8B%B1%E6%96%87%E7%89%88.pdf#page=1" aria-label="Source S6, page 1 (PDF, opens in a new tab)">S6&nbsp;p.1</a></span>; or built-in, 5-1/2 &times; 1-11/16 in cutout<span class="refs"><a class="sk" target="_blank" rel="noopener" href="VOYA001-Specification%20card.pdf#page=2" aria-label="Source S7, page 2 (PDF, opens in a new tab)">S7&nbsp;p.2</a></span></td>
           <td data-sys="Legrand ModPower">In-surface (tops 1/2 to 1-1/2 in) or on-surface clamp or screw<span class="refs"><a class="sk" target="_blank" rel="noopener" href="references/Legrand%20ModPower%20cut%20sheet%20CS3079%20%28Nov%202021%29.pdf#page=3" aria-label="Source L1, page 3 (PDF, opens in a new tab)">L1&nbsp;p.3</a></span></td>
           <td data-sys="Byrne Interlink iQ kits">In-surface units<span class="refs"><a class="sk" target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20kits%20cut%20sheet%20%28rev%20V0726%29.pdf#page=10" aria-label="Source B1, page 10 (PDF, opens in a new tab)">B1&nbsp;p.10</a><a class="sk" target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20installation%20IS06577%20%28Dec%202020%29.pdf#page=1" aria-label="Source B2, page 1 (PDF, opens in a new tab)">B2&nbsp;p.1</a></span>; edge and under-mount versions of one unit<span class="refs"><a class="sk" target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20kits%20cut%20sheet%20%28rev%20V0726%29.pdf#page=3" aria-label="Source B1, page 3 (PDF, opens in a new tab)">B1&nbsp;p.3</a></span></td></tr>
         <tr><th scope="row">Listing</th>
@@ -1188,7 +1189,7 @@ svg .hl{animation:pulse 1s ease-in-out 4}
       <li id="src-B1"><b>B1</b><span><a target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20kits%20cut%20sheet%20%28rev%20V0726%29.pdf#page=1">Byrne Interlink iQ Kits, Training Tables cut sheet</a>. Rev V0726. <span class="pub">Published at www.byrne.com/mwdownloads/download/link/id/1269</span></span></li>
       <li id="src-B2"><b>B2</b><span><a target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20installation%20IS06577%20%28Dec%202020%29.pdf#page=1">Byrne installation instructions IS06577, Interlink iQ kit</a>. Dec 18, 2020. <span class="pub">Published at www.byrne.com/mwdownloads/download/link/id/638</span></span></li>
     </ol>
-    <p class="foot">Sources checked 2026-11-27. Build 2026-12-06.6.</p>
+    <p class="foot">Sources checked 2026-11-27. Build 2026-12-06.7.</p>
   </div>
 </div>
 
@@ -1333,7 +1334,7 @@ var INTERLINK_ENGINE = (function () {
   /* How the 15.2 m limit is measured (state.lengthRule). Default: the INTERLINK System spec sheet (page 1), plug face to the outside surface of the last unit. */
   var LENGTH_METHODS = Object.freeze({
     trunk: { label: 'Every extension at full length', short: 'extensions at full length',
-      sub: 'Counts each 5CDDCEXT at its full 1.8 m, plus the wall cord, from the wall plug to the last connector.',
+      sub: 'Counts each 5CDDCEXT at its full 71 in, plus the wall cord, from the wall plug to the last connector.',
       note: 'Run length counts every extension cable at its full length, from the wall plug to the last connector. This is stricter than the INTERLINK System spec sheet, which measures from the face of the plug to the outside surface of the last unit.',
       line: 'Run length: every extension cable at its full length, from the wall plug to the last connector (stricter than the INTERLINK System spec sheet).' },
     routed: { label: 'Along the installed path', short: 'installed path',
@@ -2636,9 +2637,12 @@ var INTERLINK_ENGINE = (function () {
     // vendor drawings: the connector has two mounting ears, one 5.5 mm hole each (5CDDCCONN drawing); the starting power has
     // two mounting plates with two slots each (5CDDCSTART drawing). Neither drawing gives the screw size or a part number.
     var hw = [];
-    if (clips.length) hw.push({ pn: 'TBD-CLIP', desc: 'Hardware package: nylon cord clip, adhesive (part number to be assigned)', qty: clips.length });
-    if (q.CONN) hw.push({ pn: 'TBD-SCREW-CONN', desc: 'Hardware package: connector screw, 2 per connector, 7/32 in holes (size and part number to be confirmed)', qty: q.CONN * HW_SCREWS.CONN });
-    if (q.START) hw.push({ pn: 'TBD-SCREW-START', desc: 'Hardware package: starting power screw, 4 per starter (size and part number to be confirmed)', qty: q.START * HW_SCREWS.START });
+    // Cord clip (owner, 2026-12-06: "should have both"): a releasable nylon clip with 3M adhesive and a screw hole, one #4 x 1/2 in
+    // softwood screw each (a 1/8 in hole on the standard adhesive/screw-mount saddles; the clip itself is still to be chosen).
+    if (clips.length) hw.push({ pn: 'TBD-CLIP', desc: 'Hardware package: nylon cord clip, releasable, 3M adhesive plus a screw hole (part number to be assigned)', qty: clips.length });
+    if (clips.length) hw.push({ pn: 'TBD-SCREW-CLIP', desc: 'Hardware package: #4 x 1/2 in pan-head wood screw for softwood, 1 per cord clip, for a 1/8 in hole (confirm with the chosen clip) (part number to be assigned)', qty: clips.length });
+    if (q.CONN) hw.push({ pn: 'TBD-SCREW-CONN', desc: 'Hardware package: #10 x 1/2 in pan-head wood screw for softwood, 2 per connector, for its 7/32 in holes (part number to be assigned)', qty: q.CONN * HW_SCREWS.CONN });
+    if (q.START) hw.push({ pn: 'TBD-SCREW-START', desc: 'Hardware package: #4 x 1/2 in pan-head wood screw for softwood, 4 per starting power, for its slots (about 1/8 in wide, scaled from the drawing; check on a sample) (part number to be assigned)', qty: q.START * HW_SCREWS.START });
     hw.forEach(function (h) { h.csvDesc = h.desc; h.hw = true; });
 
     /* ---------- titles ---------- */
@@ -3341,7 +3345,7 @@ if (typeof globalThis !== 'undefined') globalThis.INTERLINK_ENGINE = INTERLINK_E
 </script>
 <script>
 "use strict";
-const BUILD_VERSION = '2026-12-06.6';
+const BUILD_VERSION = '2026-12-06.7';
 (function () {
 const ENG = window.INTERLINK_ENGINE;
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
@@ -4843,7 +4847,16 @@ function refLinks(refs) {
 }
 function ruleRow(r) {
   const refs = r[4] && r[4].length ? '<span class="refs">' + refLinks(r[4]) + '</span>' : '';
-  return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2] || '-') + '</td><td>' + esc(r[3]) + refs + '</td></tr>';
+  return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(inchesOnly(r[1])) + '</td><td>' + esc(r[2] || '-') + '</td><td>' + esc(inchesOnly(r[3])) + refs + '</td></tr>';
+}
+/* About the rules, shown and printed in inches only (owner, 2026-12-06): the engine keeps the vendor's millimeters; here an aside
+   such as "(362 mm)" or "(15.2 m)" is dropped and a bare metric length is shown in inches (to 1/100 in) or feet and inches. */
+function inchesOnly(s) {
+  const inch = mm => { const v = Math.round(mm / 25.4 * 100) / 100; return String(v) + ' in'; };
+  return String(s).replace(/\s*\(\s*(about\s+)?[\d.,]+\s*mm\)/g, '').replace(/\s*\(\s*[\d.,]+\s*m\)/g, '')
+    .replace(/(\d+(?:\.\d+)?)\.\.(\d+(?:\.\d+)?)\s?mm\b/g, (m, a, b) => inch(+a).replace(' in', '') + ' to ' + inch(+b))
+    .replace(/(\+\/-\s?)?(\d+(?:\.\d+)?)\s?mm\b/g, (m, pm, n) => (pm || '') + inch(+n))
+    .replace(/(\d+(?:\.\d+)?) m\b/g, (m, n) => ENG.ftIn(+n * 1000 / 25.4));
 }
 function ruleSourcesLine() {
   const keys = [];
@@ -5110,10 +5123,10 @@ function partsList() {
 function hwLine() {
   const h = P.hardware || []; if (!h.length) return '';
   const n = pn => (h.find(x => x.pn === pn) || {}).qty || 0, parts = [];
-  if (n('TBD-CLIP')) parts.push(n('TBD-CLIP') + ' nylon cord clips');
-  if (n('TBD-SCREW-CONN')) parts.push(n('TBD-SCREW-CONN') + ' connector screws');
-  if (n('TBD-SCREW-START')) parts.push(n('TBD-SCREW-START') + ' starting power screws');
-  return '<li><span class="cb"></span><span class="q"></span><span></span><span><span class="pn">Hardware package</span><br><span class="ds">' + esc(parts.join(', ')) + ' (screw size and part numbers to be confirmed)</span></span></li>';
+  if (n('TBD-CLIP')) parts.push(n('TBD-CLIP') + ' releasable nylon cord clips (adhesive plus one #4 x 1/2 in wood screw each)');
+  if (n('TBD-SCREW-CONN')) parts.push(n('TBD-SCREW-CONN') + ' #10 x 1/2 in wood screws for the connectors');
+  if (n('TBD-SCREW-START')) parts.push(n('TBD-SCREW-START') + ' #4 x 1/2 in wood screws for the starting power');
+  return '<li><span class="cb"></span><span class="q"></span><span></span><span><span class="pn">Hardware package</span><br><span class="ds">' + esc(parts.join(', ')) + ' (part numbers to be assigned)</span></span></li>';
 }
 function page1() {
   const s = document.createElement('section'); s.className = 'sheet';
@@ -5923,8 +5936,8 @@ function snake(pts, extra) {
   return pts;
 }
 /* The same loose S curve for a densely sampled cable (a laid link): every level, straight stretch of the path clear of the clips
-   and plug joints (keep: plan points [x, z], 60 mm clear) and under one top (never across a seam) gets a flat sideways wave, the spare shared by length (at most 50 mm to
-   the side, 2 to 8 half waves each), so the cable is `extra` mm longer. Stretches under 80 mm are left straight; what the waves
+   and plug joints (keep: plan points [x, z], 60 mm clear) and under one top (never across a seam) can take a flat sideways wave: the spare goes
+   into the longest stretch first as one or two big loose S bends (at most 70 mm to the side), so the cable is `extra` mm longer. Stretches under 80 mm are left straight; what the waves
    cannot take is returned as left (the caller logs it). */
 function snakeLaid(pts, extra, keep, under) {   // under(p): the point lies under a top, clear of its edges
   if (!(extra > 0) || pts.length < 3) return { pts, left: Math.max(0, extra || 0) };
@@ -5937,18 +5950,22 @@ function snakeLaid(pts, extra, keep, under) {   // under(p): the point lies unde
   }
   const total = runs.reduce((t, r) => t + r[2], 0); if (!total) return { pts, left: extra };
   const len = q => { let s = 0; for (let i = 1; i < q.length; i++) s += q[i].distanceTo(q[i - 1]); return s; };
-  const waved = {}; let got = 0;
-  runs.forEach(([b0, b1, L]) => {
-    const a = pts[b0], b = pts[b1], want = extra * L / total, d = [(b.x - a.x) / L, (b.z - a.z) / L], side = [-d[1], d[0]];
-    const seg = (amp, n) => { const out = []; const m = Math.max(32, n * 12);
-      for (let j = 0; j <= m; j++) { const t = j / m, o = amp * Math.sin(n * Math.PI * t) * Math.sin(Math.PI * t), p = a.clone().lerp(b, t); p.x += side[0] * o; p.z += side[1] * o; out.push(p); } return out; };
-    for (let n = 2; n <= 8; n += 2) {
-      if (len(seg(50, n)) - L < want && n < 8) continue;
-      let lo = 0, hi = 50;
-      for (let it = 0; it < 30; it++) { const mid = (lo + hi) / 2; if (len(seg(mid, n)) - L < want) lo = mid; else hi = mid; }
-      const sg = seg(lo, n); waved[b0] = [b1, sg]; got += len(sg) - L; break;
-    }
-  });
+  // Byrne's look (owner, 2026-12-06: the many small waves read as a zigzag): the spare goes into the longest clear stretch first as
+  // one or two big loose S bends (up to 70 mm to the side), and only what that stretch cannot take moves on to the next one.
+  const waved = {}; let got = 0, remain = extra;
+  const order = runs.slice().sort((p, q) => q[2] - p[2]);
+  const segOf = ([b0, b1, L], amp, n) => { const a = pts[b0], b = pts[b1], d = [(b.x - a.x) / L, (b.z - a.z) / L], side = [-d[1], d[0]], out = [], m = Math.max(48, n * 16);
+    for (let j = 0; j <= m; j++) { const t = j / m, o = amp * Math.sin(n * Math.PI * t) * Math.sin(Math.PI * t), p = a.clone().lerp(b, t); p.x += side[0] * o; p.z += side[1] * o; out.push(p); } return out; };
+  const fit = (r, n, cap, want) => {   // the smallest bend width (at most cap) that takes `want`, or cap when it cannot
+    if (len(segOf(r, cap, n)) - r[2] <= want) return segOf(r, cap, n);
+    let lo = 0, hi = cap; for (let it = 0; it < 30; it++) { const mid = (lo + hi) / 2; if (len(segOf(r, mid, n)) - r[2] < want) lo = mid; else hi = mid; }
+    return segOf(r, lo, n);
+  };
+  // pass 1: one wide loose bulge to the side per stretch (at most 45 percent of the stretch, and 80 mm), longest stretch first
+  order.forEach(r => { if (remain < 1) return; const sg = fit(r, 1, Math.min(80, r[2] * 0.45), remain), g = len(sg) - r[2]; waved[r[0]] = [r[1], sg, g]; got += g; remain -= g; });
+  // pass 2, only when the spare still does not fit: an S, then one more bend, on the longest stretches, 70 mm wide at most
+  order.forEach(r => { if (remain < 1) return; const had = waved[r[0]] ? waved[r[0]][2] : 0;
+    for (const n of [2, 3, 4, 6]) { const sg = fit(r, n, 70, remain + had), g = len(sg) - r[2]; if ((g - had > 0.5 && g >= remain + had - 0.5) || n === 6) { waved[r[0]] = [r[1], sg, g]; got += g - had; remain -= g - had; break; } } });
   const out = [];
   for (let i = 0; i < pts.length; i++) { if (waved[i]) { out.push(...waved[i][1]); i = waved[i][0]; } else out.push(pts[i]); }
   return { pts: out, left: Math.max(0, extra - got) };
@@ -6177,9 +6194,11 @@ function build(plan) {
           const route = [wallOut, wallLead].concat(laid(onTop, PORT_Z, HOLD_Y)), last = route[route.length - 1];
           // across under the top along the end face to above the box, then straight down (no slant across the seam)
           const al = (bx - last.x) * axis[0] + (bz - last.z) * axis[1], fx = bx - axis[0] * al, fz = bz - axis[1] * al;
-          // two cords at one box: each drops on its own line, 22 mm to its own table's side of the seam, into its own plug
-          const d2 = sharing > 1 ? 22 * side : 0; ox = fx + axis[0] * d2; oz = fz + axis[1] * d2;
-          sp = dedupe(route.concat([V(last.x, Z_UNDER - 40, last.z), V(ox, Z_UNDER - 40, oz), V(ox, FBOX.h + 60, oz), V(ox, FBOX.h + 4, oz)]));
+          if (sharing > 1) {   // two cords at one box: each drops on its own line, 22 mm to its own table's side of the seam, into its own plug
+            ox = fx + axis[0] * 22 * side; oz = fz + axis[1] * 22 * side;
+            sp = dedupe(route.concat([V(last.x, Z_UNDER - 40, last.z), V(ox, Z_UNDER - 40, oz), V(ox, FBOX.h + 60, oz), V(ox, FBOX.h + 4, oz)]));
+          } else   // one cord: from the table end down into the box (4 in past an outer end), its plug in the box center
+            sp = dedupe(route.concat([V(last.x, Z_UNDER - 40, last.z), V(fx, Z_UNDER - 40, fz), V(ox, FBOX.h + 60, oz), up]));
         } else sp = dedupe([wallOut, wallLead, wallLead.clone().lerp(mid, 0.5).add(V(0, -30, 0)), mid, up]);
         cable(sp, trunkMat, 'supply', run.id, (s.cord && s.cord.limit || 0) * IN - plen(sp));
         part('floorbox', run.id, bx, FBOX.h / 2, bz, [FBOX.w, FBOX.h, FBOX.w], null);
