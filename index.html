@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BUILD_VERSION 2026-12-06.5 -->
+<!-- BUILD_VERSION 2026-12-06.6 -->
 <!-- INTERLINK Power Configurator, Conklin Office Furniture.
      Source file: app_build/src/index.src.html. Build with tools/build_app.py, which inlines the
      layout engine (app_build/engine.js), the Barlow fonts and the part pictures into app_build/index.html.
@@ -52,6 +52,7 @@
      2026-12-06.3  Floor box: the starter cord no longer comes down in the leg room (owner: two people sit at each table). It runs along the cable line under the top, in its clips, to just inside the table end past the base leg, and drops there to the floor box, which sits at that table end (at a seam, between the two tables' legs; at an outer end, 4 in past it; in a pod, between the rows); the plan, 3D view, parts text and installer page follow. The 6 ft cord's reach is measured along that square route (STOP when it will not reach), cords of other runs move to a lane beside the starters, and the cord is clipped. No length changed.
      2026-12-06.4  A floor box at an end no longer feeds a run that is too long or has too many desk units (owner: a 12-table U was fed as one 25.9 m run from a box at the end of Leg 3, then stopped). The box moves to the middle on its own and the layout splits there into two runs, one each way, as when Middle is chosen (a pod over 8 tables: each row); a note says so. It is also checked after the floor cord is routed. A layout that needs more than two runs still says it is too big for one layout. No length changed. Also (owner, same call): every Start from preset sets 24 x 60 in tables; the vendor-approval line for the Byrne-length kit cords and the flip-top CHECK for clamp-on units are gone; the plan and installer drawings give each run's shared power under the overall size (15 A at 120 V, 1800 W, per desk and per person, 2 people per table; the units are rated 15 A, 125 V, 1875 W), and the run's power NOTE says the same.
      2026-12-06.5  Owner: clamp-on desk unit cords are 16 in, period, so they no longer get the CHECK against Byrne's 12 in power module cord (built-in units on a pod's connector row still do). New layouts start with the built-in desk power unit (saved jobs keep theirs), and it no longer carries the vendor flag, so the app opens with nothing to check. One starter per table: a layout split into two runs (a floor box in the middle) starts the second run on its own table past the split, with its own starter, instead of a second starter and an extra connector on the first run's table, so every table but a run's first is the same; the floor box sits at the seam between the two. When the table picked for the split leaves a STOP and none was picked by hand, the other split tables are tried.
+     2026-12-06.6  Owner: the Byrne-style note under Position is italic and red; corners are squarer everywhere (5 px, cards 8 px) and the Start from buttons are no longer round pills, so the settings panel matches the top bar; the cable clips hint no longer mentions vendor approval. Installer drawing: inches only (no millimeters on either page), and page 2's steps are shorter, pointing to Key measurements for the numbers. Parts list, CSV, printed list and installer sheet end with a hardware package: the nylon cord clips (the clip map's count) and the mounting screws, 2 per connector and 4 per starting power (the mounting holes on the vendor drawings); part numbers and screw size are marked to be confirmed. The 3D view draws each starter's floor cord on its own, with its own plug at the floor box. Everything else the app shows is in inches too (owner: "make everything inches"): the plan's overall size, the cable run bar and run-length messages (feet and inches of 49 ft 10 in, the spec sheet's 15.2 m), the parts list and every hint; the engine still works in inches and the vendor's millimeters underneath, and About the rules keeps both.
 -->
 <html lang="en">
 <head>
@@ -74,7 +75,7 @@
   --vendor:#452a6e; --vendor-bg:#f1eafa; --vendor-b:#5b3a8c;
   --body:"Barlow","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
   --head:"Barlow Condensed","Arial Narrow","Segoe UI",system-ui,Arial,sans-serif;
-  --r:10px;
+  --r:5px;   /* square-ish corners everywhere, the same for the top bar and the settings panel (owner, 2026-12-06: rounded buttons looked childish) */
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
@@ -116,7 +117,7 @@ header.top .brand{margin-left:8px;flex:0 0 auto;line-height:0}
 .col-draw{grid-area:draw;min-width:0}
 .col-res{grid-area:res;min-width:0}
 .col-res .results{margin-top:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
 .card + .card{margin-top:16px}
 h2{margin:0 0 12px;font:700 1.35rem/1.15 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--accent9);display:flex;align-items:center;gap:10px}
 h2 .num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent9);color:#fff;font:700 1.1rem/32px var(--head);text-align:center;letter-spacing:0}
@@ -352,7 +353,7 @@ table.rules td:first-child{font-weight:700;white-space:nowrap}
 .cmp{max-width:1240px;margin:0 auto;padding:16px 24px 48px}
 .cmp .intro{margin:4px 0 16px;font-size:1.06rem;color:var(--ink)}
 .cmp h3{margin:28px 0 10px;font:700 1.35rem/1.15 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--accent9)}
-table.cmpt{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;table-layout:fixed}
+table.cmpt{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;table-layout:fixed}
 table.cmpt col.lab{width:17%}
 table.cmpt th,table.cmpt td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 table.cmpt tbody tr:last-child th,table.cmpt tbody tr:last-child td{border-bottom:0}
@@ -369,12 +370,12 @@ a.sk+a.sk{margin-left:0}
 a.sk:hover{background:var(--tint2)}
 a.sk:focus-visible{outline:3px solid #1d1f20;outline-offset:-6px;box-shadow:none;position:relative;z-index:1}
 .lims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.lims section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.lims section{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px}
 .lims section.us{background:var(--tint);border:2px solid var(--accent7)}
 .lims h4{margin:0 0 6px;font:700 1.12rem/1.2 var(--head);letter-spacing:.05em;text-transform:uppercase;color:var(--accent9)}
 .lims ul{margin:0;padding-left:1.2em}
 .lims li{margin-bottom:6px}
-ol.srcs{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:14px}
+ol.srcs{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:8px}
 ol.srcs li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
 ol.srcs li:last-child{border-bottom:0}
 ol.srcs b{font:700 1.06rem/1.45 var(--head);letter-spacing:.04em;color:var(--accent9)}
@@ -388,7 +389,7 @@ ol.srcs .pub{display:block;color:var(--ink2);overflow-wrap:anywhere}
   table.cmpt{background:transparent;border:0;border-radius:0;overflow:visible}
   table.cmpt colgroup{display:none}
   table.cmpt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  table.cmpt tbody tr{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+  table.cmpt tbody tr{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:12px;overflow:hidden}
   table.cmpt tbody th,table.cmpt tbody tr:last-child th{font:700 1.15rem/1.2 var(--head);letter-spacing:.05em;text-transform:uppercase;color:var(--accent9);border-bottom:2px solid var(--accent9)}
   table.cmpt tbody tr:last-child td{border-bottom:1px solid var(--line)}
   table.cmpt tbody tr td:last-child{border-bottom:0}
@@ -408,13 +409,14 @@ ol.srcs .pub{display:block;color:var(--ink2);overflow-wrap:anywhere}
 #settings .lab{font-weight:600;line-height:1.2}
 #settings .lt{font-weight:500;color:var(--ink2)}
 #settings .hint{margin:4px 0 0;line-height:1.3}
+#settings .hint.byrne-note{font-style:italic;font-weight:600;color:#b3261e}
 #settings .or{margin:8px 0 4px;font-weight:600}
 #settings .where{margin:10px 0 6px}
 #settings .lab2{margin:12px 0 0;font-weight:600}
 /* Start from: the quick picks, always visible, shown as selected when the layout matches */
 #quick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 #quick .lab{margin-right:4px;font-weight:600}
-#quick .chip{min-height:44px;min-width:0;flex-direction:row;padding:6px 13px;border-radius:24px;border:2px solid var(--accent7);background:#fff;color:var(--accent9);font-size:1rem}
+#quick .chip{min-height:44px;min-width:0;flex-direction:row;padding:6px 13px;border-radius:var(--r);border:2px solid var(--accent7);background:#fff;color:var(--accent9);font-size:1rem}
 #quick .chip:hover{background:var(--tint)}
 #quick .chip[aria-pressed="true"]{background:var(--accent7);border-color:var(--accent9);color:#fff}
 /* 48 px button bars (one row of choices) */
@@ -842,7 +844,7 @@ svg .hl{animation:pulse 1s ease-in-out 4}
           <div class="r"><span class="lab" id="l-gw">Table end to the wall</span>
             <div class="stepc" role="group" aria-labelledby="l-gw">
               <button type="button" id="gwMinus" aria-label="Closer to the wall">&minus;</button>
-              <output id="gwOut" aria-live="polite"><b>1 in</b><span>(25 mm)</span></output>
+              <output id="gwOut" aria-live="polite"><b>1 in</b></output>
               <button type="button" id="gwPlus" aria-label="Farther from the wall">+</button>
             </div></div>
           <p class="hint" id="gwHint"></p>
@@ -855,7 +857,7 @@ svg .hl{animation:pulse 1s ease-in-out 4}
             <p class="lab2">84 in tables</p>
             <button class="switch" type="button" role="switch" id="chain" aria-checked="false"><span class="track"></span><span>Two extension cables joined end to end (needs vendor approval)</span><span class="state">Off</span></button>
           </div>
-          <p class="lab2" id="l-len">How is the 15.2 m limit measured? <span class="srcnote">INTERLINK System spec sheet<span class="refs"><a class="sk" target="_blank" rel="noopener" href="Interlink%20System-Spec%20sheet.pdf#page=1" aria-label="Source S1, page 1 (PDF, opens in a new tab)">S1&nbsp;p.1</a></span></span></p>
+          <p class="lab2" id="l-len">How is the 49 ft 10 in limit measured? <span class="srcnote">INTERLINK System spec sheet<span class="refs"><a class="sk" target="_blank" rel="noopener" href="Interlink%20System-Spec%20sheet.pdf#page=1" aria-label="Source S1, page 1 (PDF, opens in a new tab)">S1&nbsp;p.1</a></span></span></p>
           <div class="stack2" id="LEN" role="group" aria-labelledby="l-len">
             <button class="chip on-u" type="button" data-v="routed"><span class="nm">Along the installed path</span><small>From the face of the wall plug to the outside of the last unit, as the spec sheet states.</small></button>
             <button class="chip on-u" type="button" data-v="trunk"><span class="nm">Every extension at full length</span><small>Each 5CDDCEXT at 1.8 m (71 in), plus the wall cord.</small></button>
@@ -1186,7 +1188,7 @@ svg .hl{animation:pulse 1s ease-in-out 4}
       <li id="src-B1"><b>B1</b><span><a target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20kits%20cut%20sheet%20%28rev%20V0726%29.pdf#page=1">Byrne Interlink iQ Kits, Training Tables cut sheet</a>. Rev V0726. <span class="pub">Published at www.byrne.com/mwdownloads/download/link/id/1269</span></span></li>
       <li id="src-B2"><b>B2</b><span><a target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20installation%20IS06577%20%28Dec%202020%29.pdf#page=1">Byrne installation instructions IS06577, Interlink iQ kit</a>. Dec 18, 2020. <span class="pub">Published at www.byrne.com/mwdownloads/download/link/id/638</span></span></li>
     </ol>
-    <p class="foot">Sources checked 2026-11-27. Build 2026-12-06.5.</p>
+    <p class="foot">Sources checked 2026-11-27. Build 2026-12-06.6.</p>
   </div>
 </div>
 
@@ -1303,9 +1305,9 @@ var INTERLINK_ENGINE = (function () {
   ];
 
   var PARTS = Object.freeze({
-    START: { pn: '5CDDCSTART', desc: 'Starting power, 6 ft (1.8 m) wall cord built in', csv: 'Starting power, 6 ft wall cord built in' },
+    START: { pn: '5CDDCSTART', desc: 'Starting power, 6 ft wall cord built in', csv: 'Starting power, 6 ft wall cord built in' },
     CONN: { pn: '5CDDCCONN', desc: 'Center connector, mounts under the table', csv: 'Center connector, mounts under the table' },
-    EXT: { pn: '5CDDCEXT', desc: 'Power extension cable, 1800 mm (71 in)', csv: 'Power extension cable, 1800 mm (71 in)' },
+    EXT: { pn: '5CDDCEXT', desc: 'Power extension cable, 71 in', csv: 'Power extension cable, 71 in' },
     clamp: { pn: '5CDPWR2WH-GST', desc: 'Clamp-on desk power, 2 outlets, USB-A, USB-C PD 20 W', csv: 'Clamp-on desk power, 2 outlets, USB-A, USB-C' },
     builtin: { pn: 'VOYA-CONCEPT', desc: 'Built-in desk power, concept unit (part number to be assigned)', csv: 'Built-in desk power, concept unit (part number to be assigned)' }
   });
@@ -1363,7 +1365,7 @@ var INTERLINK_ENGINE = (function () {
     'Do not wrap cords tightly together.',
     'Nothing may hang below the table frame or touch the floor.'
   ];
-  var RULE_BOX = 'Connectors are at the CENTER of the table width, 6 in (152 mm) in from the back edge, underneath. Measure from either end.';
+  var RULE_BOX = 'Connectors are at the CENTER of the table width, 6 in in from the back edge, underneath. Measure from either end.';
 
   /* ---------- formatting ---------- */
   function frac(x) {
@@ -1379,7 +1381,9 @@ var INTERLINK_ENGINE = (function () {
   function inch(x) { return frac(x) + ' in'; }
   // Installer pairs: the mm value is taken from the printed 1/8 in value, so the two numbers always agree
   // (52-3/4 in prints as 1340 mm, not 1339 mm from the unrounded 52.72 in).
-  function inMm(x) { return frac(x) + ' in (' + mm(Math.round(x * 8) / 8) + ' mm)'; }
+  // Shown lengths are inches only (owner, 2026-12-06: "make everything inches"; the installers don't read millimeters). The engine
+  // still works in inches and the vendor's millimeters underneath; RULES_TABLE keeps both for the engineering reference.
+  function inMm(x) { return frac(x) + ' in'; }
   function meters(x) { return (x * 0.0254).toFixed(2); }
   function ftIn(x) { var t = Math.round(x); return Math.floor(t / 12) + ' ft ' + (t % 12) + ' in'; }
   function listAnd(a) { return a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
@@ -2143,6 +2147,7 @@ var INTERLINK_ENGINE = (function () {
     }
     return pts[0];
   }
+  var HW_SCREWS = { CONN: 2, START: 4 };   // mounting holes on the 5CDDCCONN and 5CDDCSTART drawings
   function seqModules(seq) { return seq.reduce(function (a, e) { return a + e.slot.modules.length; }, 0); }
   function runFails(r) { return r.moduleCount > RULES.MAX_MODULES_RUN || r.measure > RULES.MAX_LEN + 1e-9; }
 
@@ -2475,9 +2480,9 @@ var INTERLINK_ENGINE = (function () {
       var m = meters(r.measure);
       if (spacingBad) { /* the spacing STOP comes first; the length follows from it */ }
       else if (r.measure > RULES.MAX_LEN + 1e-9) {
-        msg('STOP', 'Run ' + r.id + ' is ' + m + ' m long; the limit is 15.2 m. ' + (multi ? 'Use fewer tables.' : 'Use one table fewer or a second run.'), ['run' + r.id], r.id);
+        msg('STOP', 'Run ' + r.id + ' is ' + ftIn(r.measure) + ' long; the limit is ' + ftIn(RULES.MAX_LEN) + '. ' + (multi ? 'Use fewer tables.' : 'Use one table fewer or a second run.'), ['run' + r.id], r.id);
       } else if (r.measure >= CHECK_LEN - 1e-9) {
-        msg('CHECK', 'Run ' + r.id + ' is close to the 15.2 m limit (' + meters(r.measure) + ' m, ' + Math.floor(r.pct * 100 + 1e-9) + '%).', ['run' + r.id], r.id);
+        msg('CHECK', 'Run ' + r.id + ' is close to the ' + ftIn(RULES.MAX_LEN) + ' limit (' + ftIn(r.measure) + ', ' + Math.floor(r.pct * 100 + 1e-9) + '%).', ['run' + r.id], r.id);
       }
       if (r.moduleCount > RULES.MAX_MODULES_RUN) msg('STOP', 'Run ' + r.id + ' has ' + r.moduleCount + ' desks; the limit is 8 per run.', ['run' + r.id], r.id);
       if (r.supplyNeed > RULES.CORD18 + 1e-9 && floor)   // Byrne-style floor box: the cord runs under the top to the table end
@@ -2552,18 +2557,18 @@ var INTERLINK_ENGINE = (function () {
       outletsText = 'one at the free end of ' + (st.type === 'L' ? 'each leg' : 'Leg 1 and one at the free end of Leg 3');
       msg('NOTE', 'This layout needs a second wall outlet at the free end of ' + secondLeg.name.replace(/ \(.*\)$/, '') + '.', ['outlet2']);
     }
-    if (splitReason === 'length' && ctx.podSplit) msg('NOTE', 'One run along a row would be longer than 15.2 m, so ' + listAnd(splitRows.map(function (rw) { return 'Row ' + rw; })) +
+    if (splitReason === 'length' && ctx.podSplit) msg('NOTE', 'One run along a row would be longer than ' + ftIn(RULES.MAX_LEN) + ', so ' + listAnd(splitRows.map(function (rw) { return 'Row ' + rw; })) +
       (splitRows.length > 1 ? ' are each' : ' is') + ' fed from both ends.', ['runs']);
-    else if (splitReason === 'length') msg('NOTE', 'The power run would be longer than 15.2 m, so this layout is split into two runs.', ['runs']);
-    if (autoMiddle) msg('NOTE', 'One run from a floor box at the end would ' + (autoMiddle === 'length' ? 'be longer than 15.2 m'
-      : autoMiddle === 'both' ? 'be longer than 15.2 m and have more than ' + RULES.MAX_MODULES_RUN + ' desk units'
+    else if (splitReason === 'length') msg('NOTE', 'The power run would be longer than ' + ftIn(RULES.MAX_LEN) + ', so this layout is split into two runs.', ['runs']);
+    if (autoMiddle) msg('NOTE', 'One run from a floor box at the end would ' + (autoMiddle === 'length' ? 'be longer than ' + ftIn(RULES.MAX_LEN)
+      : autoMiddle === 'both' ? 'be longer than ' + ftIn(RULES.MAX_LEN) + ' and have more than ' + RULES.MAX_MODULES_RUN + ' desk units'
       : 'have more than ' + RULES.MAX_MODULES_RUN + ' desk units') +
       ', so the floor box moves to the middle and ' + (ctx.podSplit ? 'each row' : 'the layout') + ' splits there into two runs, one each way.', ['runs']);
     runs.forEach(function (r) { r.outlet.label = floor ? 'FLOOR BOX' : multi ? 'OUTLET ' + r.id : 'OUTLET'; r.outlet.id = 'outlet' + r.id; });
 
     // information and notes
     runs.forEach(function (r) {
-      r.barText = 'Run ' + r.id + ': ' + meters(r.measure) + ' m of 15.2 m allowed (' + LM.short + '), ' + ftIn(r.measure) + ' of ' + ftIn(RULES.MAX_LEN);
+      r.barText = 'Run ' + r.id + ': ' + ftIn(r.measure) + ' of ' + ftIn(RULES.MAX_LEN) + ' allowed (' + LM.short + ')';
       var N = r.moduleCount;
       if (N > 0) {
         // Shared power (owner, 2026-12-06): the run's 15 A at 120 V (1800 W; the units are rated 15 A, 125 V, 1875 W) shared
@@ -2624,9 +2629,17 @@ var INTERLINK_ENGINE = (function () {
       if (e[1] > 0) bom.push({ pn: e[0].pn, desc: e[0].desc, csvDesc: e[0].csv, qty: e[1] });
     });
     if (cuts) Object.keys(cuts).map(Number).sort(function (a, b) { return b - a; }).forEach(function (x) {
-      var d = (x === RULES.BYRNE_JUMP ? 'Power jumper, ' : 'Power extension cord, ') + frac(x) + ' in (' + Math.round(x * 25.4) + ' mm), Byrne-length kit part (vendor part number to be assigned)';
+      var d = (x === RULES.BYRNE_JUMP ? 'Power jumper, ' : 'Power extension cord, ') + frac(x) + ' in, Byrne-length kit part (vendor part number to be assigned)';
       bom.splice(bom.length - (q.MOD > 0 ? 1 : 0), 0, { pn: PARTS.EXT.pn + '-KIT-' + Math.round(x * 25.4), desc: d, csvDesc: d, qty: cuts[x], cut: true });
     });
+    // Hardware package (owner, 2026-12-06): the cord clips the clip map places, and the mounting screws. Screw counts from the
+    // vendor drawings: the connector has two mounting ears, one 5.5 mm hole each (5CDDCCONN drawing); the starting power has
+    // two mounting plates with two slots each (5CDDCSTART drawing). Neither drawing gives the screw size or a part number.
+    var hw = [];
+    if (clips.length) hw.push({ pn: 'TBD-CLIP', desc: 'Hardware package: nylon cord clip, adhesive (part number to be assigned)', qty: clips.length });
+    if (q.CONN) hw.push({ pn: 'TBD-SCREW-CONN', desc: 'Hardware package: connector screw, 2 per connector, 7/32 in holes (size and part number to be confirmed)', qty: q.CONN * HW_SCREWS.CONN });
+    if (q.START) hw.push({ pn: 'TBD-SCREW-START', desc: 'Hardware package: starting power screw, 4 per starter (size and part number to be confirmed)', qty: q.START * HW_SCREWS.START });
+    hw.forEach(function (h) { h.csvDesc = h.desc; h.hw = true; });
 
     /* ---------- titles ---------- */
     var counts3 = st.legs ? st.legs.map(function (l) { return l.n; }).join(' + ') : '';
@@ -2678,7 +2691,7 @@ var INTERLINK_ENGINE = (function () {
     var result = {
       engine: 'INTERLINK plan', state: st, adjusted: norm.adjusted, title: title, summary: summary,
       printTitle: 'Power parts - ' + title + ', ' + W + ' x ' + D + ' in tables',
-      tables: tablesOut, legs: legsOut, corners: cornersOut, runs: runsOut, clips: clips, messages: messages, counts: counts,
+      tables: tablesOut, legs: legsOut, corners: cornersOut, runs: runsOut, clips: clips, hardware: hw, messages: messages, counts: counts,
       stop: counts.STOP > 0, vendor: counts.VENDOR > 0, bom: bom,
       outlets: { kind: floor ? 'floor' : 'wall', count: outletCount, where: outletsText,
         text: floor ? 'Floor box needed: 1 (' + outletsText + ')' : 'Wall outlets needed: ' + outletCount + ' (' + outletsText + ')', backWall: floor ? null : backWall,
@@ -2778,7 +2791,7 @@ var INTERLINK_ENGINE = (function () {
         : ' Its ' + byrneCord(st) + ' in cord plugs into the connector; lay any spare in a loose curve, never coiled.';
       if (clamp) return 'Module: ' + where + ', clamped on the back edge' + (m.moved ? ' (moved to clear the other leg).' : '.') + (st.cabling === 'byrne' ? cordText : '');
       return 'Module: built-in. Cutout centered ' + where.replace(/^center, /, '') + '. ' + (st.cabling === 'byrne' ? 'Cutout center ' + inMm(byrneUnitInset(st)) + ' from the table\'s back edge. ' : 'Cutout back edge 1-1/2 in (38 mm) from the table\'s back edge. ') +
-        'Cut 140 x 43 mm (5-1/2 x 1-11/16 in), corner radius 6 mm (1/4 in). Cut to the mm size or the template.' +
+        'Cut 5-1/2 x 1-11/16 in, corner radius 1/4 in, or use the template.' +
         (st.cabling === 'byrne' ? cordText : '');
     }
     function cdesc(c, here) {
@@ -2935,6 +2948,7 @@ var INTERLINK_ENGINE = (function () {
   /* The two-page installer set (page 2, "How to install"): 5 to 8 short steps in plain words, the warnings box and the
      key measurements, worked out from the same plan. Every measurement carries its unit. */
   function buildGuide(st, res, runsI, sMin, sMax) {
+    var inMm = function (x) { return frac(x) + ' in'; };   // the installer pages give inches only (owner, 2026-12-06: "we're in America")
     var W = st.W, clamp = st.power === 'clamp', floor = st.feed === 'floor', byrne = st.cabling === 'byrne';
     var f1 = runsI.map(function (x) { return x.firstTable; }), multi = f1.length > 1;
     var fu = []; f1.forEach(function (t) { if (fu.indexOf(t) < 0) fu.push(t); });
@@ -2955,19 +2969,19 @@ var INTERLINK_ENGINE = (function () {
     steps.push('Set the tables where page 1 shows them. ' + (st.s ? 'Leave ' + inMm(st.s) + ' between table ends.' : 'Push the table ends together.') +
       (gapWhere ? ' Leave a ' + inMm(RULES.G) + ' gap ' + gapWhere + '.' : '') + ' Write each table number on tape under the table.');
     steps.push('Screw a connector under ' + (shared ? 'each table that has a dot on page 1' : 'each table') + ': ' +
-      (byrne ? 'beside its desk unit, ' + inMm(RULES.BYRNE_DX) + ' from it toward the outlet end, ' + inMm(lineE(st)) + ' from the back edge (page 1 shows each one).'
+      (byrne ? 'beside its desk unit, where page 1 shows it (Key measurements).'
         : 'centered on the table, ' + inMm(lineE(st)) + ' from the back edge.') +
       (extra.length ? ' Then add the extra connector' + (extra.length > 1 ? 's ' : ' ') + listAnd(extra) + ' where page 1 shows ' + (extra.length > 1 ? 'them' : 'it') + '.' : ''));
-    if (byrne) steps.push((multi ? 'Mount one starting power (S) for each run under ' + tl(fu) : 'Mount the starting power (S) under ' + tl(fu)) + ' on the cable line, ' +
-      listOr(starts.map(function (x) { return x.split(',')[0]; })) + (floor ? ' from the end of its table, as page 1 shows' : ' from the wall end') + '. Plug its tail straight into connector 1' +
+    if (byrne) steps.push((multi ? 'Mount one starting power (S) for each run under ' + tl(fu) : 'Mount the starting power (S) under ' + tl(fu)) + ' on the cable line' +
+      ' (Key measurements). Plug its tail straight into connector 1' +
       (res.runs.some(function (r) { return r.starter.tailExt; }) ? ' (on 72 in tables ' + (floor ? '' : 'at the wall end, ') + 'through the ' + inMm(RULES.BYRNE_JUMP) + ' extension)' : '') + '. Do not plug into the ' + (floor ? 'floor box' : 'wall') + ' yet.');
     else if (floor) steps.push(multi ? 'Mount one starting power (S) for each run under ' + tl(fu) + ', beside the connector page 1 shows for that run. Plug its short tail into that connector. Do not plug into the floor box yet.'
       : 'Mount the starting power (S) under table ' + f1[0] + ', beside its connector. Plug its short tail into the connector on table ' + f1[0] + '. Do not plug into the floor box yet.');
     else steps.push(multi ? 'Mount one starting power (S) under each of ' + tl(f1) + ', at the wall end. Plug its short tail into the connector on that table. Do not plug into the wall yet.'
       : 'Mount the starting power (S) under table ' + f1[0] + ', at the wall end. Plug its short tail into the connector on table ' + f1[0] + '. Do not plug into the wall yet.');
-    if (byrne) steps.push('Plug in the kit cords table to table, connector to connector, starting at ' + tl(fu) + '.' + (multi ? ' The runs are never joined to each other.' : '') +
-      (W === 72 ? ' Each link is a ' + inMm(RULES.BYRNE_JUMP) + ' jumper joined to the ' + inMm(RULES.BYRNE_CAP) + ' kit cord.' : ' Each link is one ' + inMm(RULES.BYRNE_CAP) + ' kit cord.') +
-      ' Snap each anti-drop hook. Lay the extra flat in a loose S curve in the clips under the top. Never coil or bundle it.');
+    if (byrne) steps.push('Plug in the kit cords table to table, starting at ' + tl(fu) + ':' +
+      (W === 72 ? ' a ' + inMm(RULES.BYRNE_CAP) + ' cord plus a ' + inMm(RULES.BYRNE_JUMP) + ' jumper per link.' : ' one ' + inMm(RULES.BYRNE_CAP) + ' cord per link.') + (multi ? ' Never join the runs.' : '') +
+      ' Snap each anti-drop hook. Lay the extra flat in the clips. Never coil it.');
     else steps.push('Plug in the extension cables table to table, connector to connector, starting at ' + tl(fu) + '.' + (multi ? ' The runs are never joined to each other.' : '') +
       (chained ? ' Where two cables are joined, clip the joint under the table.' : '') + ' Snap each anti-drop hook. Coil the extra cable in a loose loop and strap it under the table.');
     steps.push((clamp ? 'Clamp each desk power unit on the back edge at its spot on page 1.' : 'Cut the hole for each built-in desk power unit (size below) and set the unit.') +
@@ -2988,7 +3002,7 @@ var INTERLINK_ENGINE = (function () {
     m.push(['Connector', (byrne ? 'Beside its desk unit, ' + inMm(RULES.BYRNE_DX) + ' from it toward the outlet end, ' + inMm(lineE(st)) + ' from the back edge, underneath.'
       : 'Centered on the table, ' + inMm(W / 2) + ' from either end, ' + inMm(lineE(st)) + ' from the back edge, underneath.') +
       (shared ? ' Facing tables share one connector, under the table with the dot.' : '')]);
-    if ((res.clips || []).length) m.push(['Cable clips', res.clips.length + ' adhesive clips for one 12 mm cable, stuck straight to the underside (no spacer block). Page 1 shows each one.']);
+    if ((res.clips || []).length) m.push(['Cable clips', res.clips.length + ' adhesive clips, stuck straight to the underside where page 1 shows them.']);
     if (pass.length) {
       var ins = []; res.runs.forEach(function (r) { r.connectors.forEach(function (c) { if (c.role === 'gap' || c.role === 'core') { var t = inMm(c.inset || RULES.PT_INSET); if (ins.indexOf(t) < 0) ins.push(t); } }); });
       m.push(['Extra connector P', listAnd(ins) + ' from the table end toward the next table, ' + inMm(lineE(st)) + ' from the back edge.']);
@@ -3010,10 +3024,10 @@ var INTERLINK_ENGINE = (function () {
     var where = !offs.length ? 'centered on the table'
       : offs.length === 1 && mods.every(isOff) ? inMm(endD(mods[0])) + ' from the table end that page 1 shows' : 'at the spot page 1 shows';
     m.push(['Desk power', (clamp ? 'Clamped on the back edge, ' + where + '.'
-      : 'Hole 140 x 43 mm (5-1/2 x 1-11/16 in), corners 6 mm (1/4 in) radius, ' + where + '. ' + (byrne ? 'Center of the hole ' + inMm(byrneUnitInset(st)) + ' from the back edge.' : 'Back of the hole 1-1/2 in (38 mm) from the back edge.')) +
+      : 'Hole 5-1/2 x 1-11/16 in, corners 1/4 in radius, ' + where + '. ' + (byrne ? 'Center of the hole ' + inMm(byrneUnitInset(st)) + ' from the back edge.' : 'Back of the hole 1-1/2 in from the back edge.')) +
       (byrne ? ' Cord ' + byrneCord(st) + ' in' + (jumpers ? ' (facing row: the unit\'s own ' + byrneOwnCord(st) + ' in cord into a ' + RULES.BYRNE_JUMP + ' in jumper)' : '') + '.' : '')]);
     if (isFinite(sMin) && byrne) m.push(['Extra cable', (sMin < 0 ? 'A kit cord is short: see the STOP.' : (frac(sMin) === frac(sMax) ? 'About ' + inMm(sMin) : inMm(sMin) + ' to ' + inMm(sMax)) + ' on each kit cord.') + ' Laid flat in a loose S curve in the clips under the top, never coiled or bundled.']);
-    else if (isFinite(sMin)) m.push(['Extra cable', (frac(sMin) === frac(sMax) ? 'About ' + inMm(sMin) : inMm(sMin) + ' to ' + inMm(sMax)) + ' on each extension. Loose loop about 6 in (152 mm) across, one strap.']);
+    else if (isFinite(sMin)) m.push(['Extra cable', (frac(sMin) === frac(sMax) ? 'About ' + inMm(sMin) : inMm(sMin) + ' to ' + inMm(sMax)) + ' on each extension. Loose loop about 6 in across, one strap.']);
     m.push(['Table spacing', (st.s ? inMm(st.s) + ' between table ends' : 'Table ends pushed together') + (gapWhere ? '; ' + inMm(RULES.G) + ' gap ' + gapWhere : '') + '.']);
     var ow = res.outlets.where.replace(/\bEACH\b/g, 'each');
     if (floor) m.push(['Floor box', ow.charAt(0).toUpperCase() + ow.slice(1) + ', on the floor below the starter' + (multi ? 's' : '') + '.']);
@@ -3029,7 +3043,7 @@ var INTERLINK_ENGINE = (function () {
   /* ---------- 5.4 CSV, export gate ---------- */
   function buildCsv(res) {
     var lines = ['Part Number,Description,Quantity'];
-    res.bom.forEach(function (b) { lines.push(b.pn + ',"' + b.csvDesc.replace(/"/g, '""') + '",' + b.qty); });
+    res.bom.concat(res.hardware || []).forEach(function (b) { lines.push(b.pn + ',"' + b.csvDesc.replace(/"/g, '""') + '",' + b.qty); });   // hardware package last
     return '﻿' + lines.join('\r\n') + '\r\n';
   }
   /* names (optional): { job, layout } puts the job and layout names into the file name. */
@@ -3115,12 +3129,18 @@ var INTERLINK_ENGINE = (function () {
     Array.prototype.splice.apply(out, [at, 0].concat(cutRows));
     return out;
   }
+  /* Whole-job hardware package: quantities summed per part number. */
+  function jobHardware(results) {
+    var q = {}, first = {}, order = [];
+    results.forEach(function (r) { (r.hardware || []).forEach(function (h) { if (!first[h.pn]) { first[h.pn] = h; order.push(h.pn); } q[h.pn] = (q[h.pn] || 0) + h.qty; }); });
+    return order.map(function (pn) { return { pn: pn, desc: first[pn].desc, csvDesc: first[pn].csvDesc, qty: q[pn], hw: true }; });
+  }
   /* count: wall outlets; boxes: floor boxes (a layout fed from a floor box needs one box and no wall outlet). */
   function jobOutlets(results, names) {
     var by = results.map(function (r, i) { return { name: names[i], count: r.outlets.kind === 'floor' ? 0 : r.outlets.count, boxes: r.outlets.kind === 'floor' ? 1 : 0 }; });
     return { count: by.reduce(function (a, b) { return a + b.count; }, 0), boxes: by.reduce(function (a, b) { return a + b.boxes; }, 0), byLayout: by };
   }
-  function buildJobCsv(results) { return buildCsv({ bom: jobBom(results) }); }
+  function buildJobCsv(results) { return buildCsv({ bom: jobBom(results), hardware: jobHardware(results) }); }
   function fileSlug(s) {
     var t = cleanName(s, '').replace(/[^A-Za-z0-9À-ɏ]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '');
     return t || 'job';
@@ -3308,7 +3328,7 @@ var INTERLINK_ENGINE = (function () {
     JOB: JOB, cleanName: cleanName, nextLayoutName: nextLayoutName, copyName: copyName, jobBom: jobBom, jobOutlets: jobOutlets,
     buildJobCsv: buildJobCsv, fileSlug: fileSlug, jobCsvFilename: jobCsvFilename, jobFilename: jobFilename, jobGate: jobGate,
     serializeJob: serializeJob, parseJobFile: parseJobFile,
-    plan: plan, normalizeState: normalizeState, buildCsv: buildCsv, csvFilename: csvFilename, exportGate: exportGate,
+    plan: plan, jobHardware: jobHardware, normalizeState: normalizeState, buildCsv: buildCsv, csvFilename: csvFilename, exportGate: exportGate,
     quickPickFor: quickPickFor, siteDetails: siteDetails, quoteStatus: quoteStatus,
     frac: frac, inMm: inMm, inch: inch, mm: mm, meters: meters, ftIn: ftIn, gwCapFor: gwCapFor,
     RULES: RULES, RULES_TABLE: RULES_TABLE, cableE: cableE, PARTS: PARTS, DEFAULT_STATE: DEFAULT_STATE, QUICK_PICKS: QUICK_PICKS, LENGTH_METHODS: LENGTH_METHODS, listAnd: listAnd,
@@ -3321,7 +3341,7 @@ if (typeof globalThis !== 'undefined') globalThis.INTERLINK_ENGINE = INTERLINK_E
 </script>
 <script>
 "use strict";
-const BUILD_VERSION = '2026-12-06.5';
+const BUILD_VERSION = '2026-12-06.6';
 (function () {
 const ENG = window.INTERLINK_ENGINE;
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
@@ -3591,7 +3611,7 @@ function paintControls() {
     : altP ? ''
     : (P.runs.length === 2 ? 'This layout needs an outlet at both free ends.' : P.runs.length > 2 ? 'This layout needs ' + P.outlets.count + ' wall outlets: ' + P.outlets.where + '.' : '');
   // more settings
-  $('#gwOut').innerHTML = '<b>' + st.GW + ' in</b><span>(' + mm(st.GW) + ' mm)</span>';
+  $('#gwOut').innerHTML = '<b>' + st.GW + ' in</b>';
   $('#gwMinus').disabled = st.GW <= 0; $('#gwPlus').disabled = st.GW >= o.GW.max;
   $('#gwHint').textContent = o.GW.max < 6 ? 'Up to ' + o.GW.max + ' in with ' + st.W + ' in tables and this outlet height, so the wall cord reaches.' : 'Up to 6 in. Nothing may cross open floor.';
   $('[data-v="back"]', $('#WALL')).disabled = !o.wall.back.available;
@@ -3609,9 +3629,10 @@ function paintControls() {
   const sides = !(o.spot && o.spot.sides === false);   // Byrne-style layouts: desk units at the center only
   $$('#spot .chip').forEach(b => { b.disabled = !sides && b.dataset.v !== 'center'; b.title = !sides && b.dataset.v !== 'center' ? o.spot.reason : ''; });
   $('#spotHint').hidden = sides && st.spot === 'center'; $('#spotHint').textContent = sides ? 'Left and Right are as seen from the chair.' : o.spot.reason;
+  $('#spotHint').classList.toggle('byrne-note', !sides);   // Byrne-style rule: italic and red so it stands out (owner, 2026-12-06)
   $$('#CABLING .chip').forEach(b => { b.disabled = b.dataset.v === 'byrne' ? !o.cabling.available : bOn; });
   $('#cablingHint').textContent = !o.cabling.available ? o.cabling.reason
-    : P.state.cabling === 'byrne' ? 'Byrne-length kit cords, the same in every layout: a 60 in cord per link' + (P.state.W === 72 ? ' plus a 12 in jumper' : '') + ', the extra laid flat in the clips under the top, never coiled; ' + byrneCordText(P) + ' (vendor lengths to be approved).' : '';
+    : P.state.cabling === 'byrne' ? 'Byrne-length kit cords, the same in every layout: a 60 in cord per link' + (P.state.W === 72 ? ' plus a 12 in jumper' : '') + ', the extra laid flat in the clips under the top, never coiled; ' + byrneCordText(P) + '.' : '';
   $('#podRunWrap').hidden = !o.podRun.available;
   $$('#SLACK .chip').forEach(b => { b.disabled = P.state.cabling === 'byrne'; });
   $('#chainWrap').hidden = !o.chainExt.available;
@@ -3696,10 +3717,12 @@ function legLabelPos(leg, off) {
   if (leg.axis === 'y') return r.x + r.w / 2 < b.w / 2 ? { x: r.x - off, y: r.y + r.h / 2, a: 'end' } : { x: r.x + r.w + off, y: r.y + r.h / 2, a: 'start' };
   return r.y + r.h / 2 > b.h / 2 ? { x: r.x + r.w / 2, y: r.y + r.h + off * 1.6, a: 'middle' } : { x: r.x + r.w / 2, y: r.y - off, a: 'middle' };
 }
+/* the installer pages give inches only (owner, 2026-12-06): drop " (1524 mm)" style asides */
+function noMm(s) { return String(s).replace(/\s*\(\s*[\d.,]+\s*mm\)/g, ''); }
 function overallText(R) {
   const b = R.bounds;
-  if (R.state.type === 'row' || R.state.type === 'pod') return frac(b.w) + ' in (' + mm(b.w) + ' mm) long · ' + frac(b.h) + ' in (' + mm(b.h) + ' mm) deep';
-  return frac(b.w) + ' in (' + mm(b.w) + ' mm) wide · ' + frac(b.h) + ' in (' + mm(b.h) + ' mm) front to back';
+  if (R.state.type === 'row' || R.state.type === 'pod') return frac(b.w) + ' in long · ' + frac(b.h) + ' in deep';   // inches only (owner, 2026-12-06)
+  return frac(b.w) + ' in wide · ' + frac(b.h) + ' in front to back';
 }
 
 /* ---------- plan view (screen, colour) ---------- */
@@ -4692,7 +4715,7 @@ function paintResults() {
   $('#scopeSeg').hidden = !multi; $('#scopeNote').hidden = !multi;
   $$('#scopeSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.scope === (J ? 'job' : 'layout'))));
   $('#scopeNote').textContent = J ? 'Whole job: ' + job.layouts.length + ' layouts added together' : 'This layout: ' + curName();
-  const bom = J ? ENG.jobBom(entries.map(e => e.res)) : P.bom;
+  const bom = J ? ENG.jobBom(entries.map(e => e.res)).concat(ENG.jobHardware(entries.map(e => e.res))) : P.bom.concat(P.hardware || []);   // hardware package last
   $('#bom').innerHTML = bom.map(b => '<tr><td class="q">' + b.qty + '</td><td class="im">' + (partImg(b) ? '<img src="' + partImg(b) + '" alt="">' : '') + '</td><td><div class="pn">' + esc(b.pn) + '</div><div class="ds">' + esc(b.desc) + '</div></td></tr>').join('');
   if (J) {
     const o = ENG.jobOutlets(entries.map(e => e.res), entries.map(e => e.name));
@@ -4709,7 +4732,7 @@ function paintResults() {
       : '<line x1="1" y1="8" x2="29" y2="8" stroke="#416180" stroke-width="3" stroke-dasharray="7 4"/>') + '</svg>Power cable under the tables' + (P.runs.length > 1 ? ' (one color per run)' : '');
   $('#runbar').innerHTML = P.runs.map((r, i) => {
     const cls = r.overLimit ? 'stop' : r.nearLimit ? 'warn' : '', pct = Math.floor(r.pct * 100 + 1e-9);
-    return '<div data-hl="run' + r.id + ' runs"><div class="lab"><span><b style="color:' + (RUNCOL[i] || RUNCOL[0]) + '">' + (P.runs.length > 1 ? 'Run ' + r.id : 'Cable run') + ':</b> ' + ENG.meters(r.measure) + ' m of 15.2 m allowed (' + esc(P.lengthMethod.short) + ')</span><span>' + ENG.ftIn(r.measure) + ' of ' + ENG.ftIn(ENG.RULES.MAX_LEN) + ' &middot; ' + pct + '%' + (r.overLimit ? ' &middot; over the limit' : r.nearLimit ? ' &middot; close to the limit' : '') + '</span></div>' +
+    return '<div data-hl="run' + r.id + ' runs"><div class="lab"><span><b style="color:' + (RUNCOL[i] || RUNCOL[0]) + '">' + (P.runs.length > 1 ? 'Run ' + r.id : 'Cable run') + ':</b> ' + ENG.ftIn(r.measure) + ' of ' + ENG.ftIn(ENG.RULES.MAX_LEN) + ' allowed (' + esc(P.lengthMethod.short) + ')</span><span>' + pct + '%' + (r.overLimit ? ' &middot; over the limit' : r.nearLimit ? ' &middot; close to the limit' : '') + '</span></div>' +
       '<div class="bar ' + cls + ' ' + (i ? 'r' + (i + 1) : '') + '" role="img" aria-label="' + (P.runs.length > 1 ? 'Run ' + r.id + ': ' : '') + pct + ' percent of the allowed length"><i style="width:' + Math.min(100, r.pct * 100).toFixed(1) + '%"></i></div></div>';
   }).join('');
   const warn = P.messages.filter(m => m.severity !== 'NOTE'), notes = P.messages.filter(m => m.severity === 'NOTE');
@@ -4784,7 +4807,7 @@ function doCsv() {
 /* Printed parts list: the active layout, or the whole job (summed parts, then one line per layout). */
 function buildPrint() {
   const J = scopeJob(), entries = J ? jobEntries() : [{ name: curName(), res: P }];
-  const bom = J ? ENG.jobBom(entries.map(e => e.res)) : P.bom;
+  const bom = J ? ENG.jobBom(entries.map(e => e.res)).concat(ENG.jobHardware(entries.map(e => e.res))) : P.bom.concat(P.hardware || []);   // hardware package last
   const box = []; entries.forEach(e => e.res.messages.forEach(m => { if (m.severity === 'VENDOR' || m.severity === 'CHECK') box.push('<p><b>' + (J ? esc(e.name) + ', ' : '') + m.severity + ':</b> ' + esc(m.text) + '</p>'); }));
   let outl = P.outlets.text + (P.outlets.circuitsLine ? '. ' + P.outlets.circuitsLine : '');
   if (J) {
@@ -4957,7 +4980,7 @@ function installPlan(upt, range) {
     o.push('<text x="' + n2(p[0]) + '" y="' + n2(p[1] + fsL * .36) + '" font-size="' + n2(fsL) + '" font-weight="800" text-anchor="middle">' + esc(t.label) + '</text>');
   });
   // outlet labels: name and height, outside the wall
-  const hTxt = frac(st.outletH) + ' in (' + mm(st.outletH) + ' mm) high';
+  const hTxt = frac(st.outletH) + ' in high';   // installer: inches only (owner, 2026-12-06)
   if (R.power.box) {   // floor box: label past the table front (or the pod's outside), leader line to the box
     const sp = boxLabelSpots(R, 5 + 4 * upt, fsS * 1.3)[0], nm = 'FLOOR BOX', w = tw(nm, fsS, 1), bx = R.power.box;
     const lx = sp.dir[0] ? sp.p[0] + (sp.dir[0] > 0 ? 0 : -w) : sp.p[0] - w / 2, ly = sp.dir[1] > 0 ? sp.p[1] + fsS * .8 : sp.dir[1] < 0 ? sp.p[1] : sp.p[1] + fsS * .35;
@@ -4985,7 +5008,7 @@ function installPlan(upt, range) {
     }));
     if (pr) {
       const below = !!R.outlets.backWall, gx = pr[0].x + pr[0].w + st.s / 2, ey = below ? pr[0].y + pr[0].h : pr[0].y, xb = ext();
-      const ty = below ? Math.max(xb[3], ey) + 6 * upt + fsS : Math.min(xb[1], ey) - 6 * upt, txt = 'Tables ' + frac(st.s) + ' in (' + mm(st.s) + ' mm) apart', w = tw(txt, fsS, 1);
+      const ty = below ? Math.max(xb[3], ey) + 6 * upt + fsS : Math.min(xb[1], ey) - 6 * upt, txt = 'Tables ' + frac(st.s) + ' in apart', w = tw(txt, fsS, 1);
       o.push('<path d="M' + n2(gx) + ' ' + n2(ey) + 'L' + n2(gx) + ' ' + n2(below ? ty - fsS * 1.05 : ty + fsS * .3) + '" stroke="#000" stroke-width="' + n2(.6 * k) + '"/>' +
         '<text x="' + n2(gx + 1.5 * upt) + '" y="' + n2(ty) + '" font-size="' + n2(fsS) + '" font-weight="800">' + esc(txt) + '</text>');
       add(gx, ty - fsS, gx + 1.5 * upt + w, ty + fsS * .3);
@@ -4996,7 +5019,7 @@ function installPlan(upt, range) {
   if (!range) {
   // a depth dimension only on a side with no outlet label (rows and pods give the depth in the length text instead)
   const sides = outletGroups(R).map(g => g.side), dSide = st.type === 'row' || st.type === 'pod' ? null : sides.indexOf('W') < 0 ? 'W' : sides.indexOf('E') < 0 ? 'E' : null;
-  const dy = xb[3] + 7 * upt, dimT = dSide ? frac(b.w) + ' in (' + mm(b.w) + ' mm)' : overallText(R);
+  const dy = xb[3] + 7 * upt, dimT = dSide ? frac(b.w) + ' in' : noMm(overallText(R));
   o.push(arrowSvg(0, dy, b.w, dy, .7 * k));
   o.push('<line x1="0" y1="' + n2(b.h + 1.5 * upt) + '" x2="0" y2="' + n2(dy + 3 * upt) + '" stroke="#000" stroke-width="' + n2(.5 * k) + '"/><line x1="' + b.w + '" y1="' + n2(b.h + 1.5 * upt) + '" x2="' + b.w + '" y2="' + n2(dy + 3 * upt) + '" stroke="#000" stroke-width="' + n2(.5 * k) + '"/>');
   o.push('<text x="' + n2(b.w / 2) + '" y="' + n2(dy + fsS * 1.25) + '" font-size="' + n2(fsS) + '" font-weight="800" text-anchor="middle">' + dimT + '</text>');
@@ -5009,7 +5032,7 @@ function installPlan(upt, range) {
   });
   if (dSide) {
     xb = ext();
-    const L = dSide === 'W', dx = L ? xb[0] - 7 * upt : xb[2] + 7 * upt, e0 = L ? -1.5 * upt : b.w + 1.5 * upt, e1 = L ? dx - 3 * upt : dx + 3 * upt, depT = frac(b.h) + ' in (' + mm(b.h) + ' mm)';
+    const L = dSide === 'W', dx = L ? xb[0] - 7 * upt : xb[2] + 7 * upt, e0 = L ? -1.5 * upt : b.w + 1.5 * upt, e1 = L ? dx - 3 * upt : dx + 3 * upt, depT = frac(b.h) + ' in';
     o.push(arrowSvg(dx, 0, dx, b.h, .7 * k));
     o.push('<line x1="' + n2(e0) + '" y1="0" x2="' + n2(e1) + '" y2="0" stroke="#000" stroke-width="' + n2(.5 * k) + '"/><line x1="' + n2(e0) + '" y1="' + b.h + '" x2="' + n2(e1) + '" y2="' + b.h + '" stroke="#000" stroke-width="' + n2(.5 * k) + '"/>');
     const tx = L ? dx - fsS * .45 : dx + fsS * 1.15, tyy = b.h / 2, half = tw(depT, fsS, 1) / 2;
@@ -5081,7 +5104,16 @@ function planKey() {
 }
 function partsList() {
   return '<ul class="chk">' + P.bom.map(b => '<li><span class="cb"></span><span class="q">' + b.qty + '</span>' + (partImg(b) ? '<img src="' + partImg(b) + '" alt="">' : '<span></span>') +
-    '<span><span class="pn">' + esc(b.pn) + '</span><br><span class="ds">' + esc(b.csvDesc) + '</span></span></li>').join('') + '</ul>';
+    '<span><span class="pn">' + esc(b.pn) + '</span><br><span class="ds">' + esc(noMm(b.csvDesc)) + '</span></span></li>').join('') + hwLine() + '</ul>';
+}
+/* Installer page 1: the hardware package on one compact line, so the plan keeps its size (the full rows are on the parts list and CSV). */
+function hwLine() {
+  const h = P.hardware || []; if (!h.length) return '';
+  const n = pn => (h.find(x => x.pn === pn) || {}).qty || 0, parts = [];
+  if (n('TBD-CLIP')) parts.push(n('TBD-CLIP') + ' nylon cord clips');
+  if (n('TBD-SCREW-CONN')) parts.push(n('TBD-SCREW-CONN') + ' connector screws');
+  if (n('TBD-SCREW-START')) parts.push(n('TBD-SCREW-START') + ' starting power screws');
+  return '<li><span class="cb"></span><span class="q"></span><span></span><span><span class="pn">Hardware package</span><br><span class="ds">' + esc(parts.join(', ')) + ' (screw size and part numbers to be confirmed)</span></span></li>';
 }
 function page1() {
   const s = document.createElement('section'); s.className = 'sheet';
@@ -6121,7 +6153,13 @@ function build(plan) {
       // supply cord: from a floor box straight up, or from a wall outlet (no wall is drawn, only its plate)
       const o = run.outlet;
       if (o && o.kind === 'floor') {
-        const [ox, oz] = P(o.x, o.y);
+        const [bx, bz] = P(o.x, o.y);
+        // Two runs at one floor box: each starter cord drops on its own side of the box, toward its own starter, and ends in its own
+        // plug on the box, never merged into one cord (owner, 2026-12-06).
+        const sharing = plan.runs.filter(q => q.outlet && q.outlet.kind === 'floor' && Math.abs(q.outlet.x - o.x) < 1e-6 && Math.abs(q.outlet.y - o.y) < 1e-6).length;
+        const [stx, stz] = P(run.starter.x, run.starter.y);
+        const side = Math.sign((stx - bx) * axis[0] + (stz - bz) * axis[1]) || (run.id % 2 ? -1 : 1), dOff = sharing > 1 ? 34 * side : 0;
+        let ox = bx + axis[0] * dOff, oz = bz + axis[1] * dOff;
         const up = V(ox, FBOX.h + 4, oz), mid = V(ox, PORT_Z - 40, oz);
         let sp;
         if (s.cord && s.cord.outside && cordPts.length >= 3) {
@@ -6138,17 +6176,22 @@ function build(plan) {
           onTop.push(endFace);
           const route = [wallOut, wallLead].concat(laid(onTop, PORT_Z, HOLD_Y)), last = route[route.length - 1];
           // across under the top along the end face to above the box, then straight down (no slant across the seam)
-          const al = (ox - last.x) * axis[0] + (oz - last.z) * axis[1], fx = ox - axis[0] * al, fz = oz - axis[1] * al;
-          sp = dedupe(route.concat([V(last.x, Z_UNDER - 40, last.z), V(fx, Z_UNDER - 40, fz), V(ox, FBOX.h + 60, oz), up]));
+          const al = (bx - last.x) * axis[0] + (bz - last.z) * axis[1], fx = bx - axis[0] * al, fz = bz - axis[1] * al;
+          // two cords at one box: each drops on its own line, 22 mm to its own table's side of the seam, into its own plug
+          const d2 = sharing > 1 ? 22 * side : 0; ox = fx + axis[0] * d2; oz = fz + axis[1] * d2;
+          sp = dedupe(route.concat([V(last.x, Z_UNDER - 40, last.z), V(ox, Z_UNDER - 40, oz), V(ox, FBOX.h + 60, oz), V(ox, FBOX.h + 4, oz)]));
         } else sp = dedupe([wallOut, wallLead, wallLead.clone().lerp(mid, 0.5).add(V(0, -30, 0)), mid, up]);
         cable(sp, trunkMat, 'supply', run.id, (s.cord && s.cord.limit || 0) * IN - plen(sp));
-        part('floorbox', run.id, ox, FBOX.h / 2, oz, [FBOX.w, FBOX.h, FBOX.w], null);
-        const key = Math.round(ox) + ',' + Math.round(oz);
+        part('floorbox', run.id, bx, FBOX.h / 2, bz, [FBOX.w, FBOX.h, FBOX.w], null);
+        const key = Math.round(bx) + ',' + Math.round(bz);
         if (!boxesDone[key]) {
           boxesDone[key] = 1;
-          world.add(box(FBOX.w, FBOX.h, FBOX.w, mats.boxBase, ox, FBOX.h / 2, oz));
-          world.add(cyl(FBOX.lid, 3, mats.boxLid, ox, FBOX.h + 1.5, oz, 24));
+          world.add(box(FBOX.w, FBOX.h, FBOX.w, mats.boxBase, bx, FBOX.h / 2, bz));
+          world.add(cyl(sharing > 1 ? FBOX.lid * 1.7 : FBOX.lid, 3, mats.boxLid, bx, FBOX.h + 1.5, bz, 24));
         }
+        // this cord's own plug, standing in the box receptacle
+        world.add(box(22, 30, 22, mats.black || trunkMat, ox, FBOX.h + 15, oz));
+        part('floorplug', run.id, ox, FBOX.h + 15, oz, [22, 30, 22], null);
       } else if (o) {
         const [ox, oz] = P(o.x, o.y); const oy = (o.h || 16) * IN;
         const n = cordPts.length > 1 ? snap(unit(cordPts[0], cordPts[1])) : [1, 0];   // wall normal, toward the tables
