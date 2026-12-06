@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BUILD_VERSION 2026-12-06.2 -->
+<!-- BUILD_VERSION 2026-12-06.4 -->
 <!-- INTERLINK Power Configurator, Conklin Office Furniture.
      Source file: app_build/src/index.src.html. Build with tools/build_app.py, which inlines the
      layout engine (app_build/engine.js), the Barlow fonts and the part pictures into app_build/index.html.
@@ -49,6 +49,8 @@
                    Review fixes for Byrne-style everywhere: corner links are measured from the real connectors and get a corner connector K when they pass the kit cord's reach; the starter sits a straight tail before connector 1 on any table (48 in: 9.4 in from the end; a floor box in the middle: two starters side by side; no room: STOP); face-to-face legs of an L or U are cabled like the one-trunk pod (16 in cords on the connector row, own cord plus 12 in jumper across the seam); pods over 8 use the units' own cords; corner and extra connectors are given on the Byrne cable line on the installer page; the floor-box starter step and measures no longer say 'wall end'; Byrne comparison mode needs a wall outlet; an opened stock job says its cabling changed. Second review: with a floor box every starter has a straight tail and never sits on another run's starter, connector or joint (side by side when needed); the no-room STOP says to move the floor box; the cabling hint and vendor note name every desk unit cord length; a job kept in the browser that reopens changed says so and counts as unsaved. No length changed.
      2026-12-06.1  Clamp-on desk unit cords are 16 in (owner: "Set them to 16"); they were 14 in and fell short on 30 in deep tops (need about 15-1/2 in). The facing row of a one-trunk pod or face-to-face leg: the unit's own 16 in cord plus a 12 in jumper. Built-in units keep 12 in (need 9.2 in at most). Still flagged against Byrne's 12 in cord; vendor approval and UL listing needed.
      2026-12-06.2  The 3D view opens faster (owner: it took about a minute to swap to the 3D model). The frame's and modesty's edge lines, which took about 2 s to work out on every visit (more on a slower computer), are worked out once by tools/make_edges.mjs and loaded (models/*.edges.bin; checked for size and values, worked out live when missing); three.js and the models load in the background once the page is idle or the pointer reaches the 3D button (not when the browser asks to save data). Review fixes: WebGL support is checked once (each check made a graphics context, which could push out the live view's); the idle warm-up runs once, only on a fast connection with a mouse or trackpad (the 3D button still warms up on any device); each edge file records its mesh's vertex and face counts, the page falls back on a mismatch and the build fails; the clamp-on pod's Byrne cap CHECK no longer names one row.
+     2026-12-06.3  Floor box: the starter cord no longer comes down in the leg room (owner: two people sit at each table). It runs along the cable line under the top, in its clips, to just inside the table end past the base leg, and drops there to the floor box, which sits at that table end (at a seam, between the two tables' legs; at an outer end, 4 in past it; in a pod, between the rows); the plan, 3D view, parts text and installer page follow. The 6 ft cord's reach is measured along that square route (STOP when it will not reach), cords of other runs move to a lane beside the starters, and the cord is clipped. No length changed.
+     2026-12-06.4  A floor box at an end no longer feeds a run that is too long or has too many desk units (owner: a 12-table U was fed as one 25.9 m run from a box at the end of Leg 3, then stopped). The box moves to the middle on its own and the layout splits there into two runs, one each way, as when Middle is chosen (a pod over 8 tables: each row); a note says so. It is also checked after the floor cord is routed. A layout that needs more than two runs still says it is too big for one layout. No length changed. Also (owner, same call): every Start from preset sets 24 x 60 in tables; the vendor-approval line for the Byrne-length kit cords and the flip-top CHECK for clamp-on units are gone; the plan and installer drawings give each run's shared power under the overall size (15 A at 120 V, 1800 W, per desk and per person, 2 people per table; the units are rated 15 A, 125 V, 1875 W), and the run's power NOTE says the same.
 -->
 <html lang="en">
 <head>
@@ -1183,7 +1185,7 @@ svg .hl{animation:pulse 1s ease-in-out 4}
       <li id="src-B1"><b>B1</b><span><a target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20kits%20cut%20sheet%20%28rev%20V0726%29.pdf#page=1">Byrne Interlink iQ Kits, Training Tables cut sheet</a>. Rev V0726. <span class="pub">Published at www.byrne.com/mwdownloads/download/link/id/1269</span></span></li>
       <li id="src-B2"><b>B2</b><span><a target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20installation%20IS06577%20%28Dec%202020%29.pdf#page=1">Byrne installation instructions IS06577, Interlink iQ kit</a>. Dec 18, 2020. <span class="pub">Published at www.byrne.com/mwdownloads/download/link/id/638</span></span></li>
     </ol>
-    <p class="foot">Sources checked 2026-11-27. Build 2026-12-06.2.</p>
+    <p class="foot">Sources checked 2026-11-27. Build 2026-12-06.4.</p>
   </div>
 </div>
 
@@ -1244,14 +1246,14 @@ var INTERLINK_ENGINE = (function () {
     TRUNK_START: 2128.3 / 25.4, CONN_LEN: 56 / 25.4, EXT_LEN: 1936.6 / 25.4,
     UNDERSIDE: 28, OUTLET_H: 16, OUTLET_H_CHOICES: [12, 16, 18, 24], LATERAL: 6,
     GW_MAX: 6, GW_DEFAULT: 1, BODY_CLAMP: 157 / 25.4, BODY_BUILTIN: 180 / 25.4, MAX_MODULES_RUN: 8, MAX_LEN: 598.4, CHECK_FRAC: 0.95,
-    MAX_W: 1875, SEAT_MIN: 24, U_OPEN: 36, U_OPEN_PER_LEG: 30, CLAMP_CLEAR: 2.6,
+    MAX_W: 1875, MAX_A: 15, VOLTS: 120, SEATS_PER_DESK: 2, SEAT_MIN: 24, U_OPEN: 36, U_OPEN_PER_LEG: 30, CLAMP_CLEAR: 2.6,
     PT_INSET: 6, CORE_INSET_48: 2.5, K_BACK: 6, STARTER_OFF: 7.5, MAX_RUNS: 4,
     CLAMP_INSET: 87 / 2 / 25.4, BUILTIN_INSET: 60 / 25.4,
     CLAMP_BODY_W: 157 / 25.4, CLAMP_BODY_D: 87 / 25.4, CUT_W: 140 / 25.4, CUT_D: 43 / 25.4,
     WIDTHS: [48, 60, 72, 84], OFFERED_W_MAX: 72, DEPTHS: [24, 30], SPACINGS: [0, 1, 2, 6, 12],
     // Byrne-style cabling (state.cabling 'byrne', RULES_TABLE BYRNE): the Byrne iQ comparison layouts (2026-12-02)
     BYRNE_FRONT: -3.58, BYRNE_UNIT_FRONT: -8.5, FRAME_END_MM: 710, FRAME_MM: 1420, BYRNE_DX: 3, BYRNE_CORD: 16, BYRNE_CORD_BUILTIN: 12, BYRNE_CORD_POD: 16, PLUG_LEN: 48 / 25.4, BYRNE_START_60: 15.4, BYRNE_START_72: 6, BYRNE_ONE: 7.5, BYRNE_TWO: 13,
-    BYRNE_JUMP: 12, BYRNE_CAP: 60, BYRNE_CORD_CAP: 12, BYRNE_TURN_IN: 10, BYRNE_TAIL: 11.6, BYRNE_TAIL_EXT: 27, BYRNE_START_MIN: 4, START_CLEAR: 6.5, START_SIDE: 2.2, EXT_PLUGS: 136.6 / 25.4
+    BYRNE_JUMP: 12, BYRNE_CAP: 60, BYRNE_CORD_CAP: 12, BYRNE_TURN_IN: 10, BYRNE_TAIL: 11.6, BYRNE_TAIL_EXT: 27, BYRNE_START_MIN: 4, START_CLEAR: 6.5, START_SIDE: 2.2, FLOOR_BOX_OUT: 4, EXT_PLUGS: 136.6 / 25.4
   });
   var PMAX = RULES.R - RULES.SMIN;              // 74.56
   var CHECK_LEN = RULES.MAX_LEN * RULES.CHECK_FRAC; // 568.48
@@ -1287,6 +1289,7 @@ var INTERLINK_ENGINE = (function () {
     ['MAX_LEN', '598.4 in (15.2 m)', 'V', 'Run length, by the method in LENGTH_RULE. CHECK at 95 percent.', [['S1', 1]]],
     ['MAX_RUNS', '2 (rows, L, U); 4 (pods over 8 tables)', '', 'Runs per layout. A pod over 8 tables has one run per row, and a row is fed from both ends when one run is too long.'],
     ['MAX_W', '1875 W', 'V', 'Per run. Information only.', [['S1', 1]]],
+    ['MAX_A', '15 A (1800 W at 120 V)', 'V', 'Per run: the desk power units are rated 15 A, 125 V (1875 W). At 120 V the 15 A limit is 1800 W, the figure the drawings share out per desk and per person (2 people per table). Information only.', [['S6', 1], ['S7', 2]]],
     ['SEAT_MIN', '24 in (610 mm)', 'A', 'Smallest free front edge that counts as a seat.'],
     ['U_OPEN', '36 in (914 mm) + 30 in per side leg with chairs inside', 'A', 'Minimum U opening.'],
     ['CLAMP_CLEAR', '2.6 in (66 mm)', 'A', 'Half clamp plate plus 1 in clear.'],
@@ -1337,11 +1340,11 @@ var INTERLINK_ENGINE = (function () {
   });
 
   var QUICK_PICKS = [
-    { id: 'row4', label: 'Row of 4', state: { type: 'row', n: 4 } },
-    { id: 'pod8', label: 'Pod of 8', state: { type: 'pod', n: 8 } },
-    { id: 'pod16', label: 'Pod of 16', state: { type: 'pod', n: 16 } },
-    { id: 'L24', label: 'L 2 + 4', state: { type: 'L', legs: [{ n: 2, faceToFace: false, seats: 'outside' }, { n: 4, faceToFace: false, seats: 'outside' }] } },
-    { id: 'U444', label: 'U 4 + 4 + 4', state: { type: 'U', legs: [{ n: 4, faceToFace: false, seats: 'outside' }, { n: 4, faceToFace: false, seats: 'outside' }, { n: 4, faceToFace: false, seats: 'outside' }] } }
+    { id: 'row4', label: 'Row of 4', state: { type: 'row', n: 4, W: 60, D: 24 } },
+    { id: 'pod8', label: 'Pod of 8', state: { type: 'pod', n: 8, W: 60, D: 24 } },
+    { id: 'pod16', label: 'Pod of 16', state: { type: 'pod', n: 16, W: 60, D: 24 } },
+    { id: 'L24', label: 'L 2 + 4', state: { type: 'L', W: 60, D: 24, legs: [{ n: 2, faceToFace: false, seats: 'outside' }, { n: 4, faceToFace: false, seats: 'outside' }] } },
+    { id: 'U444', label: 'U 4 + 4 + 4', state: { type: 'U', W: 60, D: 24, legs: [{ n: 4, faceToFace: false, seats: 'outside' }, { n: 4, faceToFace: false, seats: 'outside' }, { n: 4, faceToFace: false, seats: 'outside' }] } }
   ];
 
   var INSTALL_STEPS = [
@@ -1787,7 +1790,7 @@ var INTERLINK_ENGINE = (function () {
       r.links.forEach(function (l) { l.clips = place(r, l.points, l.label).map(function (c) { return c.id; }); });
       // the wall cord, on the starter's table from the table edge to the starter (a floor-box cord comes straight up: no clip)
       var cp = r.starter.cord.points, t1 = tById[r.starter.table];
-      r.starter.cord.clips = floor ? [] : place(r, cp.filter(function (q) { var uv = tableLocal(t1, q); return Math.abs(uv[0]) <= (t1.axis === 'x' ? t1.w : t1.h) / 2 + 1e-9 && Math.abs(uv[1]) <= (t1.axis === 'x' ? t1.h : t1.w) / 2 + 1e-9; }), 'wall cord').map(function (c) { return c.id; });
+      r.starter.cord.clips = floor && st.cabling !== 'byrne' ? [] : place(r, cp.filter(function (q) { var uv = tableLocal(t1, q); return Math.abs(uv[0]) <= (t1.axis === 'x' ? t1.w : t1.h) / 2 + 1e-9 && Math.abs(uv[1]) <= (t1.axis === 'x' ? t1.h : t1.w) / 2 + 1e-9; }), 'wall cord').map(function (c) { return c.id; });
       r.clips = all.filter(function (c) { return c.id && (r.links.some(function (l) { return l.clips.indexOf(c.id) >= 0; }) || r.starter.cord.clips.indexOf(c.id) >= 0); });
     });
     return all;
@@ -2143,7 +2146,17 @@ var INTERLINK_ENGINE = (function () {
   function runFails(r) { return r.moduleCount > RULES.MAX_MODULES_RUN || r.measure > RULES.MAX_LEN + 1e-9; }
 
   /* ---------- the plan ---------- */
+  // A floor box at an end whose run only goes over the limit once its floor cord is routed (Byrne-style) is caught here:
+  // the layout is planned again with the box in the middle and that plan is used when it leaves fewer runs over the limit.
   function plan(input) {
+    var r = planOnce(input, null);
+    if (r.power.feed !== 'floor' || r.power.core === 'middle' || !r.power.coreCount) return r;
+    var over = function (p) { return p.runs.filter(runFails).length; }, first = r.runs.filter(runFails)[0];
+    if (!first) return r;
+    var m = planOnce(input, first.moduleCount > RULES.MAX_MODULES_RUN ? 'modules' : 'length');
+    return m.power.core === 'middle' && over(m) < over(r) ? m : r;
+  }
+  function planOnce(input, forceMiddle) {
     var norm = normalizeState(input);
     var st = norm.state;
     var W = st.W, D = st.D;
@@ -2181,6 +2194,15 @@ var INTERLINK_ENGINE = (function () {
       var bases = ctx.orders.map(seqFromOrder), ch = coreChoices(bases[0]);
       if (!ch.length) middle = false;
       else coreInfo = { at: pickCore(ch, bases[0].length), choices: ch, len: bases[0].length, bases: bases };
+    }
+    // A floor box at an end whose one run (per row in a pod) would be too long or carry too many desk units: the box moves to
+    // the middle on its own and the layout splits into two runs there, one each way (owner, 2026-12-06: a 12-table U fed from
+    // one end was one 25.9 m run and a STOP). Lengths are not changed; a half that still fails keeps its STOP.
+    var autoMiddle = null;
+    if (floor && !middle && coreInfo && forceMiddle) { middle = true; autoMiddle = forceMiddle; }
+    if (floor && !middle && coreInfo) {
+      var failing = coreInfo.bases.map(function (b) { return buildRun(ctx, st, b, 1); }).filter(runFails)[0];
+      if (failing) { middle = true; autoMiddle = failing.moduleCount > RULES.MAX_MODULES_RUN && failing.measure > RULES.MAX_LEN + 1e-9 ? 'both' : reasonOf(failing); }
     }
     if (ctx.podSplit) {
       // One run per row. A row whose run fails is fed from both ends (two runs), so a pod can have up to 4 runs.
@@ -2271,8 +2293,57 @@ var INTERLINK_ENGINE = (function () {
     });
     // Floor box: one box that every run of the layout plugs into, under the starter's table (two runs on one table: between
     // their starters; a pod's two rows: on the seam between them). Each starter cord comes straight up from it.
-    var boxP = null, boxTables = [];
-    if (floor) {
+    // Byrne-style (every layout): two people sit at each table, so no cord comes down in their leg room (owner, 2026-12-06). The
+    // starter cord runs along the cable line under the top to the end of the starter's table nearest the starters, past the base
+    // leg, and drops at the end face to the floor box: just past an outer end (FLOOR_BOX_OUT, clear of the base), or at a seam,
+    // between the two tables' legs; between a pod's two rows across the end. A cord that would pass another run's connector,
+    // starter or tail joint is laid START_SIDE across the slot. Its reach (every stretch) is checked against the 6 ft cord as
+    // before; no length changes.
+    var boxP = null, boxTables = [], boxNext = null;
+    if (floor && st.cabling === 'byrne') {
+      var ends = [];   // both ends of each starter's table, on its cable line
+      runs.forEach(function (r) { var t = tById[r.starter.table], a0 = tMin(t), a1 = a0 + (t.axis === 'x' ? t.w : t.h);
+        [[a0, 1], [a1, -1]].forEach(function (e) { ends.push({ t: t, a: e[0], inward: e[1] }); }); });
+      var costOf = function (e) { return runs.reduce(function (sum, r) {
+        var t = tById[r.starter.table]; if (t.axis !== e.t.axis) return sum + 1e6;
+        return sum + Math.abs((t.axis === 'x' ? r.starter.x : r.starter.y) - e.a); }, 0); };
+      var best = ends.reduce(function (b, e) { return !b || costOf(e) < costOf(b) - 1e-9 ? e : b; }, null);
+      var bt = best.t, ax = bt.axis === 'x' ? 0 : 1, cx = 1 - ax;
+      var at = function (cross, a) { var q = [0, 0]; q[ax] = a; q[cx] = cross; return q; };
+      // the table that shares that end (butted or across the 1 in gap): the box sits at the seam, between the two tables' legs;
+      // at an outer end it sits just past the end, clear of the base
+      var nb = ctx.tables.filter(function (t) { return t !== bt && t.axis === bt.axis && Math.abs([t.x, t.y][cx] - [bt.x, bt.y][cx]) < 1e-6 &&
+        (Math.abs(tMin(t) - best.a) <= RULES.G + 1e-6 || Math.abs(tMin(t) + (t.axis === 'x' ? t.w : t.h) - best.a) <= RULES.G + 1e-6); })[0];
+      boxNext = nb ? nb.id : null;
+      var crossMid = runs.reduce(function (a, r) { return a + [r.starter.x, r.starter.y][cx]; }, 0) / runs.length;   // between the rows' lines
+      var boxA = nb ? best.a - best.inward * RULES.G / 2 : best.a - best.inward * RULES.FLOOR_BOX_OUT;
+      boxP = pt(at(crossMid, boxA)); boxTables = [bt.id];
+      // what a cord must keep clear of: every other run's connectors, starter and tail joint
+      var partsOf = function (q) { return q.connectors.map(function (c) { return [c.x, c.y]; }).concat([[q.starter.x, q.starter.y]], q.starter.joint ? [q.starter.joint] : []); };
+      runs.forEach(function (r) {
+        var sp = [r.starter.x, r.starter.y], cr = sp[cx];
+        // the cord leaves the starter along its own cable line toward the box's table end and drops at the end face (past the leg)
+        var drop = at(cr, best.a), lane = cr;
+        var others = []; runs.forEach(function (q) { if (q !== r) others = others.concat(partsOf(q)); });
+        var lo = Math.min(sp[ax], best.a), hi = Math.max(sp[ax], best.a);
+        var hits = function (c) { return others.some(function (p) { return p[ax] >= lo - RULES.START_CLEAR && p[ax] <= hi + RULES.START_CLEAR && Math.abs(p[cx] - c) < RULES.START_CLEAR / 2; }); };
+        if (hits(cr)) {   // another run's part on that stretch: lay the cord START_SIDE across the slot, toward the front, past it
+          var fv = SIDE_VEC[opp(tById[r.starter.table].back)];
+          lane = cr + fv[cx] * RULES.START_SIDE * (hits(cr + fv[cx] * RULES.START_SIDE) ? 2 : 1);
+        }
+        // box, the end face on the cord's lane, (the lane beside the starter), the starter; every stretch counts toward the reach
+        var pts = [pt(boxP), pt(at(lane, best.a))];
+        if (lane !== cr) pts.push(pt(at(lane, sp[ax])));
+        pts.push(pt(sp));
+        var along = 0; for (var k = 1; k < pts.length; k++) along += dist(pts[k - 1], pts[k]);
+        var need = RULES.UNDERSIDE + along, delta = need - r.supplyNeed;
+        r.outlet.x = boxP[0]; r.outlet.y = boxP[1];
+        r.starter.cord.points = pts;
+        r.starter.cord.need = r3(need); r.starter.cord.outside = true; r.starter.cord.drop = pt(at(lane, best.a));
+        r.supplyNeed = need; r.Lroute += delta;
+        if (st.lengthRule === 'routed') { r.measure = r.Lroute; r.pct = r.measure / RULES.MAX_LEN; }
+      });
+    } else if (floor) {
       runs.forEach(function (r) { if (boxTables.indexOf(r.starter.table) < 0) boxTables.push(r.starter.table); });
       var sx = 0, sy = 0;
       runs.forEach(function (r) { sx += r.starter.x; sy += r.starter.y; });
@@ -2282,7 +2353,9 @@ var INTERLINK_ENGINE = (function () {
       runs.forEach(function (r) { r.outlet.x = boxP[0]; r.outlet.y = boxP[1]; r.starter.cord.points = [boxP.slice(), [r.starter.x, r.starter.y]]; });
     }
     var clips = mapClips(ctx, runs, st, tById, floor);
-    var boxWhere = !floor ? '' : boxTables.length === 1 ? 'under table ' + tById[boxTables[0]].label
+    var boxWhere = !floor ? '' : st.cabling === 'byrne' ? (boxNext ? 'at the seam between tables ' + tById[boxTables[0]].label + ' and ' + tById[boxNext].label + ', outside the table legs'
+        : 'at the end of table ' + tById[boxTables[0]].label + ', outside the table leg')
+      : boxTables.length === 1 ? 'under table ' + tById[boxTables[0]].label
       : 'between tables ' + listAnd(boxTables.map(function (id) { return tById[id].label; }));
 
     /* ---------- messages ---------- */
@@ -2386,7 +2459,9 @@ var INTERLINK_ENGINE = (function () {
         msg('CHECK', 'Run ' + r.id + ' is close to the 15.2 m limit (' + meters(r.measure) + ' m, ' + Math.floor(r.pct * 100 + 1e-9) + '%).', ['run' + r.id], r.id);
       }
       if (r.moduleCount > RULES.MAX_MODULES_RUN) msg('STOP', 'Run ' + r.id + ' has ' + r.moduleCount + ' desks; the limit is 8 per run.', ['run' + r.id], r.id);
-      if (r.supplyNeed > RULES.CORD18 + 1e-9) {
+      if (r.supplyNeed > RULES.CORD18 + 1e-9 && floor)   // Byrne-style floor box: the cord runs under the top to the table end
+        msg('STOP', 'The starter cord will not reach the floor box: it needs ' + frac(r3(r.supplyNeed)) + ' in of its ' + frac(r3(RULES.CORD18)) + ' in. Put the floor box at the other end of the table.', ['outlet' + r.id], r.id);
+      else if (r.supplyNeed > RULES.CORD18 + 1e-9) {
         var N = Math.max(0, Math.floor(RULES.CORD18 - (RULES.UNDERSIDE - st.outletH) - RULES.LATERAL - W / 2 + 1e-9));
         msg('STOP', N > 0 ? 'The wall cord will not reach. Move the tables to within ' + N + ' in of the wall.'
           : 'The wall cord will not reach. Push the tables right up against the wall, or pick a higher outlet.', ['outlet' + r.id], r.id);
@@ -2397,7 +2472,7 @@ var INTERLINK_ENGINE = (function () {
       if (r.starter && r.starter.room === false)   // Byrne-style: no room for the starter and its straight tail before connector 1
         msg('STOP', 'No room for the starting power on table ' + (tById[r.starter.table] ? tById[r.starter.table].label : r.starter.table) + ': it needs ' +
           frac(r3(RULES.BYRNE_START_MIN + RULES.BYRNE_TAIL)) + ' in between the table end and connector 1, and there is ' + frac(r.starter.gap) +
-          ' in. ' + (floor && st.core === 'middle' ? 'Put the floor box under another table.' : floor ? 'Put the floor box at the other end.' : 'Put the power in at the other end.'), ['run' + r.id], r.id);
+          ' in. ' + (floor && middle ?'Put the floor box under another table.' : floor ? 'Put the floor box at the other end.' : 'Put the power in at the other end.'), ['run' + r.id], r.id);
     });
     if (W === 84) {
       var ptCount = 0; runs.forEach(function (r) { r.connectors.forEach(function (c) { if (c.role === 'gap') ptCount++; }); });
@@ -2413,17 +2488,14 @@ var INTERLINK_ENGINE = (function () {
     // the desk unit cords this layout uses (a jumpered unit's own cord counts too), longest first
     var unitCords = []; runs.forEach(function (r) { r.modules.forEach(function (m) { var c = m.jumper ? m.cord : m.limit; if (unitCords.indexOf(c) < 0) unitCords.push(c); }); });
     unitCords.sort(function (a, b) { return b - a; });
-    var cordWords = unitCords.length ? unitCords.join(' and ') + ' in' : byrneCord(st) + ' in';
     var longCord = unitCords.length ? unitCords[0] : byrneCord(st);
     if (st.cabling === 'byrne' && longCord > RULES.BYRNE_CORD_CAP)   // the owner's set lengths are kept; flagged against Byrne's
       msg('CHECK', 'Desk unit cords here are ' + longCord + ' in' + (jumpedRow && longCord === RULES.BYRNE_CORD_POD && byrneOwnCord(st) < longCord ? ' on the row with the connectors' : '') + '; Byrne\'s power module cord is ' + RULES.BYRNE_CORD_CAP + ' in, the most allowed. Lengths are not changed: review with the owner.', ['modules']);
     if (jumpedRow)
       msg('NOTE', 'Facing row: each unit\'s own ' + byrneOwnCord(st) + ' in cord plugs into a ' + RULES.BYRNE_JUMP + ' in jumper, which plugs into the connector across the seam.', ['modules']);
-    if (st.cabling === 'byrne' && st.power === 'clamp')
-      msg('CHECK', 'Flip-top tables: a clamp-on unit on the back edge swings down into the base when the top flips. Use built-in units, set into the top behind the uprights, ' + frac(byrneUnitInset(st)) + ' in from the back edge; check their clearance on a flip.', ['modules']);
-    if (st.cabling === 'byrne')
-      msg('VENDOR', 'Needs vendor approval: Byrne-style cabling uses Byrne-length kit cords: a ' + RULES.BYRNE_CAP + ' in extension cord per link' + (W === 72 ? ' plus a ' + RULES.BYRNE_JUMP + ' in jumper' : '') +
-        ' and ' + cordWords + ' desk unit cords' + (jumpedRow ? ' (' + RULES.BYRNE_JUMP + ' in jumpers on the facing row)' : '') + '. Each new length needs the vendor\'s approval and UL listing.', ['links', 'modules']);
+    // (owner, 2026-12-06) no flip-top CHECK for clamp-on units (flip checks are no longer done: tables are unplugged before a
+    // flip) and no vendor-approval line for the Byrne-length kit cords (the owner is working with the vendor; the app keeps
+    // only the cord lengths themselves in the parts list and the hint).
     var tooBig = runs.some(function (r) { return runFails(r); }) && (multi || ctx.podSplit);
     if (tooBig) msg('STOP', 'Too big for one layout. Split it into two.', ['runs']);
 
@@ -2458,6 +2530,10 @@ var INTERLINK_ENGINE = (function () {
     if (splitReason === 'length' && ctx.podSplit) msg('NOTE', 'One run along a row would be longer than 15.2 m, so ' + listAnd(splitRows.map(function (rw) { return 'Row ' + rw; })) +
       (splitRows.length > 1 ? ' are each' : ' is') + ' fed from both ends.', ['runs']);
     else if (splitReason === 'length') msg('NOTE', 'The power run would be longer than 15.2 m, so this layout is split into two runs.', ['runs']);
+    if (autoMiddle) msg('NOTE', 'One run from a floor box at the end would ' + (autoMiddle === 'length' ? 'be longer than 15.2 m'
+      : autoMiddle === 'both' ? 'be longer than 15.2 m and have more than ' + RULES.MAX_MODULES_RUN + ' desk units'
+      : 'have more than ' + RULES.MAX_MODULES_RUN + ' desk units') +
+      ', so the floor box moves to the middle and ' + (ctx.podSplit ? 'each row' : 'the layout') + ' splits there into two runs, one each way.', ['runs']);
     runs.forEach(function (r) { r.outlet.label = floor ? 'FLOOR BOX' : multi ? 'OUTLET ' + r.id : 'OUTLET'; r.outlet.id = 'outlet' + r.id; });
 
     // information and notes
@@ -2465,9 +2541,17 @@ var INTERLINK_ENGINE = (function () {
       r.barText = 'Run ' + r.id + ': ' + meters(r.measure) + ' m of 15.2 m allowed (' + LM.short + '), ' + ftIn(r.measure) + ' of ' + ftIn(RULES.MAX_LEN);
       var N = r.moduleCount;
       if (N > 0) {
-        var each = Math.floor(RULES.MAX_W / N / 5) * 5;
-        msg('NOTE', 'All outlets on Run ' + r.id + ' share one ' + (floor ? 'starter' : 'wall outlet') + ': 1875 W (15 A) in total. With ' + N + ' desk' + (N === 1 ? '' : 's') + ' that is about ' + each +
-          ' W each: fine for laptops, monitors and phone chargers. No heaters, kettles, coffee makers or printers.', ['run' + r.id], r.id);
+        // Shared power (owner, 2026-12-06): the run's 15 A at 120 V (1800 W; the units are rated 15 A, 125 V, 1875 W) shared
+        // evenly, per desk and per person (2 people per table). A theoretical even share, not a measured load.
+        var tw = Math.min(RULES.MAX_W, RULES.MAX_A * RULES.VOLTS), ppl = N * RULES.SEATS_PER_DESK;
+        r.share = { volts: RULES.VOLTS, amps: RULES.MAX_A, watts: tw, desks: N, people: ppl,
+          deskW: Math.floor(tw / N), deskA: Math.round(RULES.MAX_A / N * 100) / 100,
+          personW: Math.floor(tw / ppl), personA: Math.round(RULES.MAX_A / ppl * 100) / 100 };
+        r.share.text = 'Run ' + r.id + ': ' + RULES.MAX_A + ' A at ' + RULES.VOLTS + ' V (' + tw + ' W) shared by ' + N + ' desk' + (N === 1 ? '' : 's') + ': about ' + r.share.deskW + ' W (' +
+          r.share.deskA.toFixed(2) + ' A) per desk, ' + r.share.personW + ' W (' + r.share.personA.toFixed(2) + ' A) per person';
+        msg('NOTE', 'All outlets on Run ' + r.id + ' share one ' + (floor ? 'starter' : 'wall outlet') + ': ' + RULES.MAX_A + ' A at ' + RULES.VOLTS + ' V, ' + tw +
+          ' W in total (the units are rated 1875 W, 15 A, at 125 V). With ' + N + ' desk' + (N === 1 ? '' : 's') + ' (' + ppl + ' people) that is about ' + r.share.deskW +
+          ' W (' + r.share.deskA.toFixed(2) + ' A) per desk, ' + r.share.personW + ' W (' + r.share.personA.toFixed(2) + ' A) per person: fine for laptops, monitors and phone chargers. No heaters, kettles, coffee makers or printers.', ['run' + r.id], r.id);
       }
     });
     msg('NOTE', LM.note, ['runs']);
@@ -2476,7 +2560,9 @@ var INTERLINK_ENGINE = (function () {
       msg('NOTE', 'Facing tables and corner joints sit 1 in apart to fit the power modules. Use a 1 in spacer block when setting the tables.', ['gaps']);
     var firstTables = runs.map(function (r) { return tById[r.starter.table].label; });
     var boxLabels = boxTables.map(function (id) { return tById[id].label; });
-    if (floor) msg('NOTE', 'Keep every cord off the floor. ' + (multi
+    if (floor && st.cabling === 'byrne') msg('NOTE', 'Keep every cord off the floor and out of the leg room: ' + (multi ? 'each starter cord runs' : 'the starter cord runs') +
+      ' under the top along the cable line to the table end, then drops outside the table leg to the floor box.', ['cords']);
+    else if (floor) msg('NOTE', 'Keep every cord off the floor. ' + (multi
       ? 'Each starter cord goes straight up from the floor box to the underside of ' + (boxLabels.length > 1 ? 'tables ' : 'table ') + listAnd(boxLabels) + '.'
       : 'The starter cord goes straight up from the floor box to the underside of table ' + firstTables[0] + '.'), ['cords']);
     else msg('NOTE', 'Keep every cord off the floor. ' + (multi
@@ -2546,7 +2632,7 @@ var INTERLINK_ENGINE = (function () {
       return { id: r.id, label: r.label, starter: r.starter, connectors: r.connectors.map(function (c) { var o = {}; Object.keys(c).forEach(function (k) { if (k !== 'slotKey') o[k] = c[k]; }); return o; }),
         links: r.links, modules: r.modules, Lroute: r3(r.Lroute), Ltrunk: r3(r.Ltrunk), measure: r3(r.measure), pct: r.pct,
         lengthRule: st.lengthRule, supplyNeed: r3(r.supplyNeed), extCount: r.extCount, moduleCount: r.moduleCount,
-        outlet: r.outlet, path: r.path, barText: r.barText, clips: r.clips,
+        outlet: r.outlet, path: r.path, barText: r.barText, share: r.share || null, clips: r.clips,
         tables: r.seq.reduce(function (a, e) { return a.concat(e.slot.tables.map(function (t) { return t.id; })); }, []),
         overLimit: r.measure > RULES.MAX_LEN + 1e-9, nearLimit: r.measure >= CHECK_LEN - 1e-9 };
     });
@@ -2623,12 +2709,13 @@ var INTERLINK_ENGINE = (function () {
     };
     var reasonMax = function (m) { return m === 14 && W === 84 ? '14 is the most for 84 in tables in one layout.' : m + ' is the most tables in one layout.'; };
     // Hint for a row of more than 8 tables: how the power reaches it depends on where it comes from. A wall row is fed from both
-    // ends; a floor box in the middle makes two runs, one each way; a floor box at an end feeds one run of 8 tables at most.
+    // ends; a floor box in the middle makes two runs, one each way; a floor box at an end that would feed more than 8 tables
+    // moves to the middle (autoMiddle in plan()).
     var rowNote = function () {
       if (st.n <= RULES.MAX_MODULES_RUN) return '';
       if (st.feed !== 'floor') return 'More than 8 tables: the row is fed from both ends.';
       return st.core === 'middle' ? 'More than 8 tables: two runs start at the floor box, one each way.'
-        : 'More than 8 tables: a floor box at one end feeds one run of 8 tables at most. Put the box in the middle.';
+        : 'More than 8 tables: one run takes 8 tables at most, so the floor box moves to the middle and two runs start there, one each way.';
     };
     if (st.type === 'row') o.count = { min: 1, max: maxT, step: 1, value: st.n, caption: st.n === 1 ? 'table' : 'tables', reason: st.n >= maxT ? reasonMax(maxT) : '', note: rowNote() };
     else if (st.type === 'pod' && st.podRun === 'wrap') o.count = { min: 2, max: 8, step: 2, value: st.n, caption: 'tables (2 rows of ' + (st.n / 2) + ')',
@@ -2676,6 +2763,9 @@ var INTERLINK_ENGINE = (function () {
     }
     function starterLine(r, t) {
       var c0 = r.connectors[0];
+      if (floor && byrne) return 'Starter' + (res.runs.length > 1 ? ' for Run ' + r.id : '') + ': on table ' + t.label + ', on the cable line ' + inMm(r.starter.fromEnd) +
+        ' from the end of its table, ' + inMm(lineE(st)) + ' from the back edge, tail straight into ' + (r.connectors[0].role === 'core' ? 'pass-through ' + r.connectors[0].label : 'the connector') +
+        '. Its cord runs under the top to the table end and drops outside the table leg to the floor box.';
       if (floor) return 'Starter' + (res.runs.length > 1 ? ' for Run ' + r.id : '') + ': on table ' + t.label + ', beside ' + (c0.role === 'core' ? 'pass-through ' + c0.label : 'the connector') +
         ', tail plugged into it, about ' + inMm(RULES.STARTER_OFF) + ' from its center. Its cord goes straight down to the floor box.';
       if (byrne) return 'Starter: on table ' + t.label + ', on the cable line ' + inMm(r.starter.fromEnd) + ' from the outlet end, ' + inMm(lineE(st)) + ' from the back edge, tail plugged into the connector' +
@@ -2764,7 +2854,8 @@ var INTERLINK_ENGINE = (function () {
       var t1 = tById[r.starter.table];
       return { run: r.id, outlet: r.outlet.label, firstTable: t1.label,
         starter: starterLine(r, t1),
-        wallCord: floor ? 'Starter cord: from the floor box straight up to the underside of table ' + t1.label + '. It needs ' + inMm(r.supplyNeed) + ' of the ' + inMm(RULES.CORD18) + ' usable.'
+        wallCord: floor && st.cabling === 'byrne' ? 'Starter cord: from the floor box at the table end, outside the table leg, straight up to the underside of table ' + t1.label + ', then along the cable line to the starting power, never down through the leg room. It needs ' + inMm(r.supplyNeed) + ' of the ' + inMm(RULES.CORD18) + ' usable.'
+          : floor ? 'Starter cord: from the floor box straight up to the underside of table ' + t1.label + '. It needs ' + inMm(r.supplyNeed) + ' of the ' + inMm(RULES.CORD18) + ' usable.'
           : 'Wall cord: from ' + r.outlet.label + ' straight up to the underside at the end of table ' + t1.label + ', then along the cable line. It needs ' + inMm(r.supplyNeed) + ' of the ' + inMm(RULES.CORD18) + ' usable.',
         length: r.barText };
     });
@@ -2795,7 +2886,7 @@ var INTERLINK_ENGINE = (function () {
       steps[4] = multi ? 'Starting at ' + tlu + ', plug in the cables of each run in order, connector to connector, one run each way. The runs are never joined. Snap every anti-drop hook. Loop and strap the extra cable.'
         : 'Starting at table ' + f1[0] + ', plug in E1, E2 ... connector to connector. Snap every anti-drop hook. Loop and strap the extra cable.';
       steps[6] = (multi ? 'Mount each starter under ' + tlu + ' (' + res.runs.map(function (r) { return 'Run ' + r.id + ' on ' + (r.connectors[0].role === 'core' ? r.connectors[0].label : 'the table connector'); }).join(', ') + ') and plug its tail into that connector.'
-        : 'Mount the starter on table ' + f1[0] + ' and plug its tail into table ' + f1[0] + "'s connector.") + ' Run each cord straight up from the floor box to the underside and strap it there.';
+        : 'Mount the starter on table ' + f1[0] + ' and plug its tail into table ' + f1[0] + "'s connector.") + (byrne ? ' Run each cord up from the floor box at the table end, outside the table leg, and along the cable line under the top to its starter; never down through the leg room.' : ' Run each cord straight up from the floor box to the underside and strap it there.');
       steps[7] = 'Plug into the floor box last. Test every outlet with a plug-in tester. Check that nothing touches the floor.';
     } else if (multi) {
       steps[1] = 'Find tables ' + listAnd(f1) + ', one at each outlet (' + f1.map(function (t, i) { return t + ' starts Run ' + (i + 1); }).join(', ') + '). Number the tables underneath with tape and mark each start-end triangle.';
@@ -3205,7 +3296,7 @@ if (typeof globalThis !== 'undefined') globalThis.INTERLINK_ENGINE = INTERLINK_E
 </script>
 <script>
 "use strict";
-const BUILD_VERSION = '2026-12-06.2';
+const BUILD_VERSION = '2026-12-06.4';
 (function () {
 const ENG = window.INTERLINK_ENGINE;
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
@@ -3471,7 +3562,7 @@ function paintControls() {
   const fromEnd = st.type === 'L' ? 'the Leg A end' : st.type === 'U' ? 'the Leg 1 end' : 'the left end';
   $('#outHint').textContent = floor
     ? (mid ? 'Counted from ' + fromEnd + '. Two runs start at the box, one each way.'
-      : 'The starter cord comes straight up from the floor box under the end table.') + (P.outlets.circuitsLine ? ' ' + P.outlets.circuitsLine : '')
+      : 'The starter cord comes up from the floor box at the table end, outside the table leg, and runs under the top to the starter.') + (P.outlets.circuitsLine ? ' ' + P.outlets.circuitsLine : '')
     : altP ? ''
     : (P.runs.length === 2 ? 'This layout needs an outlet at both free ends.' : P.runs.length > 2 ? 'This layout needs ' + P.outlets.count + ' wall outlets: ' + P.outlets.where + '.' : '');
   // more settings
@@ -3779,6 +3870,9 @@ function planMarkup(u) {
   // overall dimension (below): fixed too
   const b = P.bounds, dy = b.h + 16 + ((st.type === 'L' || st.type === 'U') ? fsS * 2.6 : 0), dimT = overallText(P);
   pl.add(b.w / 2, dy, b.w, 6); pl.add(b.w / 2, dy + fsS * .85, capW(dimT, fsS) * .85, fsS * 1.2);
+  // shared power per run (owner, 2026-12-06): under the overall size, one line per run
+  const shareT = P.runs.filter(r => r.share).map(r => r.share.text), fsW = fsS * .8;
+  shareT.forEach((t, i) => pl.add(b.w / 2, dy + fsS * 1.2 + fsW * 1.35 * (i + 1) - fsW * .35, capW(t, fsW) * .85, fsW * 1.2));
   const wallLab = [];   // no walls are drawn: only the power point symbol (wall outlet or floor box)
   // chairs
   P.tables.forEach(t => {
@@ -3914,6 +4008,7 @@ function planMarkup(u) {
   o.push(sMk.join(''), lab.join(''));
   o.push('<g stroke="#4a4d4f" stroke-width="1.5"><line x1="0" y1="' + dy + '" x2="' + b.w + '" y2="' + dy + '"' + ns + '/><line x1="0" y1="' + (dy - 3) + '" x2="0" y2="' + (dy + 3) + '"' + ns + '/><line x1="' + b.w + '" y1="' + (dy - 3) + '" x2="' + b.w + '" y2="' + (dy + 3) + '"' + ns + '/></g>');
   o.push('<text x="' + n2(b.w / 2) + '" y="' + n2(dy + fsS * 1.2) + '" font-size="' + n2(fsS) + '" text-anchor="middle" fill="#1d1f20" font-weight="600">' + dimT + '</text>');
+  shareT.forEach((t, i) => o.push('<text class="share" x="' + n2(b.w / 2) + '" y="' + n2(dy + fsS * 1.2 + fsW * 1.35 * (i + 1)) + '" font-size="' + n2(fsW) + '" text-anchor="middle" fill="#2c455d" font-weight="600">' + esc(t) + '</text>'));
   return o.join('');
 }
 /* U too narrow to draw (engine uOpening.shift > 0): Leg 3 is drawn pulled out; the base that is missing is marked in red (spec 4.10). */
@@ -4881,6 +4976,12 @@ function installPlan(upt, range) {
   o.push('<line x1="0" y1="' + n2(b.h + 1.5 * upt) + '" x2="0" y2="' + n2(dy + 3 * upt) + '" stroke="#000" stroke-width="' + n2(.5 * k) + '"/><line x1="' + b.w + '" y1="' + n2(b.h + 1.5 * upt) + '" x2="' + b.w + '" y2="' + n2(dy + 3 * upt) + '" stroke="#000" stroke-width="' + n2(.5 * k) + '"/>');
   o.push('<text x="' + n2(b.w / 2) + '" y="' + n2(dy + fsS * 1.25) + '" font-size="' + n2(fsS) + '" font-weight="800" text-anchor="middle">' + dimT + '</text>');
   add(b.w / 2 - tw(dimT, fsS, 1) / 2, dy - 2 * upt, b.w / 2 + tw(dimT, fsS, 1) / 2, dy + fsS * 1.55);
+  // shared power per run (owner, 2026-12-06), under the overall size
+  R.runs.filter(r => r.share).forEach((r, i) => {
+    const sy = dy + fsS * 1.25 + fsS * 1.3 * (i + 1), sw = tw(r.share.text, fsS, 0);
+    o.push('<text x="' + n2(b.w / 2) + '" y="' + n2(sy) + '" font-size="' + n2(fsS) + '" text-anchor="middle">' + esc(r.share.text) + '</text>');
+    add(b.w / 2 - sw / 2, sy - fsS, b.w / 2 + sw / 2, sy + fsS * .3);
+  });
   if (dSide) {
     xb = ext();
     const L = dSide === 'W', dx = L ? xb[0] - 7 * upt : xb[2] + 7 * upt, e0 = L ? -1.5 * upt : b.w + 1.5 * upt, e1 = L ? dx - 3 * upt : dx + 3 * upt, depT = frac(b.h) + ' in (' + mm(b.h) + ' mm)';
@@ -5997,7 +6098,24 @@ function build(plan) {
       if (o && o.kind === 'floor') {
         const [ox, oz] = P(o.x, o.y);
         const up = V(ox, FBOX.h + 4, oz), mid = V(ox, PORT_Z - 40, oz);
-        const sp = dedupe([wallOut, wallLead, wallLead.clone().lerp(mid, 0.5).add(V(0, -30, 0)), mid, up]);
+        let sp;
+        if (s.cord && s.cord.outside && cordPts.length >= 3) {
+          // Byrne-style: the engine's route under the top (box, end face, [lane beside the starter], starter): from the starter's cord
+          // exit along the cable line (or the lane across the slot) to the table end, then down outside the leg to the box; never
+          // down through the leg room (owner, 2026-12-06). A cord whose end face is past the starter's tail end goes round the
+          // starter 40 mm to the side.
+          const endFace = cordPts[1], lanePt = cordPts.length > 3 ? cordPts[2] : null;
+          const toward = (endFace[0] - sx) * axis[0] + (endFace[1] - sz) * axis[1];
+          const pv = [-axis[1], axis[0]], off = !lanePt && toward > 0 ? -40 : 0;
+          const onTop = [[wallBend.x, wallBend.z]];
+          if (lanePt) onTop.push(lanePt);
+          else if (off) onTop.push([wallBend.x + pv[0] * off, wallBend.z + pv[1] * off], [endFace[0] + pv[0] * off - axis[0] * 60, endFace[1] + pv[1] * off - axis[1] * 60]);
+          onTop.push(endFace);
+          const route = [wallOut, wallLead].concat(laid(onTop, PORT_Z, HOLD_Y)), last = route[route.length - 1];
+          // across under the top along the end face to above the box, then straight down (no slant across the seam)
+          const al = (ox - last.x) * axis[0] + (oz - last.z) * axis[1], fx = ox - axis[0] * al, fz = oz - axis[1] * al;
+          sp = dedupe(route.concat([V(last.x, Z_UNDER - 40, last.z), V(fx, Z_UNDER - 40, fz), V(ox, FBOX.h + 60, oz), up]));
+        } else sp = dedupe([wallOut, wallLead, wallLead.clone().lerp(mid, 0.5).add(V(0, -30, 0)), mid, up]);
         cable(sp, trunkMat, 'supply', run.id, (s.cord && s.cord.limit || 0) * IN - plen(sp));
         part('floorbox', run.id, ox, FBOX.h / 2, oz, [FBOX.w, FBOX.h, FBOX.w], null);
         const key = Math.round(ox) + ',' + Math.round(oz);
