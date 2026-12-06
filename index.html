@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BUILD_VERSION 2026-12-05.12 -->
+<!-- BUILD_VERSION 2026-12-06.2 -->
 <!-- INTERLINK Power Configurator, Conklin Office Furniture.
      Source file: app_build/src/index.src.html. Build with tools/build_app.py, which inlines the
      layout engine (app_build/engine.js), the Barlow fonts and the part pictures into app_build/index.html.
@@ -47,6 +47,8 @@
      2026-12-05.11 Plan, 3D sketch and installer drawings draw every plug-joint ring after the desk units: on a one-trunk pod with clamp-on units, the unit drawn at the seam hid the facing-row joint ring (found checking the what's-new email). No length changed.
      2026-12-05.12 Every layout is Byrne-style (owner: runs always follow Byrne; the kit cords lie flat, so no coils anywhere): rows, pods of any size, L and U shapes, 48, 60 and 72 in tables, wall outlet or floor box, and saved jobs too. The Stock cables and Slack loop choices are gone. Desk units sit at the center of every table (owner: center only): Left and Right are greyed out with the reason, and a saved side spot moves to the center. Byrne comparison mode shows on pods only (up to 8). Clamp-on units on 30 in deep tops STOP: the 14 in cord needs about 15-1/2 in (length not changed, flagged). No length changed.
                    Review fixes for Byrne-style everywhere: corner links are measured from the real connectors and get a corner connector K when they pass the kit cord's reach; the starter sits a straight tail before connector 1 on any table (48 in: 9.4 in from the end; a floor box in the middle: two starters side by side; no room: STOP); face-to-face legs of an L or U are cabled like the one-trunk pod (16 in cords on the connector row, own cord plus 12 in jumper across the seam); pods over 8 use the units' own cords; corner and extra connectors are given on the Byrne cable line on the installer page; the floor-box starter step and measures no longer say 'wall end'; Byrne comparison mode needs a wall outlet; an opened stock job says its cabling changed. Second review: with a floor box every starter has a straight tail and never sits on another run's starter, connector or joint (side by side when needed); the no-room STOP says to move the floor box; the cabling hint and vendor note name every desk unit cord length; a job kept in the browser that reopens changed says so and counts as unsaved. No length changed.
+     2026-12-06.1  Clamp-on desk unit cords are 16 in (owner: "Set them to 16"); they were 14 in and fell short on 30 in deep tops (need about 15-1/2 in). The facing row of a one-trunk pod or face-to-face leg: the unit's own 16 in cord plus a 12 in jumper. Built-in units keep 12 in (need 9.2 in at most). Still flagged against Byrne's 12 in cord; vendor approval and UL listing needed.
+     2026-12-06.2  The 3D view opens faster (owner: it took about a minute to swap to the 3D model). The frame's and modesty's edge lines, which took about 2 s to work out on every visit (more on a slower computer), are worked out once by tools/make_edges.mjs and loaded (models/*.edges.bin; checked for size and values, worked out live when missing); three.js and the models load in the background once the page is idle or the pointer reaches the 3D button (not when the browser asks to save data). Review fixes: WebGL support is checked once (each check made a graphics context, which could push out the live view's); the idle warm-up runs once, only on a fast connection with a mouse or trackpad (the 3D button still warms up on any device); each edge file records its mesh's vertex and face counts, the page falls back on a mismatch and the build fails; the clamp-on pod's Byrne cap CHECK no longer names one row.
 -->
 <html lang="en">
 <head>
@@ -1181,7 +1183,7 @@ svg .hl{animation:pulse 1s ease-in-out 4}
       <li id="src-B1"><b>B1</b><span><a target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20kits%20cut%20sheet%20%28rev%20V0726%29.pdf#page=1">Byrne Interlink iQ Kits, Training Tables cut sheet</a>. Rev V0726. <span class="pub">Published at www.byrne.com/mwdownloads/download/link/id/1269</span></span></li>
       <li id="src-B2"><b>B2</b><span><a target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20installation%20IS06577%20%28Dec%202020%29.pdf#page=1">Byrne installation instructions IS06577, Interlink iQ kit</a>. Dec 18, 2020. <span class="pub">Published at www.byrne.com/mwdownloads/download/link/id/638</span></span></li>
     </ol>
-    <p class="foot">Sources checked 2026-11-27. Build 2026-12-05.12.</p>
+    <p class="foot">Sources checked 2026-11-27. Build 2026-12-06.2.</p>
   </div>
 </div>
 
@@ -1248,7 +1250,7 @@ var INTERLINK_ENGINE = (function () {
     CLAMP_BODY_W: 157 / 25.4, CLAMP_BODY_D: 87 / 25.4, CUT_W: 140 / 25.4, CUT_D: 43 / 25.4,
     WIDTHS: [48, 60, 72, 84], OFFERED_W_MAX: 72, DEPTHS: [24, 30], SPACINGS: [0, 1, 2, 6, 12],
     // Byrne-style cabling (state.cabling 'byrne', RULES_TABLE BYRNE): the Byrne iQ comparison layouts (2026-12-02)
-    BYRNE_FRONT: -3.58, BYRNE_UNIT_FRONT: -8.5, FRAME_END_MM: 710, FRAME_MM: 1420, BYRNE_DX: 3, BYRNE_CORD: 14, BYRNE_CORD_BUILTIN: 12, BYRNE_CORD_POD: 16, PLUG_LEN: 48 / 25.4, BYRNE_START_60: 15.4, BYRNE_START_72: 6, BYRNE_ONE: 7.5, BYRNE_TWO: 13,
+    BYRNE_FRONT: -3.58, BYRNE_UNIT_FRONT: -8.5, FRAME_END_MM: 710, FRAME_MM: 1420, BYRNE_DX: 3, BYRNE_CORD: 16, BYRNE_CORD_BUILTIN: 12, BYRNE_CORD_POD: 16, PLUG_LEN: 48 / 25.4, BYRNE_START_60: 15.4, BYRNE_START_72: 6, BYRNE_ONE: 7.5, BYRNE_TWO: 13,
     BYRNE_JUMP: 12, BYRNE_CAP: 60, BYRNE_CORD_CAP: 12, BYRNE_TURN_IN: 10, BYRNE_TAIL: 11.6, BYRNE_TAIL_EXT: 27, BYRNE_START_MIN: 4, START_CLEAR: 6.5, START_SIDE: 2.2, EXT_PLUGS: 136.6 / 25.4
   });
   var PMAX = RULES.R - RULES.SMIN;              // 74.56
@@ -1293,7 +1295,7 @@ var INTERLINK_ENGINE = (function () {
     ['K_BACK', '6 in (152 mm)', '', 'Corner connector, back from the cable crossing point.'],
     ['LENGTH_RULE', 'Along the installed path (default) or every extension at full length', 'V', 'How 15.2 m is measured. INTERLINK System spec sheet, page 1: "Maximum Overall System Length = 15.2m. Length measured from the face of the NEMA plug to the outside surface of the last unit." Full length: TRUNK_START + CONN_LEN + each link (extensions x EXT_LEN + CONN_LEN). Installed path: wall cord route + cable route to the farthest unit + its cord + BODY_CLAMP or BODY_BUILTIN (by unit type).', [['S1', 1]]],
     ['CHAIN_EXT', 'off', 'J', 'Two extension cables joined per 84 in gap instead of a pass-through.'],
-    ['BYRNE', 'Byrne-style cabling (every layout; desk units at the center)', 'A J', 'Laid out like the Byrne Interlink iQ kits (comparison of 2026-12-02). Cable line: in the slot between the modesty panel and the cross beam, 3.58 in (91 mm) behind the frame column axis (about 7-5/8 in from the back edge on 24 in tops), with the modesty hung below the beam on its link arms. Tables are unplugged and the cables retracted before a top flips, so the run is not flip-checked. A built-in unit sits outside the modesty, toward the back edge: its center 8-1/2 in (216 mm) behind the column axis, 2-3/4 in from the back edge on 24 in tops. Each connector sits beside its desk unit, 3 in (76 mm) toward the power-in end, so the unit cord\'s plug lines up with the cord coming down from the unit. Every layout is cabled this way (rows, pods, L and U shapes, every table width and power feed), so there are no slack coils. Desk units sit at the center of each table: a left or right spot would put connector 1 behind the starting power and stretch the facing-row cords of a pod past their set lengths. Every link uses the kit\'s fixed parts, the same in every layout, as Byrne\'s two kits: one 60 in (1524 mm) cord per link on 60 in tables; the same cord plus a 12 in (305 mm) jumper on 72 in tables; never cut to fit. A cord spans its length plus 7-1/2 in (191 mm) connector center to connector center (plus 13 in, 330 mm, with the jumper). The rest is spare, laid flat in a loose S curve in the clip line under the top, never coiled (bundling is prohibited, Interlink System Instruction item 6). A link the cord does not span is a STOP with the shortfall. The wrapped pod\'s turn crosses the seam inside the tables, 10 in (254 mm) from the table end, as the Byrne vs INTERLINK side by side (2026-12-03 v2) draws it. Caps (Byrne): no cable longer than 60 in (1524 mm) plus a 12 in jumper, no desk unit cord longer than 12 in. A longer need is flagged; lengths change only after review with the owner. Desk unit cord: 14 in (356 mm) on a clamp-on unit, 12 in (305 mm) on a built-in unit, 16 in (406 mm) on every unit of a one-trunk pod; any spare laid in a loose curve, never coiled. Starter on the cable line: 15.4 in (391 mm) from the table end on 60 in tables (inboard of the flip bracket, tail straight into connector 1); 6 in (152 mm) on 72 in tables (outboard of it, tail plus a 12 in extension). A pod runs as one trunk under one row (both rows\' units on its connectors), or as a run of tables wrapped round the pod (Byrne comparison mode). A clamp-on unit on the back edge is behind the flip pivot: its body and cord can reach the base when the top flips. The 60 in kit cord, the 12 in jumper and the 14 in cord are new vendor lengths: vendor approval and UL listing needed.']
+    ['BYRNE', 'Byrne-style cabling (every layout; desk units at the center)', 'A J', 'Laid out like the Byrne Interlink iQ kits (comparison of 2026-12-02). Cable line: in the slot between the modesty panel and the cross beam, 3.58 in (91 mm) behind the frame column axis (about 7-5/8 in from the back edge on 24 in tops), with the modesty hung below the beam on its link arms. Tables are unplugged and the cables retracted before a top flips, so the run is not flip-checked. A built-in unit sits outside the modesty, toward the back edge: its center 8-1/2 in (216 mm) behind the column axis, 2-3/4 in from the back edge on 24 in tops. Each connector sits beside its desk unit, 3 in (76 mm) toward the power-in end, so the unit cord\'s plug lines up with the cord coming down from the unit. Every layout is cabled this way (rows, pods, L and U shapes, every table width and power feed), so there are no slack coils. Desk units sit at the center of each table: a left or right spot would put connector 1 behind the starting power and stretch the facing-row cords of a pod past their set lengths. Every link uses the kit\'s fixed parts, the same in every layout, as Byrne\'s two kits: one 60 in (1524 mm) cord per link on 60 in tables; the same cord plus a 12 in (305 mm) jumper on 72 in tables; never cut to fit. A cord spans its length plus 7-1/2 in (191 mm) connector center to connector center (plus 13 in, 330 mm, with the jumper). The rest is spare, laid flat in a loose S curve in the clip line under the top, never coiled (bundling is prohibited, Interlink System Instruction item 6). A link the cord does not span is a STOP with the shortfall. The wrapped pod\'s turn crosses the seam inside the tables, 10 in (254 mm) from the table end, as the Byrne vs INTERLINK side by side (2026-12-03 v2) draws it. Caps (Byrne): no cable longer than 60 in (1524 mm) plus a 12 in jumper, no desk unit cord longer than 12 in. A longer need is flagged; lengths change only after review with the owner. Desk unit cord: 16 in (406 mm) on a clamp-on unit, 12 in (305 mm) on a built-in unit, 16 in (406 mm) on every unit of a one-trunk pod; any spare laid in a loose curve, never coiled. Starter on the cable line: 15.4 in (391 mm) from the table end on 60 in tables (inboard of the flip bracket, tail straight into connector 1); 6 in (152 mm) on 72 in tables (outboard of it, tail plus a 12 in extension). A pod runs as one trunk under one row (both rows\' units on its connectors), or as a run of tables wrapped round the pod (Byrne comparison mode). A clamp-on unit on the back edge is behind the flip pivot: its body and cord can reach the base when the top flips. The 60 in kit cord, the 12 in jumper and the 16 in cord are new vendor lengths: vendor approval and UL listing needed.']
   ];
 
   var PARTS = Object.freeze({
@@ -1612,7 +1614,7 @@ var INTERLINK_ENGINE = (function () {
   function byrneE(D) { return D / 2 - RULES.TOP_SHIFT + RULES.BYRNE_FRONT; }
   function lineE(st) { return st.cabling === 'byrne' ? byrneE(st.D) : cableE(st.D); }
   // Byrne-style desk unit cord: 16 in on every unit of a one-trunk pod (the facing row reaches across the seam), otherwise
-  // 14 in clamp-on, 12 in built-in
+  // 16 in clamp-on (owner, 2026-12-06: "Set them to 16"; 30 in tops need about 15-1/2 in), 12 in built-in
   // the one-trunk pod: a pod of up to 8 under one row (a bigger pod is cabled as two rows, each unit on its own row's run)
   function oneTrunkPod(st) { return st.type === 'pod' && st.podRun !== 'wrap' && st.n <= RULES.MAX_MODULES_RUN; }
   // a face-to-face leg of an L or U is cabled like the one-trunk pod: the trunk under one row, the facing row across the seam
@@ -2414,7 +2416,7 @@ var INTERLINK_ENGINE = (function () {
     var cordWords = unitCords.length ? unitCords.join(' and ') + ' in' : byrneCord(st) + ' in';
     var longCord = unitCords.length ? unitCords[0] : byrneCord(st);
     if (st.cabling === 'byrne' && longCord > RULES.BYRNE_CORD_CAP)   // the owner's set lengths are kept; flagged against Byrne's
-      msg('CHECK', 'Desk unit cords here are ' + longCord + ' in' + (jumpedRow && longCord === RULES.BYRNE_CORD_POD ? ' on the row with the connectors' : '') + '; Byrne\'s power module cord is ' + RULES.BYRNE_CORD_CAP + ' in, the most allowed. Lengths are not changed: review with the owner.', ['modules']);
+      msg('CHECK', 'Desk unit cords here are ' + longCord + ' in' + (jumpedRow && longCord === RULES.BYRNE_CORD_POD && byrneOwnCord(st) < longCord ? ' on the row with the connectors' : '') + '; Byrne\'s power module cord is ' + RULES.BYRNE_CORD_CAP + ' in, the most allowed. Lengths are not changed: review with the owner.', ['modules']);
     if (jumpedRow)
       msg('NOTE', 'Facing row: each unit\'s own ' + byrneOwnCord(st) + ' in cord plugs into a ' + RULES.BYRNE_JUMP + ' in jumper, which plugs into the connector across the seam.', ['modules']);
     if (st.cabling === 'byrne' && st.power === 'clamp')
@@ -3203,7 +3205,7 @@ if (typeof globalThis !== 'undefined') globalThis.INTERLINK_ENGINE = INTERLINK_E
 </script>
 <script>
 "use strict";
-const BUILD_VERSION = '2026-12-05.12';
+const BUILD_VERSION = '2026-12-06.2';
 (function () {
 const ENG = window.INTERLINK_ENGINE;
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
@@ -4100,7 +4102,7 @@ $('#zFit').onclick = () => { if (r3live()) R3api().fit(); else draw(); };
    module or the files are missing, the SVG 3D drawing stays, with a one-line notice. Floor plans stay plan-only. */
 const R3 = { status: 'idle', reason: '', key: '', cam: 'iso' };   // status: idle, loading, inited, ready, failed
 const R3TEXT = {
-  loading: 'Loading the 3D model (about 6 MB the first time)…',
+  loading: 'Loading the 3D model…',
   webgl: 'This device cannot show the 3D model, so this is the simple 3D drawing.',
   other: 'The 3D model could not load, so this is the simple 3D drawing. Tap 3D again to retry.'
 };
@@ -4234,8 +4236,27 @@ function pdfWithJpeg(jpeg, w, h, page, caption) {
   parts.push(enc(xref));
   return new Blob(parts);
 }
-window.addEventListener('interlink3d', () => { if (view === 'iso') want3d(); });
-window.addEventListener('load', () => { if (view === 'iso') want3d(); });
+window.addEventListener('interlink3d', () => { if (view === 'iso') want3d(); else warm3dSoon(); });
+/* Warm the 3D view in the background: three.js and the models (about 5 MB compressed) load and are built while the plan is on
+   screen, so choosing 3D opens it at once. Once only, and only while 3D has not started (R3.status 'idle'); never when the browser
+   asks to save data. When the pointer or keyboard reaches the 3D button it always warms up; at page idle only on a fast connection
+   with a mouse or trackpad, so a phone on mobile data does not download the models unless 3D is wanted. */
+let warmed = false;
+function warm3d() {
+  if (warmed || R3.status !== 'idle') return;
+  const api = R3api(); if (!api || !api.preload) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  if (!api.supported()) return;   // checked once in the module (it makes a WebGL context)
+  warmed = true; api.preload();
+}
+function warm3dSoon() {
+  const c = navigator.connection, slow = c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || ''));
+  const coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+  if (slow || coarse) return;   // these warm up on the 3D button only
+  if ('requestIdleCallback' in window) requestIdleCallback(warm3d, { timeout: 4000 }); else setTimeout(warm3d, 1500);
+}
+['pointerenter', 'focus'].forEach(ev => { const b = document.querySelector('[data-view="iso"]'); if (b) b.addEventListener(ev, warm3d); });
+window.addEventListener('load', () => { if (view === 'iso') want3d(); else warm3dSoon(); });
 function moveOutlet(e) {
   if (fpPick) return;
   const g = e.target.closest && e.target.closest('[data-move]'); if (g && !moved) { st.outlet = g.dataset.move; render(); return; }
@@ -5341,6 +5362,8 @@ const CLIP = { pad: 0.8, base: 3.0, w: 17, l: 35, bore: 6.0, strap: 2.0, band: 1
 const HOLD_Y = Z_UNDER - CLIP.pad - CLIP.base - CLIP.bore - CLIP.strap - (CLIP.bore - CABLE_R);
 const HOP_Y = 708;   // a cord that crosses the cross beam rides up here, between the beam (690.2 mm) and the top (725 mm)
 const FACE_FILE = 'clampon-face.json';   // clamp-on unit face parts (outlets, USB, TR mark)
+// the frame's and modesty's edge lines, worked out once by tools/make_edges.mjs (EDGES[i] belongs to MESHES[i])
+const EDGES = ['zf78-frame-1420.edges.bin', 'zf78-modesty-1222.edges.bin'];
 const MESHES = ['zf78-frame-1420.bin', 'zf78-modesty-1222.bin', 'part-conn.bin', 'part-plug-a.bin', 'part-plug-b.bin', 'part-tail.bin', 'part-start.bin', 'part-switch.bin', 'part-nema.bin', 'part-voya.bin'];
 /* the power parts from the vendor 3D models (tools/make_part_meshes.py), drawn with Byrne-style cabling. Their frames: */
 const PART_KEYS = ['conn', 'plugA', 'plugB', 'tail', 'start', 'switch', 'nema', 'voya'];
@@ -5359,9 +5382,32 @@ let cordLog = [];   // per desk power unit: the drawn cord length from its exit 
 let sceneLog = null;   // plain data of the last scene for inspect(): tables, cords and parts
 
 /* ---------- support check ---------- */
+// checked once: every test makes a WebGL context, and a browser drops the oldest (the live view's) past its limit
+let webgl2 = null;
 export function supported() {
-  try { const c = document.createElement('canvas'); return !!(window.WebGL2RenderingContext && c.getContext('webgl2')); }
-  catch (e) { return false; }
+  if (webgl2 !== null) return webgl2;
+  try {
+    const c = document.createElement('canvas'), gl = window.WebGL2RenderingContext && c.getContext('webgl2');
+    webgl2 = !!gl;
+    if (gl) { const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }   // hand the test context straight back
+  } catch (e) { webgl2 = false; }
+  return webgl2;
+}
+
+/* ---------- preload ----------
+   preload(opts): fetch three.js and the models and build the meshes in the background (no WebGL, nothing drawn), so the first 3D
+   view opens at once. Safe to call more than once; failures are left for init() to report. opts.base as in init(). */
+let preloading = null;
+export function preload(opts) {
+  if (preloading) return preloading;
+  if (!base) { base = (opts && opts.base) || new URL('./', document.baseURI).href; if (!/\/$/.test(base)) base += '/'; }
+  preloading = (async () => {
+    if (!T) T = await import(base + 'three/three.module.min.js');
+    if (!OrbitControls) ({ OrbitControls } = await import(base + 'three/OrbitControls.js'));
+    await loadMeshes();
+    return true;
+  })().catch(() => { preloading = null; return false; });
+  return preloading;
 }
 
 /* ---------- init ---------- */
@@ -5371,8 +5417,8 @@ export async function init(container, opts) {
   base = options.base || new URL('./', document.baseURI).href; if (!/\/$/.test(base)) base += '/';
   if (!supported()) return fail('webgl', 'WebGL 2 is not available in this browser.');
   try {
-    T = await import(base + 'three/three.module.min.js');
-    ({ OrbitControls } = await import(base + 'three/OrbitControls.js'));
+    if (!T) T = await import(base + 'three/three.module.min.js');
+    if (!OrbitControls) ({ OrbitControls } = await import(base + 'three/OrbitControls.js'));
   } catch (e) { return fail('three', String(e && e.message || e)); }
   if (disposed) return { ok: false, reason: 'error', detail: 'disposed' };
   try {
@@ -5445,7 +5491,22 @@ function makeMaterials() {
 /* ---------- meshes (lazy) ---------- */
 /* models/zf78-*.bin: uint32 vertex count, uint32 face count, float32 xyz per vertex, uint32 three indices per face.
    Drawn flat-shaded (non-indexed), as in the engineering app, so sheet-metal edges stay crisp. */
-async function loadBin(url, noEdges) {
+/* Precomputed edge lines (tools/make_edges.mjs): uint32 vertex count and face count of the mesh they were made from, uint32
+   segment count n, then n * 6 float32. Returns a line geometry, or null when the file is missing, not exactly that, or made from
+   another mesh (counts differ): then loadBin works the edges out itself, as before. */
+async function loadEdges(url, nv, nf) {
+  try {
+    const res = await fetch(url); if (!res.ok) return null;
+    const buf = await res.arrayBuffer(); if (buf.byteLength < 12) return null;
+    const [mv, mf, n] = new Uint32Array(buf, 0, 3);
+    if (mv !== nv || mf !== nf) return null;
+    if (n < 1 || n > 2000000 || buf.byteLength !== 12 + n * 24) return null;
+    const a = new Float32Array(buf, 12, n * 6);
+    for (let i = 0; i < a.length; i++) if (!Number.isFinite(a[i]) || Math.abs(a[i]) > 1e6) return null;
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(a, 3)); return g;
+  } catch (e) { return null; }
+}
+async function loadBin(url, noEdges, edgesUrl) {
   const res = await fetch(url); if (!res.ok) throw new Error('missing ' + url);
   const buf = await res.arrayBuffer(); if (buf.byteLength < 8) throw new Error('bad size ' + url);
   const hdr = new Uint32Array(buf, 0, 2); const nv = hdr[0], nf = hdr[1];
@@ -5455,7 +5516,8 @@ async function loadBin(url, noEdges) {
   const g = new T.BufferGeometry();
   g.setAttribute('position', new T.BufferAttribute(new Float32Array(buf, 8, nv * 3), 3));
   g.setIndex(new T.BufferAttribute(idx, 1));
-  const edges = noEdges ? null : new T.EdgesGeometry(g, 40);       // the captures' edge threshold for frame parts
+  // the captures' edge threshold for frame parts (40 degrees); the frame and modesty use the lines worked out once (EDGES)
+  const edges = noEdges ? null : (edgesUrl && await loadEdges(edgesUrl, nv, nf)) || new T.EdgesGeometry(g, 40);
   const flat = g.toNonIndexed(); flat.computeVertexNormals(); flat.computeBoundingSphere(); g.dispose();
   return { flat, edges, idx, pos: new Float32Array(buf, 8, nv * 3) };
 }
@@ -5473,7 +5535,7 @@ function splitCasters(r) {
 }
 function loadMeshes() {
   // MESHES: [0] frame, [1] modesty panel (it carries its own bottom bracket), [2..] the vendor power parts (optional)
-  if (!meshPromise) meshPromise = Promise.all(MESHES.map((n, i) => i < 2 ? loadBin(base + 'models/' + n) : loadBin(base + 'models/' + n, true).catch(() => null))).then(r => {
+  if (!meshPromise) meshPromise = Promise.all(MESHES.map((n, i) => i < 2 ? loadBin(base + 'models/' + n, false, base + 'models/' + EDGES[i]) : loadBin(base + 'models/' + n, true).catch(() => null))).then(r => {
     const [frameOnly, casters] = splitCasters(r[0]); r[0].flat.dispose();
     geoms = { frame: frameOnly, casters, panel: r[1].flat }; edgeGeoms = { frame: r[0].edges, panel: r[1].edges };
     r.forEach(x => { if (x) { delete x.idx; delete x.pos; } });
@@ -6345,7 +6407,7 @@ export function dispose() {
   renderer = null; scene = null; camera = null; host = null; lastFoot = ''; lastPlan = null; sceneBox = null;
   /* the loaded table meshes stay cached (geoms, meshPromise) so reopening the view does not download them again */
 }
-window.INTERLINK_3D = { init, update, setView, fit, zoom, snapshot, frameShot, capture, largest, view, VIEWS, cordLengths, inspect, exportScene, supported, dispose };
+window.INTERLINK_3D = { init, preload, update, setView, fit, zoom, snapshot, frameShot, capture, largest, view, VIEWS, cordLengths, inspect, exportScene, supported, dispose };
 window.dispatchEvent(new Event('interlink3d'));
 </script>
 </body>
