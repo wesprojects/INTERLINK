@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BUILD_VERSION 2026-12-05.10 -->
+<!-- BUILD_VERSION 2026-12-05.11 -->
 <!-- INTERLINK Power Configurator, Conklin Office Furniture.
      Source file: app_build/src/index.src.html. Build with tools/build_app.py, which inlines the
      layout engine (app_build/engine.js), the Barlow fonts and the part pictures into app_build/index.html.
@@ -44,6 +44,7 @@
      2026-12-05.8  Code review fixes 5 to 11: the clamp-on CHECK places built-in units behind the uprights (where they are) and asks for a flip check; Byrne-style kit links get the tight-cable CHECK (under 4 in spare) and the installer says so instead of an S curve; the spacing hint gives the kit cord's spare (60 in: 7-1/2 in butted; 72 in: 13 in) and no longer says the cable will not reach; the plan key hides "Slack loop" when no loop is drawn; 3D: the modesty mesh loads once, the facing-row jumper is drawn in the extension-cable color (black only when too short), the lengthened modesty mesh is welded at its seam (195 open edges closed); unused rules, stale comments and double spaces removed.
      2026-12-05.9  Plan, ISO and installer drawings follow the Byrne-style parts like the 3D view: a ring at every plug joint on the cable line (where a 72 in link's 12 in jumper meets its 60 in kit cord, and where the starter's tail meets its 12 in extension), shown in the drawing keys; the facing-row 12 in jumper is drawn in the run's cable style (it is an extension part), as the 3D view now draws it; the installer drawing draws the cable from the starter to connector 1 (it was missing). 3D view: the real connector, GST plug, starter, wall plug and built-in unit models are drawn in every layout when they load (they were drawn only with Byrne-style cabling; stock layouts keep red cables). Export for the 3D view: start from a built-in view (angle from the front or back, top, front, back, left, right), turn or zoom by hand, then save a PNG (HD, 4K, 8K, or the screen's shape 4000 or 8000 px wide, within the device's graphics limit) or a one-page Letter or Tabloid PDF with a caption line (written in the page, no library). No length changed.
      2026-12-05.10 3D view: the starter's two cords start where they leave it (owner: the orange cable was gapped going in and coming out). The tail starts at the real model's cord stub (x 76.5, 9.25 mm under the top, 4 mm across) and the wall cord at the body's other end face at the same height (maker's 5CDDCSTART drawing, p. 1: both cords leave the body ends just under the mounting plate); each runs a 20 mm straight lead along the starter before its route. They started 78.3 mm from center, about 4 mm past the mounting ear tips and below them: about 20 mm off the body on the wall side, and beside the tail stub instead of on it. The plain-block starter uses its own cord bosses. No length changed.
+     2026-12-05.11 Plan, 3D sketch and installer drawings draw every plug-joint ring after the desk units: on a one-trunk pod with clamp-on units, the unit drawn at the seam hid the facing-row joint ring (found checking the what's-new email). No length changed.
 -->
 <html lang="en">
 <head>
@@ -1178,7 +1179,7 @@ svg .hl{animation:pulse 1s ease-in-out 4}
       <li id="src-B1"><b>B1</b><span><a target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20kits%20cut%20sheet%20%28rev%20V0726%29.pdf#page=1">Byrne Interlink iQ Kits, Training Tables cut sheet</a>. Rev V0726. <span class="pub">Published at www.byrne.com/mwdownloads/download/link/id/1269</span></span></li>
       <li id="src-B2"><b>B2</b><span><a target="_blank" rel="noopener" href="references/Byrne%20Interlink%20iQ%20installation%20IS06577%20%28Dec%202020%29.pdf#page=1">Byrne installation instructions IS06577, Interlink iQ kit</a>. Dec 18, 2020. <span class="pub">Published at www.byrne.com/mwdownloads/download/link/id/638</span></span></li>
     </ol>
-    <p class="foot">Sources checked 2026-11-27. Build 2026-12-05.10.</p>
+    <p class="foot">Sources checked 2026-11-27. Build 2026-12-05.11.</p>
   </div>
 </div>
 
@@ -3126,7 +3127,7 @@ if (typeof globalThis !== 'undefined') globalThis.INTERLINK_ENGINE = INTERLINK_E
 </script>
 <script>
 "use strict";
-const BUILD_VERSION = '2026-12-05.10';
+const BUILD_VERSION = '2026-12-05.11';
 (function () {
 const ENG = window.INTERLINK_ENGINE;
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
@@ -3469,6 +3470,8 @@ function okPt(p) { return Array.isArray(p) && p.length === 2 && p.every(Number.i
 function runJoints(rn) {
   return rn.links.map(l => okPt(l.joint)).concat([okPt(rn.starter && rn.starter.joint)]).filter(Boolean);
 }
+// every plug joint of a run, cable line and facing-row jumpers: drawn after the desk units, so a clamp-on unit at the seam never hides one
+function allJoints(rn, conns) { return runJoints(rn).concat(rn.modules.map(m => { const q = moduleCordParts(m, conns); return q && q.jump ? q.cord[0] : null; }).filter(Boolean)); }
 // the drawing key's words for those joints ('' when the layout has none)
 function jointText(R) {
   const link = R.runs.some(rn => rn.links.some(l => okPt(l.joint))), tail = R.runs.some(rn => okPt(rn.starter && rn.starter.joint));
@@ -3721,7 +3724,7 @@ function planMarkup(u) {
       const q = moduleCordParts(m, conns); if (!q) return;
       o.push('<polyline points="' + pts(q.cord) + '" fill="none" stroke="' + c + '" stroke-width="1.5"' + ns + '/>');
       // the jumper is an extension part like the run's cables: drawn in the run's cable style; the ring is the plug joint
-      if (q.jump) o.push('<g><polyline points="' + pts(q.jump) + '" fill="none" stroke="' + c + '" stroke-width="3" stroke-dasharray="8 5"' + ns + '/><circle cx="' + n2(q.cord[0][0]) + '" cy="' + n2(q.cord[0][1]) + '" r="' + n2(r * .45) + '" fill="#fff" stroke="#1d1f20" stroke-width="1.5"' + ns + '/></g>');
+      if (q.jump) o.push('<polyline points="' + pts(q.jump) + '" fill="none" stroke="' + c + '" stroke-width="3" stroke-dasharray="8 5"' + ns + '/>');   // its ring: after the desk units
     });
     o.push('<polyline' + refsAttr(['run' + rn.id, 'runs']) + ' points="' + pts([[rn.starter.x, rn.starter.y], [rn.connectors[0].x, rn.connectors[0].y]]) + '" fill="none" stroke="' + c + '" stroke-width="3" stroke-dasharray="8 5"' + ns + '/>');
     rn.links.forEach(l => {
@@ -3729,7 +3732,6 @@ function planMarkup(u) {
       // the slack loop (when the cable has more than 2-3/8 in to spare, as the 3D view draws it): a ring where it hangs
       if (l.coil && l.slack > 60 / 25.4) o.push('<circle cx="' + n2(l.coil[0]) + '" cy="' + n2(l.coil[1]) + '" r="2.2" fill="none" stroke="' + c + '" stroke-width="1.2"' + ns + '/>');
     });
-    runJoints(rn).forEach(j => o.push('<circle cx="' + n2(j[0]) + '" cy="' + n2(j[1]) + '" r="' + n2(r * .45) + '" fill="#fff" stroke="#1d1f20" stroke-width="1.5"' + ns + '/>'));
     // cable clips: 17 x 35 mm bodies, the long side along the cable
     (rn.clips || []).forEach(k => {
       const a = Math.atan2(k.along[1], k.along[0]) * 180 / Math.PI;
@@ -3740,6 +3742,7 @@ function planMarkup(u) {
       o.push('<rect' + refsAttr([m.id, 'modules', m.table]) + ' x="' + n2(m.x - s.w / 2 - pad) + '" y="' + n2(m.y - s.h / 2 - pad) + '" width="' + n2(s.w + 2 * pad) + '" height="' + n2(s.h + 2 * pad) + '" rx="1" fill="#1d1f20" stroke="#fff" stroke-width="1"' + ns + '/>');
       pl.add(m.x, m.y, s.w + 2 * pad, s.h + 2 * pad, .5);
     });
+    allJoints(rn, conns).forEach(j => o.push('<circle cx="' + n2(j[0]) + '" cy="' + n2(j[1]) + '" r="' + n2(r * .45) + '" fill="#fff" stroke="#1d1f20" stroke-width="1.5"' + ns + '/>'));
     rn.connectors.forEach(k => {
       if (k.kind === 'feed') o.push('<circle' + refsAttr([k.id, 'run' + rn.id]) + ' cx="' + k.x + '" cy="' + k.y + '" r="' + n2(r) + '" fill="' + c + '" stroke="#fff" stroke-width="1.5"' + ns + '/>');
       else o.push('<circle' + refsAttr([k.id, 'pass', 'run' + rn.id]) + ' cx="' + k.x + '" cy="' + k.y + '" r="' + n2(r * .85) + '" fill="#fff" stroke="' + c + '" stroke-width="3"' + ns + '/>');
@@ -3919,7 +3922,7 @@ function isoMarkup(u) {
       o.push('<polyline points="' + pp(q.cord.map(p => isoP(p[0], p[1], TOP))) + '" fill="none" stroke="' + c + '" stroke-width="1.2"' + ns + '/>');
       if (q.jump) {
         const j = isoP(q.cord[0][0], q.cord[0][1], TOP);
-        o.push('<polyline points="' + pp(q.jump.map(p => isoP(p[0], p[1], TOP))) + '" fill="none" stroke="' + c + '" stroke-width="2.5" stroke-dasharray="8 5"' + ns + '/><circle cx="' + j[0].toFixed(1) + '" cy="' + j[1].toFixed(1) + '" r="' + (rr * .45).toFixed(2) + '" fill="#fff" stroke="#1d1f20" stroke-width="1.3"' + ns + '/>');
+        o.push('<polyline points="' + pp(q.jump.map(p => isoP(p[0], p[1], TOP))) + '" fill="none" stroke="' + c + '" stroke-width="2.5" stroke-dasharray="8 5"' + ns + '/>');   // its ring: after the desk units
       }
     });
     rn.connectors.forEach(k => {
@@ -3928,14 +3931,15 @@ function isoMarkup(u) {
       o.push(k.kind === 'feed' ? '<circle' + refsAttr([k.id, 'run' + rn.id]) + ' cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + rr.toFixed(2) + '" fill="' + c + '" stroke="#fff" stroke-width="1.5"' + ns + '/>'
         : '<circle' + refsAttr([k.id, 'pass', 'run' + rn.id]) + ' cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (rr * .85).toFixed(2) + '" fill="#fff" stroke="' + c + '" stroke-width="3"' + ns + '/>');
     });
-    runJoints(rn).forEach(jp => { const j = isoP(jp[0], jp[1], TOP);
-      o.push('<circle cx="' + j[0].toFixed(1) + '" cy="' + j[1].toFixed(1) + '" r="' + (rr * .45).toFixed(2) + '" fill="#fff" stroke="#1d1f20" stroke-width="1.3"' + ns + '/>'); });
     rn.modules.forEach(m => {
       const s = modRect(m), h = st.power === 'clamp' ? 3 : .05, x0 = m.x - s.w / 2, x1 = m.x + s.w / 2, y0 = m.y - s.h / 2, y1 = m.y + s.h / 2;
       let g = '<polygon points="' + pp([isoP(x0, y0, TOP + h), isoP(x1, y0, TOP + h), isoP(x1, y1, TOP + h), isoP(x0, y1, TOP + h)]) + '" fill="#1d1f20" stroke="#fff" stroke-width="1"' + ns + '/>';
       if (st.power === 'clamp') g += '<polygon points="' + pp([isoP(x0, y1, TOP + h), isoP(x1, y1, TOP + h), isoP(x1, y1, TOP), isoP(x0, y1, TOP)]) + '" fill="#4a4d4f"/><polygon points="' + pp([isoP(x1, y0, TOP + h), isoP(x1, y1, TOP + h), isoP(x1, y1, TOP), isoP(x1, y0, TOP)]) + '" fill="#2b2b2d"/>';
       o.push('<g' + refsAttr([m.id, 'modules', m.table]) + '>' + g + '</g>');
     });
+    // plug joints on top of the desk units (a clamp-on unit sits at the seam over the facing-row joint), raised to the unit's top
+    allJoints(rn, conns).forEach(jp => { const j = isoP(jp[0], jp[1], TOP + (st.power === 'clamp' ? 3 : 0));
+      o.push('<circle cx="' + j[0].toFixed(1) + '" cy="' + j[1].toFixed(1) + '" r="' + (rr * .45).toFixed(2) + '" fill="#fff" stroke="#1d1f20" stroke-width="1.3"' + ns + '/>'); });
   });
   // table numbers first, then each S badge (about 14 px at Fit) along its supply cord from the starter toward the outlet,
   // at the first spot clear of the numbers, the connectors and the other run's badge
@@ -4693,9 +4697,8 @@ function installPlan(upt, range) {
     const col = RUNCOL[i % RUNCOL.length], dash = runDash(i, k);
     rn.modules.forEach(md => {
       const q = moduleCordParts(md, iconns); if (!q || !q.jump) return;
-      o.push('<polyline points="' + pts(q.jump) + '" fill="none" stroke="' + col + '" stroke-width="' + n2(2.2 * k) + '"' + dash + '/>' + ring(q.cord[0]));
+      o.push('<polyline points="' + pts(q.jump) + '" fill="none" stroke="' + col + '" stroke-width="' + n2(2.2 * k) + '"' + dash + '/>');   // its ring: after the desk units
     });
-    runJoints(rn).forEach(j => o.push(ring(j)));
   });
   // desk power units at their spots, over the cable line (drawn at least 9 x 4.5 pt so they read; the back side stays on the back edge)
   R.runs.forEach(rn => rn.modules.forEach(md => {
@@ -4706,6 +4709,7 @@ function installPlan(upt, range) {
     if (st.power === 'clamp') o.push('<rect x="' + n2(x) + '" y="' + n2(y) + '" width="' + n2(w) + '" height="' + n2(h) + '" fill="#fff" stroke="#000" stroke-width="' + n2(.8 * k) + '"/><path d="M' + n2(x) + ' ' + n2(y) + 'l' + n2(w) + ' ' + n2(h) + 'm0 ' + n2(-h) + 'l' + n2(-w) + ' ' + n2(h) + '" stroke="#000" stroke-width="' + n2(.5 * k) + '"/>');
     else o.push('<rect x="' + n2(x) + '" y="' + n2(y) + '" width="' + n2(w) + '" height="' + n2(h) + '" rx="' + n2(1 * k) + '" fill="#b9b9b9" stroke="#000" stroke-width="' + n2(.8 * k) + '"/>');
   }));
+  R.runs.forEach(rn => allJoints(rn, iconns).forEach(j => o.push(ring(j))));   // every plug joint, on top of the desk units
   // connectors (extra ones P and K as open rings with their label toward the front of the table)
   R.runs.forEach((rn, i) => {
     const col = RUNCOL[i % RUNCOL.length];
